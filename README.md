@@ -78,11 +78,25 @@ request with the spec diff.
 
 [release-please](https://github.com/googleapis/release-please) maintains
 `CHANGELOG.md` and the version in `pubspec.yaml` from Conventional Commit
-messages. Publishing a GitHub release runs `.github/workflows/publish.yml`,
-which publishes to pub.dev through
+messages. Its release pull request is merged like any other; merging it creates
+the `v<version>` tag and release.
+
+Publishing runs from `push` of that tag (pub.dev refuses automated publishing
+from any other trigger), through
 [trusted publishing](https://dart.dev/tools/pub/automated-publishing) — no
-tokens are stored in the repository. The pub.dev publisher for this package
-is registered as this repository's `publish.yml`.
+tokens live in the repository.
+
+Two things this cannot do for you:
+
+- The **first** version must be published by hand (`dart pub publish`), because
+  pub.dev can only be told about a repository and tag pattern for a package
+  that already exists. Enable it afterwards at
+  `pub.dev/packages/hermes_api/admin` with repository
+  `cedricziel/dart-hermes-api` and tag pattern `v{{version}}`.
+- release-please needs a `RELEASE_PLEASE_TOKEN` secret for its tag and release
+  to trigger this workflow: a tag created with the repository's own
+  `GITHUB_TOKEN` starts no workflow. Without the secret, merge the release pull
+  request and push the tag yourself (`git tag v1.0.0 && git push origin v1.0.0`).
 
 ## Related
 

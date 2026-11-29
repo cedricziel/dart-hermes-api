@@ -37,6 +37,10 @@ The package's own pubspec.yaml and .gitignore are hand-owned and never
 generated, so this script does not touch them.
 """
 
+# The helpers below are annotated with `X | None`. Keep them importable on the
+# Python that ships with macOS (3.9), which is what a local `python3` is.
+from __future__ import annotations
+
 import re
 import sys
 from pathlib import Path

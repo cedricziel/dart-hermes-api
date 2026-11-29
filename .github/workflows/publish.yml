@@ -1,16 +1,24 @@
 name: Publish
 
-# Publishes the released tag to pub.dev through trusted publishing: pub.dev
-# verifies this workflow's OIDC identity, so no token is stored here. The
-# publisher recorded on pub.dev must be this repository and this workflow
-# file (publish.yml).
+# Publishes to pub.dev through trusted publishing: pub.dev verifies this
+# workflow's OIDC identity, so no token is stored here. pub.dev only accepts
+# automated publishing from a workflow triggered by pushing a tag, which is
+# why this runs on `push` of `v<version>` rather than on a GitHub release
+# event. The publisher recorded on pub.dev must be this repository with the
+# tag pattern `v{{version}}`, and this workflow file (publish.yml).
 #
-# Before the first release, enable it at
-# https://pub.dev/packages/hermes_api/publishing once the package exists.
+# Not active until the package exists on pub.dev: the first version has to be
+# published by hand (`dart pub publish`), then automated publishing can be
+# enabled at https://pub.dev/packages/hermes_api/admin.
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      # Deliberately broad: tag filters are globs, and the step below fails
+      # unless the tag is exactly `v<pubspec version>`, so a stray tag cannot
+      # publish a wrong version. Narrowing this to a digit pattern risks
+      # matching nothing if GitHub's glob treats `+` literally.
+      - "v*"
 
 permissions:
   contents: read
@@ -28,11 +36,11 @@ jobs:
         with:
           sdk: 3.14.0
 
-      - name: Check the release tag matches pubspec.yaml
+      - name: Check the tag matches pubspec.yaml
         run: |
           version="$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}')"
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Release tag $GITHUB_REF_NAME does not match pubspec.yaml version $version"
+            echo "::error::Tag $GITHUB_REF_NAME does not match pubspec.yaml version $version"
             exit 1
           fi
 

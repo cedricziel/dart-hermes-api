@@ -1,12 +1,14 @@
 name: Release
 
 # release-please keeps CHANGELOG.md and the version in pubspec.yaml in step
-# with Conventional Commit messages. Publishing the release it creates runs
-# publish.yml, which sends the package to pub.dev.
+# with Conventional Commit messages. Merging its release pull request creates
+# the v<version> tag, and publishing that tag runs publish.yml, which sends the
+# package to pub.dev.
 #
-# A RELEASE_PLEASE_TOKEN secret (a fine-grained PAT allowed to open pull
-# requests) is optional but recommended: a release pull request opened with
-# the repository's own GITHUB_TOKEN does not run ci.yml.
+# RELEASE_PLEASE_TOKEN (a fine-grained PAT allowed to open pull requests) is
+# required for anything downstream to see the result: the release pull request
+# and the tag it creates with the repository's own GITHUB_TOKEN trigger no
+# workflows at all.
 
 on:
   push:
