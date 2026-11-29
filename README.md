@@ -90,9 +90,12 @@ Two things this cannot do for you:
 
 - The **first** version must be published by hand (`dart pub publish`), because
   pub.dev can only be told about a repository and tag pattern for a package
-  that already exists. Enable it afterwards at
+  that already exists. That publish _is_ 1.0.0: `bootstrap-sha` in
+  `release-please-config.json` marks this import as already released, so no tag
+  is pushed for it. Enable automated publishing afterwards at
   `pub.dev/packages/hermes_api/admin` with repository
-  `cedricziel/dart-hermes-api` and tag pattern `v{{version}}`.
+  `cedricziel/dart-hermes-api` and tag pattern `v{{version}}`; the next
+  release-please version publishes itself.
 - release-please needs a `RELEASE_PLEASE_TOKEN` secret for its tag and release
   to trigger this workflow: a tag created with the repository's own
   `GITHUB_TOKEN` starts no workflow. Without the secret, merge the release pull

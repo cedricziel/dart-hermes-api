@@ -6,7 +6,8 @@
   "packages": {
     ".": {
       "package-name": "hermes_api",
-      "changelog-path": "CHANGELOG.md"
+      "changelog-path": "CHANGELOG.md",
+      "bootstrap-sha": "185b62e4186e21fc935cf0458e6c9c7374281dd7"
     }
   },
   "changelog-sections": [
