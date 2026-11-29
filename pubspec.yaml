@@ -1,6 +1,7 @@
 name: hermes_api
 description: A typed Dio client for the Hermes Agent REST API, generated from the dashboard's OpenAPI schema.
-version: 1.0.0 # x-release-please-version
+# Release-please owns this value; never put a comment on the line.
+version: 1.0.0
 homepage: https://github.com/cedricziel/dart-hermes-api
 repository: https://github.com/cedricziel/dart-hermes-api
 issue_tracker: https://github.com/cedricziel/dart-hermes-api/issues

@@ -90,16 +90,19 @@ Two things this cannot do for you:
 
 - The **first** version must be published by hand (`dart pub publish`), because
   pub.dev can only be told about a repository and tag pattern for a package
-  that already exists. That publish _is_ 1.0.0: `bootstrap-sha` in
-  `release-please-config.json` marks this import as already released, so no tag
-  is pushed for it. Enable automated publishing afterwards at
+  that already exists. Order: publish 1.0.0 by hand, then merge the
+  `release 1.0.0` pull request release-please opens (`release-as` in
+  `release-please-config.json` pins that first version). Its tag is a no-op in
+  `publish.yml`, and it gives release-please the baseline every later release
+  is measured from. Enable automated publishing at
   `pub.dev/packages/hermes_api/admin` with repository
-  `cedricziel/dart-hermes-api` and tag pattern `v{{version}}`; the next
-  release-please version publishes itself.
-- release-please needs a `RELEASE_PLEASE_TOKEN` secret for its tag and release
-  to trigger this workflow: a tag created with the repository's own
-  `GITHUB_TOKEN` starts no workflow. Without the secret, merge the release pull
-  request and push the tag yourself (`git tag v1.0.0 && git push origin v1.0.0`).
+  `cedricziel/dart-hermes-api` and tag pattern `v{{version}}`; from then on
+  publishing runs itself from the tag.
+- `RELEASE_PLEASE_TOKEN` (a fine-grained PAT allowed to open pull requests) is
+  recommended: a pull request or tag created with the repository's own
+  `GITHUB_TOKEN` starts no workflow, so neither its checks nor `publish.yml`
+  run. Without it, merge the release pull request and push the tag yourself
+  (`git tag v1.0.1 && git push origin v1.0.1`).
 
 ## Related
 

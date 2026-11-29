@@ -7,9 +7,9 @@ name: Publish
 # event. The publisher recorded on pub.dev must be this repository with the
 # tag pattern `v{{version}}`, and this workflow file (publish.yml).
 #
-# Not active until the package exists on pub.dev: the first version has to be
-# published by hand (`dart pub publish`), then automated publishing can be
-# enabled at https://pub.dev/packages/hermes_api/admin.
+# The first version has to be published by hand (`dart pub publish`) before
+# trusted publishing can be enabled for the package; a tag for a version
+# pub.dev already has is a no-op here.
 
 on:
   push:
@@ -38,14 +38,29 @@ jobs:
 
       - name: Check the tag matches pubspec.yaml
         run: |
-          version="$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}')"
+          version="$(awk '/^version:/ {print $2; exit}' pubspec.yaml)"
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match pubspec.yaml version $version"
             exit 1
           fi
 
+      # A tag is also how the first, hand-published version gets its baseline
+      # in release-please, and re-running a tag must not fail on "already
+      # published".
+      - name: Skip a version pub.dev already has
+        id: published
+        run: |
+          version="$(awk '/^version:/ {print $2; exit}' pubspec.yaml)"
+          if curl -fsS https://pub.dev/api/packages/hermes_api |
+            jq -e --arg v "$version" '.versions[] | select(.version == $v)' >/dev/null; then
+            echo "::notice::hermes_api $version is already on pub.dev; nothing to publish"
+            echo "skip=true" >>"$GITHUB_OUTPUT"
+          fi
+
       - name: dart pub get
+        if: steps.published.outputs.skip != 'true'
         run: dart pub get
 
       - name: dart pub publish
+        if: steps.published.outputs.skip != 'true'
         run: dart pub publish --force
