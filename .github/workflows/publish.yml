@@ -1,0 +1,43 @@
+name: Publish
+
+# Publishes the released tag to pub.dev through trusted publishing: pub.dev
+# verifies this workflow's OIDC identity, so no token is stored here. The
+# publisher recorded on pub.dev must be this repository and this workflow
+# file (publish.yml).
+#
+# Before the first release, enable it at
+# https://pub.dev/packages/hermes_api/publishing once the package exists.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pub.dev
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.14.0
+
+      - name: Check the release tag matches pubspec.yaml
+        run: |
+          version="$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}')"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Release tag $GITHUB_REF_NAME does not match pubspec.yaml version $version"
+            exit 1
+          fi
+
+      - name: dart pub get
+        run: dart pub get
+
+      - name: dart pub publish
+        run: dart pub publish --force

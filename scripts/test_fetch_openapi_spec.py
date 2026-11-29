@@ -1,0 +1,117 @@
+"""scripts/fetch_openapi_spec.sh gives Hermes a canonical throwaway home.
+
+Hermes runs expanduser(expandvars(...)) on HERMES_HOME, so a temp directory
+whose name looks like `$X` or `~`, or a symlink onto one, would send Hermes'
+writes somewhere else. The script resolves TMPDIR first and refuses when it
+does not come out as a plain absolute path; these tests drive it with stubs
+and check both the refusal and the resolved value Hermes receives.
+"""
+
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASH = shutil.which("bash")
+
+
+class FetchOpenApiSpec(unittest.TestCase):
+    def setUp(self):
+        self.tmp = (
+            pathlib.Path(tempfile.mkdtemp(prefix="hermes-openapi-spec.")).resolve()
+        )
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.bin = self.tmp / "bin"
+        self.bin.mkdir()
+        self.log = self.tmp / "calls.log"
+
+    def stub(self, name, body):
+        path = self.bin / name
+        path.write_text("#!/usr/bin/env bash\n" + body)
+        path.chmod(0o755)
+        return path
+
+    def run_script(self, script, *args, **env_extra):
+        env = {
+            "PATH": f"{self.bin}:{os.environ['PATH']}",
+            "LANG": "C",
+            "HOME": str(self.tmp / "home"),
+            "STUB_LOG": str(self.log),
+        }
+        env.update(env_extra)
+        return subprocess.run(
+            [BASH, str(script), *args],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+
+    def logged(self):
+        return self.log.read_text() if self.log.exists() else ""
+
+    def layout(self, parent, files):
+        """Copies scripts into [parent]/repo/scripts and returns the repo."""
+        repo = parent / "repo"
+        (repo / "scripts").mkdir(parents=True)
+        for name in files:
+            shutil.copy(ROOT / "scripts" / name, repo / "scripts" / name)
+        return repo
+
+    def fetch(self, tmpdir):
+        repo = self.layout(
+            self.tmp / "fetch", ["fetch_openapi_spec.sh", "profile-names.sh"]
+        )
+        (repo / "openapi").mkdir()
+        empty = self.tmp / "empty.tgz"
+        subprocess.run(["tar", "czf", str(empty), "-T", "/dev/null"], check=True)
+        self.stub("gh", "echo 0123456789abcdef0123456789abcdef01234567\n")
+        self.stub("curl", f'cat "{empty}"\n')
+        # `uv venv ... DIR` makes DIR/bin/python, a stub that records its HERMES_HOME.
+        self.stub(
+            "uv",
+            'if [[ "$1" == venv ]]; then\n'
+            '  dir="${@: -1}"; mkdir -p "$dir/bin"\n'
+            '  printf \'#!/usr/bin/env bash\\necho "python HERMES_HOME=$HERMES_HOME" >>"$STUB_LOG"\\necho {} >"$4"\\n\' >"$dir/bin/python"\n'
+            '  chmod +x "$dir/bin/python"\n'
+            "fi\n",
+        )
+        return self.run_script(
+            repo / "scripts" / "fetch_openapi_spec.sh",
+            TMPDIR=str(tmpdir),
+            X="../outside",
+        )
+
+    def test_fetch_gives_hermes_the_resolved_temp_dir(self):
+        tmpdir = self.tmp / "plain"
+        tmpdir.mkdir()
+        result = self.fetch(tmpdir)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertRegex(
+            self.logged(),
+            rf"HERMES_HOME={re.escape(str(tmpdir))}/hermes-openapi\.\w+/home\n",
+        )
+
+    def test_fetch_refuses_a_temp_dir_whose_name_hermes_would_expand(self):
+        tmpdir = self.tmp / "$X"
+        tmpdir.mkdir()
+        result = self.fetch(tmpdir)
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn("refusing", result.stderr)
+        self.assertEqual(self.logged(), "", "hermes ran")
+
+    def test_fetch_refuses_a_temp_dir_that_resolves_to_a_name_hermes_would_expand(self):
+        target = self.tmp / "t" / "$X"
+        target.mkdir(parents=True)
+        (self.tmp / "t" / "link").symlink_to(target)
+        result = self.fetch(self.tmp / "t" / "link")
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertEqual(self.logged(), "", "hermes ran")
+
+
+if __name__ == "__main__":
+    unittest.main()

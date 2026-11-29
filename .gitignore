@@ -1,0 +1,16 @@
+# Files and directories created by pub.
+.dart_tool/
+.packages
+.pub/
+build/
+
+# pubspec.lock IS committed here, unlike the advice for library packages:
+# CI regenerates the client (scripts/generate_hermes_api_client.sh) and fails
+# on any diff, and an unpinned lockfile would let an unrelated transitive
+# dependency upgrade fail that check between two runs.
+
+# IDE and OS noise.
+.idea/
+*.iml
+.vscode/
+.DS_Store

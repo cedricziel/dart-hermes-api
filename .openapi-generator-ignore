@@ -1,0 +1,21 @@
+# OpenAPI Generator Ignore
+#
+# `scripts/generate_hermes_api_client.sh` generates into a temporary
+# directory and copies only lib/, test/, doc/ and the generator's own root
+# files into the repository, so these entries are not needed for that path.
+# They matter if the generator is ever run in place (`-o .`): everything
+# listed here is owned by hand and must not be overwritten.
+
+.gitignore
+README.md
+CHANGELOG.md
+LICENSE
+pubspec.yaml
+.openapi-generator-ignore
+.github/**
+scripts/**
+openapi/**
+example/**
+openapitools.json
+release-please-config.json
+.release-please-manifest.json
