@@ -76,33 +76,34 @@ request with the spec diff.
 
 ## Versioning and publishing
 
-[release-please](https://github.com/googleapis/release-please) maintains
-`CHANGELOG.md` and the version in `pubspec.yaml` from Conventional Commit
-messages. Its release pull request is merged like any other; merging it creates
-the `v<version>` tag and release.
+The package version tracks the Hermes release the client was generated from.
+`0.23.5+1` is the first client generated for Hermes 0.23.5; regenerating the
+same Hermes version (a patch-script fix, say) keeps it, and a new Hermes version
+starts at `+1` again. `scripts/generate_hermes_api_client.sh` sets it from
+`openapi/HERMES_VERSION` through `scripts/derive_version.py`, and the package
+exports the bare backend version as `hermesApiVersion`. `CHANGELOG.md` gets an
+entry from the weekly spec job.
 
-Publishing runs from `push` of that tag (pub.dev refuses automated publishing
-from any other trigger), through
+A push to `main` tags `v<version>` when that tag does not exist yet
+(`.github/workflows/release.yml`); pushing that tag runs `publish.yml`, which
+publishes through
 [trusted publishing](https://dart.dev/tools/pub/automated-publishing) — no
-tokens live in the repository.
+tokens live in the repository, and pub.dev only accepts automated publishing
+from a tag push.
 
 Two things this cannot do for you:
 
 - The **first** version must be published by hand (`dart pub publish`), because
   pub.dev can only be told about a repository and tag pattern for a package
-  that already exists. Order: publish 1.0.0 by hand, then merge the
-  `release 1.0.0` pull request release-please opens (`release-as` in
-  `release-please-config.json` pins that first version). Its tag is a no-op in
-  `publish.yml`, and it gives release-please the baseline every later release
-  is measured from. Enable automated publishing at
+  that already exists. That tag (`v0.23.5+1` unless the version moved on) is a
+  no-op in `publish.yml`. Enable automated publishing at
   `pub.dev/packages/hermes_api/admin` with repository
   `cedricziel/dart-hermes-api` and tag pattern `v{{version}}`; from then on
-  publishing runs itself from the tag.
-- `RELEASE_PLEASE_TOKEN` (a fine-grained PAT allowed to open pull requests) is
-  recommended: a pull request or tag created with the repository's own
-  `GITHUB_TOKEN` starts no workflow, so neither its checks nor `publish.yml`
-  run. Without it, merge the release pull request and push the tag yourself
-  (`git tag v1.0.1 && git push origin v1.0.1`).
+  publishing runs itself.
+- `CONTRACTS_TOKEN` (a PAT with `contents: write`) is what lets the release and
+  spec workflows push tags and open pull requests that start other workflows: a
+  tag or pull request created with the repository's own `GITHUB_TOKEN` starts
+  none.
 
 ## Related
 

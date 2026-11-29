@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Hermes Agent",
-    "version": "a428f5344f77"
+    "version": "0.23.5"
   },
   "paths": {
     "/api/memory/providers/{provider}/oauth/start": {

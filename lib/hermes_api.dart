@@ -142,3 +142,5 @@ export 'package:hermes_api/src/model/webhook_create.dart';
 export 'package:hermes_api/src/model/webhook_enabled_toggle.dart';
 export 'package:hermes_api/src/model/whats_app_onboarding_apply.dart';
 export 'package:hermes_api/src/model/whats_app_onboarding_start.dart';
+
+export 'package:hermes_api/src/hermes_version.dart';

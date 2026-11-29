@@ -1,6 +1,7 @@
 # Changelog
 
-## 1.0.0
+## 0.23.5+1
 
-- Initial release: a generated `dart-dio` client for every route of the
-  Hermes Agent dashboard that declares a request or response schema.
+- First client for Hermes 0.23.5 (`a428f5344f77`): a generated `dart-dio`
+  client for every route of the Hermes Agent dashboard that declares a request
+  or response schema. `hermesApiVersion` reports the backend version.

@@ -1,0 +1,42 @@
+name: Release
+
+# The version is derived, not chosen: scripts/generate_hermes_api_client.sh
+# sets pubspec.yaml's version from the Hermes release in openapi/
+# HERMES_VERSION (0.23.5's first client is 0.23.5+1). So a release is just the
+# tag for whatever version main now carries, pushed once.
+#
+# The tag push is what publish.yml reacts to. A tag pushed with the
+# repository's own GITHUB_TOKEN starts no workflow, so CONTRACTS_TOKEN (a PAT
+# with contents: write) is what makes this work end to end.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.CONTRACTS_TOKEN || github.token }}
+
+      - name: Tag the version in pubspec.yaml when it is new
+        run: |
+          version="$(awk '/^version:/ {print $2; exit}' pubspec.yaml)"
+          if [ -z "$version" ]; then
+            echo "::error::pubspec.yaml has no version"
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null 2>&1; then
+            echo "v$version is already tagged; nothing to release"
+            exit 0
+          fi
+          git tag "v$version"
+          git push origin "v$version"
+          echo "Pushed v$version"
