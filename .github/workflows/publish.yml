@@ -44,13 +44,19 @@ jobs:
             exit 1
           fi
 
-      # A tag is also how the first, hand-published version gets its baseline
-      # in release-please, and re-running a tag must not fail on "already
-      # published".
-      - name: Skip a version pub.dev already has
+      # Two cases have nothing to publish: the version is already on pub.dev
+      # (re-running a tag), and the package does not exist yet at all (the
+      # first version is published by hand before trusted publishing can be
+      # enabled). Both finish green with a notice.
+      - name: Skip when there is nothing to publish
         id: published
         run: |
           version="$(awk '/^version:/ {print $2; exit}' pubspec.yaml)"
+          if ! curl -fsS https://pub.dev/api/packages/hermes_api >/dev/null 2>&1; then
+            echo "::notice::hermes_api is not on pub.dev yet; publish $version by hand (dart pub publish), then enable automated publishing (see README)"
+            echo "skip=true" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
           if curl -fsS https://pub.dev/api/packages/hermes_api |
             jq -e --arg v "$version" '.versions[] | select(.version == $v)' >/dev/null; then
             echo "::notice::hermes_api $version is already on pub.dev; nothing to publish"
