@@ -62,7 +62,7 @@ class FetchOpenApiSpec(unittest.TestCase):
             shutil.copy(ROOT / "scripts" / name, repo / "scripts" / name)
         return repo
 
-    def fetch(self, tmpdir, lock=True):
+    def fetch(self, tmpdir, lock=True, tag="0.9.9"):
         repo = self.layout(
             self.tmp / "fetch",
             ["fetch_openapi_spec.sh", "install-hermes-venv.sh", "profile-names.sh"],
@@ -76,6 +76,15 @@ class FetchOpenApiSpec(unittest.TestCase):
         subprocess.run(["tar", "czf", str(tarball), "-C", str(tree), "."], check=True)
         self.stub("gh", "echo 0123456789abcdef0123456789abcdef01234567\n")
         self.stub("curl", f'cat "{tarball}"\n')
+        # The release tag at the pinned commit is where the semver comes from.
+        self.stub(
+            "git",
+            "" if not tag else
+            f'printf "%s\\t%s\\n" 0123456789abcdef0123456789abcdef01234567 '
+            f'"refs/tags/rc.1-v{tag}^{{}}"\n'
+            f'printf "%s\\t%s\\n" 0123456789abcdef0123456789abcdef01234567 '
+            f'"refs/tags/v{tag}^{{}}"\n',
+        )
         # `uv sync` puts the interpreter in $UV_PROJECT_ENVIRONMENT; it is a
         # stub that records its HERMES_HOME and writes the schema.
         self.stub(
@@ -101,6 +110,25 @@ class FetchOpenApiSpec(unittest.TestCase):
             self.logged(),
             rf"HERMES_HOME={re.escape(str(tmpdir))}/hermes-openapi\.\w+/home\n",
         )
+
+    def test_fetch_records_the_release_version_as_semver(self):
+        tmpdir = self.tmp / "plain"
+        tmpdir.mkdir()
+        result = self.fetch(tmpdir)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        # The packed release object is skipped; the vX.Y.Z tag is taken.
+        self.assertEqual(
+            (self.tmp / "fetch" / "repo" / "openapi" / "HERMES_VERSION").read_text(),
+            "0.9.9\n",
+        )
+
+    def test_fetch_refuses_a_commit_with_no_release_tag(self):
+        tmpdir = self.tmp / "plain"
+        tmpdir.mkdir()
+        result = self.fetch(tmpdir, tag=None)
+        self.assertEqual(result.returncode, 5, result.stderr)
+        self.assertIn("no vMAJOR.MINOR.PATCH release tag", result.stderr)
+        self.assertEqual(self.logged(), "", "hermes ran")
 
     def test_fetch_refuses_a_temp_dir_whose_name_hermes_would_expand(self):
         tmpdir = self.tmp / "$X"
