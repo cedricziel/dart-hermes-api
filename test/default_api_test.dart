@@ -2497,50 +2497,50 @@ void main() {
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathGet(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathGet', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_0(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_0', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathGet_0(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathGet_0', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_1(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_1', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathGet_1(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathGet_1', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_2(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_2', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathGet_2(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathGet_2', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_3(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_3', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathGet_3(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathGet_3', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_4(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_4', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathGet_4(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathGet_4', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_5(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_5', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathGet_5(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathGet_5', () async {
       // TODO
     });
 

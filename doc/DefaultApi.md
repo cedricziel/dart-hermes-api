@@ -298,13 +298,13 @@ Method | HTTP request | Description
 [**reclaimTaskEndpointApiPluginsKanbanTasksTaskIdReclaimPost**](DefaultApi.md#reclaimtaskendpointapipluginskanbantaskstaskidreclaimpost) | **POST** /api/plugins/kanban/tasks/{task_id}/reclaim | Reclaim Task Endpoint
 [**reconcileDesktopPluginsApiDesktopPluginsReconcilePost**](DefaultApi.md#reconciledesktoppluginsapidesktoppluginsreconcilepost) | **POST** /api/desktop-plugins/reconcile | Reconcile Desktop Plugins
 [**redeemWindowTicketWebappWindowSessionPost**](DefaultApi.md#redeemwindowticketwebappwindowsessionpost) | **POST** /webapp/window-session | Redeem Window Ticket
-[**relayHttpApiRelayConnectionIdPathHead**](DefaultApi.md#relayhttpapirelayconnectionidpathhead) | **GET** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_0**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_0) | **HEAD** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_1**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_1) | **PUT** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_2**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_2) | **POST** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_3**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_3) | **DELETE** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_4**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_4) | **PATCH** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_5**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_5) | **OPTIONS** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathGet**](DefaultApi.md#relayhttpapirelayconnectionidpathget) | **GET** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathGet_0**](DefaultApi.md#relayhttpapirelayconnectionidpathget_0) | **HEAD** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathGet_1**](DefaultApi.md#relayhttpapirelayconnectionidpathget_1) | **PUT** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathGet_2**](DefaultApi.md#relayhttpapirelayconnectionidpathget_2) | **POST** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathGet_3**](DefaultApi.md#relayhttpapirelayconnectionidpathget_3) | **DELETE** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathGet_4**](DefaultApi.md#relayhttpapirelayconnectionidpathget_4) | **PATCH** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathGet_5**](DefaultApi.md#relayhttpapirelayconnectionidpathget_5) | **OPTIONS** /api/relay/{connection_id}/{path} | Relay Http
 [**removeAttachmentApiPluginsKanbanAttachmentsAttachmentIdDelete**](DefaultApi.md#removeattachmentapipluginskanbanattachmentsattachmentiddelete) | **DELETE** /api/plugins/kanban/attachments/{attachment_id} | Remove Attachment
 [**removeConnectionApiGatewayConnectionsConnectionIdDelete**](DefaultApi.md#removeconnectionapigatewayconnectionsconnectioniddelete) | **DELETE** /api/gateway-connections/{connection_id} | Remove Connection
 [**removeCredentialPoolEntryApiCredentialsPoolProviderIndexDelete**](DefaultApi.md#removecredentialpoolentryapicredentialspoolproviderindexdelete) | **DELETE** /api/credentials/pool/{provider}/{index} | Remove Credential Pool Entry
@@ -12891,8 +12891,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead**
-> Object relayHttpApiRelayConnectionIdPathHead(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathGet**
+> Object relayHttpApiRelayConnectionIdPathGet(connectionId, path)
 
 Relay Http
 
@@ -12905,10 +12905,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathGet(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathGet: $e\n');
 }
 ```
 
@@ -12934,8 +12934,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_0**
-> Object relayHttpApiRelayConnectionIdPathHead_0(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathGet_0**
+> Object relayHttpApiRelayConnectionIdPathGet_0(connectionId, path)
 
 Relay Http
 
@@ -12948,10 +12948,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_0(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathGet_0(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_0: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathGet_0: $e\n');
 }
 ```
 
@@ -12977,8 +12977,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_1**
-> Object relayHttpApiRelayConnectionIdPathHead_1(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathGet_1**
+> Object relayHttpApiRelayConnectionIdPathGet_1(connectionId, path)
 
 Relay Http
 
@@ -12991,10 +12991,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_1(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathGet_1(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_1: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathGet_1: $e\n');
 }
 ```
 
@@ -13020,8 +13020,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_2**
-> Object relayHttpApiRelayConnectionIdPathHead_2(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathGet_2**
+> Object relayHttpApiRelayConnectionIdPathGet_2(connectionId, path)
 
 Relay Http
 
@@ -13034,10 +13034,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_2(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathGet_2(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_2: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathGet_2: $e\n');
 }
 ```
 
@@ -13063,8 +13063,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_3**
-> Object relayHttpApiRelayConnectionIdPathHead_3(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathGet_3**
+> Object relayHttpApiRelayConnectionIdPathGet_3(connectionId, path)
 
 Relay Http
 
@@ -13077,10 +13077,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_3(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathGet_3(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_3: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathGet_3: $e\n');
 }
 ```
 
@@ -13106,8 +13106,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_4**
-> Object relayHttpApiRelayConnectionIdPathHead_4(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathGet_4**
+> Object relayHttpApiRelayConnectionIdPathGet_4(connectionId, path)
 
 Relay Http
 
@@ -13120,10 +13120,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_4(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathGet_4(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_4: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathGet_4: $e\n');
 }
 ```
 
@@ -13149,8 +13149,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_5**
-> Object relayHttpApiRelayConnectionIdPathHead_5(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathGet_5**
+> Object relayHttpApiRelayConnectionIdPathGet_5(connectionId, path)
 
 Relay Http
 
@@ -13163,10 +13163,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_5(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathGet_5(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_5: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathGet_5: $e\n');
 }
 ```
 

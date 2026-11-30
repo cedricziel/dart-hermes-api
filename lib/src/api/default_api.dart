@@ -22979,7 +22979,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathGet({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23061,7 +23061,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_1({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathGet_1({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23143,7 +23143,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_2({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathGet_2({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23225,7 +23225,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_3({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathGet_3({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23307,7 +23307,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_4({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathGet_4({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23389,7 +23389,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_5({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathGet_5({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23471,7 +23471,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_6({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathGet_6({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
