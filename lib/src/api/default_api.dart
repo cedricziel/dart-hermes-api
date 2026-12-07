@@ -4079,7 +4079,7 @@ class DefaultApi {
   }
 
   /// Cron Fire Webhook
-  /// Chronos managed-cron fire webhook (NAS -&gt; agent) — gateway forwarder.  Gated by the NAS-minted JWT (path is in &#x60;&#x60;PUBLIC_API_PATHS&#x60;&#x60;), not the dashboard cookie. Execution belongs to the GATEWAY process (it owns the live platform adapters relay-fronted and E2EE targets need), so the fire is forwarded to the gateway api_server&#39;s own &#x60;&#x60;/api/cron/fire&#x60;&#x60; on loopback and its response passed through (the gateway re-verifies the JWT). Gateway unreachable -&gt; 503 so NAS retries; deliberately NO local-execution fallback.
+  /// Chronos managed-cron fire webhook (NAS -&gt; agent) — gateway forwarder.  Gated by the NAS-minted JWT (path is in &#x60;&#x60;PUBLIC_API_PATHS&#x60;&#x60;), not the dashboard cookie. Execution belongs to the GATEWAY process (it owns the live platform adapters relay-fronted and E2EE targets need), so the fire is handed to the gateway&#39;s &#x60;&#x60;cron-fire&#x60;&#x60; control-socket verb (never the API server channel) and its answer passed through (the gateway re-verifies the JWT). Gateway unreachable -&gt; 503 so NAS retries; deliberately NO local-execution fallback.
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -5486,6 +5486,8 @@ class DefaultApi {
   /// Parameters:
   /// * [providerId]
   /// * [profile]
+  /// * [mode]
+  /// * [sub]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -5499,6 +5501,8 @@ class DefaultApi {
   disconnectOauthProviderApiProvidersOauthProviderIdDelete({
     required String providerId,
     String? profile,
+    String? mode,
+    String? sub,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -5521,6 +5525,8 @@ class DefaultApi {
 
     final _queryParameters = <String, dynamic>{
       if (profile != null) r'profile': profile,
+      if (mode != null) r'mode': mode,
+      if (sub != null) r'sub': sub,
     };
 
     final _response = await _dio.request<Object>(
@@ -22979,7 +22985,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPatch({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23061,7 +23067,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_1({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPatch_1({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23143,7 +23149,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_2({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPatch_2({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23225,7 +23231,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_3({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPatch_3({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23307,7 +23313,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_4({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPatch_4({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23389,7 +23395,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_5({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPatch_5({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23471,7 +23477,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_6({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPatch_6({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -30357,7 +30363,7 @@ class DefaultApi {
   }
 
   /// Submit Oauth Code
-  /// Submit the auth code for PKCE flows. Token-protected.
+  /// Submit the auth code or pasted callback URL for PKCE flows. Token-protected. The provider lookup runs in the requested profile, the one &#x60;&#x60;/start&#x60;&#x60; found it in.
   ///
   /// Parameters:
   /// * [providerId]

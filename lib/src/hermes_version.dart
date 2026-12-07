@@ -4,4 +4,4 @@
 ///
 /// The package version on pub.dev is this value plus a build number
 /// (`0.23.5+1` is the first client generated for Hermes 0.23.5).
-const String hermesApiVersion = '0.23.5';
+const String hermesApiVersion = '0.23.6';
