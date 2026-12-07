@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Hermes Agent",
-    "version": "0.23.5"
+    "version": "0.23.6"
   },
   "paths": {
     "/api/memory/providers/{provider}/oauth/start": {
@@ -7308,6 +7308,38 @@
               ],
               "title": "Profile"
             }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mode"
+            }
+          },
+          {
+            "name": "sub",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sub"
+            }
           }
         ],
         "responses": {
@@ -7389,7 +7421,7 @@
     "/api/providers/oauth/{provider_id}/submit": {
       "post": {
         "summary": "Submit Oauth Code",
-        "description": "Submit the auth code for PKCE flows. Token-protected.",
+        "description": "Submit the auth code or pasted callback URL for PKCE flows. Token-protected. The provider\nlookup runs in the requested profile, the one ``/start`` found it in.",
         "operationId": "submit_oauth_code_api_providers_oauth__provider_id__submit_post",
         "parameters": [
           {
@@ -9229,7 +9261,7 @@
     "/api/cron/fire": {
       "post": {
         "summary": "Cron Fire Webhook",
-        "description": "Chronos managed-cron fire webhook (NAS -> agent) \u2014 gateway forwarder.\n\nGated by the NAS-minted JWT (path is in ``PUBLIC_API_PATHS``), not the\ndashboard cookie. Execution belongs to the GATEWAY process (it owns the live\nplatform adapters relay-fronted and E2EE targets need), so the fire is\nforwarded to the gateway api_server's own ``/api/cron/fire`` on loopback\nand its response passed through (the gateway re-verifies the JWT). Gateway\nunreachable -> 503 so NAS retries; deliberately NO local-execution fallback.",
+        "description": "Chronos managed-cron fire webhook (NAS -> agent) \u2014 gateway forwarder.\n\nGated by the NAS-minted JWT (path is in ``PUBLIC_API_PATHS``), not the\ndashboard cookie. Execution belongs to the GATEWAY process (it owns the live\nplatform adapters relay-fronted and E2EE targets need), so the fire is\nhanded to the gateway's ``cron-fire`` control-socket verb (never the API\nserver channel) and its answer passed through (the gateway re-verifies the\nJWT). Gateway unreachable -> 503 so NAS retries; deliberately NO\nlocal-execution fallback.",
         "operationId": "cron_fire_webhook_api_cron_fire_post",
         "responses": {
           "200": {
@@ -14847,141 +14879,9 @@
       }
     },
     "/api/relay/{connection_id}/{path}": {
-      "head": {
+      "patch": {
         "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
-        "parameters": [
-          {
-            "name": "connection_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Connection Id"
-            }
-          },
-          {
-            "name": "path",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Path"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
-        "parameters": [
-          {
-            "name": "connection_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Connection Id"
-            }
-          },
-          {
-            "name": "path",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Path"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "get": {
-        "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
-        "parameters": [
-          {
-            "name": "connection_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Connection Id"
-            }
-          },
-          {
-            "name": "path",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Path"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "options": {
-        "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
+        "operationId": "relay_http_api_relay__connection_id___path__patch",
         "parameters": [
           {
             "name": "connection_id",
@@ -15025,51 +14925,7 @@
       },
       "delete": {
         "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
-        "parameters": [
-          {
-            "name": "connection_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Connection Id"
-            }
-          },
-          {
-            "name": "path",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Path"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "patch": {
-        "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
+        "operationId": "relay_http_api_relay__connection_id___path__patch",
         "parameters": [
           {
             "name": "connection_id",
@@ -15113,7 +14969,183 @@
       },
       "put": {
         "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
+        "operationId": "relay_http_api_relay__connection_id___path__patch",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Connection Id"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "summary": "Relay Http",
+        "operationId": "relay_http_api_relay__connection_id___path__patch",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Connection Id"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Relay Http",
+        "operationId": "relay_http_api_relay__connection_id___path__patch",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Connection Id"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "summary": "Relay Http",
+        "operationId": "relay_http_api_relay__connection_id___path__patch",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Connection Id"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Relay Http",
+        "operationId": "relay_http_api_relay__connection_id___path__patch",
         "parameters": [
           {
             "name": "connection_id",

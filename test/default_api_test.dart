@@ -405,7 +405,7 @@ void main() {
 
     // Cron Fire Webhook
     //
-    // Chronos managed-cron fire webhook (NAS -> agent) — gateway forwarder.  Gated by the NAS-minted JWT (path is in ``PUBLIC_API_PATHS``), not the dashboard cookie. Execution belongs to the GATEWAY process (it owns the live platform adapters relay-fronted and E2EE targets need), so the fire is forwarded to the gateway api_server's own ``/api/cron/fire`` on loopback and its response passed through (the gateway re-verifies the JWT). Gateway unreachable -> 503 so NAS retries; deliberately NO local-execution fallback.
+    // Chronos managed-cron fire webhook (NAS -> agent) — gateway forwarder.  Gated by the NAS-minted JWT (path is in ``PUBLIC_API_PATHS``), not the dashboard cookie. Execution belongs to the GATEWAY process (it owns the live platform adapters relay-fronted and E2EE targets need), so the fire is handed to the gateway's ``cron-fire`` control-socket verb (never the API server channel) and its answer passed through (the gateway re-verifies the JWT). Gateway unreachable -> 503 so NAS retries; deliberately NO local-execution fallback.
     //
     //Future<Object> cronFireWebhookApiCronFirePost() async
     test('test cronFireWebhookApiCronFirePost', () async {
@@ -553,7 +553,7 @@ void main() {
     //
     // Disconnect an OAuth provider. Token-protected (matches /env/reveal).
     //
-    //Future<Object> disconnectOauthProviderApiProvidersOauthProviderIdDelete(String providerId, { String profile }) async
+    //Future<Object> disconnectOauthProviderApiProvidersOauthProviderIdDelete(String providerId, { String profile, String mode, String sub }) async
     test(
       'test disconnectOauthProviderApiProvidersOauthProviderIdDelete',
       () async {
@@ -2497,50 +2497,50 @@ void main() {
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPatch(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPatch', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_0(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_0', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPatch_0(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPatch_0', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_1(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_1', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPatch_1(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPatch_1', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_2(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_2', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPatch_2(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPatch_2', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_3(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_3', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPatch_3(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPatch_3', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_4(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_4', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPatch_4(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPatch_4', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_5(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_5', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPatch_5(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPatch_5', () async {
       // TODO
     });
 
@@ -3215,7 +3215,7 @@ void main() {
 
     // Submit Oauth Code
     //
-    // Submit the auth code for PKCE flows. Token-protected.
+    // Submit the auth code or pasted callback URL for PKCE flows. Token-protected. The provider lookup runs in the requested profile, the one ``/start`` found it in.
     //
     //Future<Object> submitOauthCodeApiProvidersOauthProviderIdSubmitPost(String providerId, OAuthSubmitBody oAuthSubmitBody, { String profile }) async
     test('test submitOauthCodeApiProvidersOauthProviderIdSubmitPost', () async {
