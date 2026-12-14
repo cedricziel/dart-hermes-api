@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **color** | **String** |  | [optional] 
 **defaultWorkdir** | **String** |  | [optional] 
 **projectId** | **String** |  | [optional] 
+**projectProfile** | **String** |  | [optional] 
 **switch_** | **bool** |  | [optional] [default to false]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

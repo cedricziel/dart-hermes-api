@@ -17,7 +17,7 @@ part 'config_update.g.dart';
 )
 class ConfigUpdate {
   /// Returns a new [ConfigUpdate] instance.
-  ConfigUpdate({required this.config, this.profile});
+  ConfigUpdate({required this.config, this.profile, this.unset});
 
   @JsonKey(name: r'config', required: true, includeIfNull: false)
   final Map<String, Object> config;
@@ -25,16 +25,22 @@ class ConfigUpdate {
   @JsonKey(name: r'profile', required: false, includeIfNull: false)
   final String? profile;
 
+  @JsonKey(name: r'unset', required: false, includeIfNull: false)
+  final List<List<String>>? unset;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ConfigUpdate &&
           other.config == config &&
-          other.profile == profile;
+          other.profile == profile &&
+          other.unset == unset;
 
   @override
   int get hashCode =>
-      config.hashCode + (profile == null ? 0 : profile.hashCode);
+      config.hashCode +
+      (profile == null ? 0 : profile.hashCode) +
+      unset.hashCode;
 
   factory ConfigUpdate.fromJson(Map<String, dynamic> json) =>
       _$ConfigUpdateFromJson(json);

@@ -8,13 +8,38 @@ void main() {
   // TODO add properties to the entity
 
   group(VoiceLiveSessionRequest, () {
-    // String sdp
+    // String engine (default value: 'gpt-live')
+    test('to test the property `engine`', () async {
+      // TODO
+    });
+
+    // String sdp (default value: '')
     test('to test the property `sdp`', () async {
       // TODO
     });
 
-    // List<Map<String, Object>> history
+    // List<Object> history
     test('to test the property `history`', () async {
+      // TODO
+    });
+
+    // String model
+    test('to test the property `model`', () async {
+      // TODO
+    });
+
+    // String voice
+    test('to test the property `voice`', () async {
+      // TODO
+    });
+
+    // String resumeHandle (default value: '')
+    test('to test the property `resumeHandle`', () async {
+      // TODO
+    });
+
+    // bool noSearch (default value: false)
+    test('to test the property `noSearch`', () async {
       // TODO
     });
   });

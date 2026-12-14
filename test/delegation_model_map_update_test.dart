@@ -8,7 +8,7 @@ void main() {
   // TODO add properties to the entity
 
   group(DelegationModelMapUpdate, () {
-    // List<Map<String, Object>> options
+    // List<Map<String, Object>?> options
     test('to test the property `options`', () async {
       // TODO
     });

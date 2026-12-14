@@ -19,6 +19,8 @@ abstract class _$RenameBoardBodyCWProxy {
 
   RenameBoardBody projectId(String? projectId);
 
+  RenameBoardBody projectProfile(String? projectProfile);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `RenameBoardBody(...).copyWith.fieldName(value)`.
@@ -34,6 +36,7 @@ abstract class _$RenameBoardBodyCWProxy {
     String? color,
     String? defaultWorkdir,
     String? projectId,
+    String? projectProfile,
   });
 }
 
@@ -64,6 +67,10 @@ class _$RenameBoardBodyCWProxyImpl implements _$RenameBoardBodyCWProxy {
   @override
   RenameBoardBody projectId(String? projectId) => call(projectId: projectId);
 
+  @override
+  RenameBoardBody projectProfile(String? projectProfile) =>
+      call(projectProfile: projectProfile);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `RenameBoardBody(...).copyWith.fieldName(value)`.
@@ -80,6 +87,7 @@ class _$RenameBoardBodyCWProxyImpl implements _$RenameBoardBodyCWProxy {
     Object? color = const $CopyWithPlaceholder(),
     Object? defaultWorkdir = const $CopyWithPlaceholder(),
     Object? projectId = const $CopyWithPlaceholder(),
+    Object? projectProfile = const $CopyWithPlaceholder(),
   }) {
     return RenameBoardBody(
       name: name == const $CopyWithPlaceholder()
@@ -106,6 +114,10 @@ class _$RenameBoardBodyCWProxyImpl implements _$RenameBoardBodyCWProxy {
           ? _value.projectId
           // ignore: cast_nullable_to_non_nullable
           : projectId as String?,
+      projectProfile: projectProfile == const $CopyWithPlaceholder()
+          ? _value.projectProfile
+          // ignore: cast_nullable_to_non_nullable
+          : projectProfile as String?,
     );
   }
 }
@@ -121,29 +133,29 @@ extension $RenameBoardBodyCopyWith on RenameBoardBody {
 // JsonSerializableGenerator
 // **************************************************************************
 
-RenameBoardBody _$RenameBoardBodyFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'RenameBoardBody',
-      json,
-      ($checkedConvert) {
-        final val = RenameBoardBody(
-          name: $checkedConvert('name', (v) => v as String?),
-          description: $checkedConvert('description', (v) => v as String?),
-          icon: $checkedConvert('icon', (v) => v as String?),
-          color: $checkedConvert('color', (v) => v as String?),
-          defaultWorkdir: $checkedConvert(
-            'default_workdir',
-            (v) => v as String?,
-          ),
-          projectId: $checkedConvert('project_id', (v) => v as String?),
-        );
-        return val;
-      },
-      fieldKeyMap: const {
-        'defaultWorkdir': 'default_workdir',
-        'projectId': 'project_id',
-      },
+RenameBoardBody _$RenameBoardBodyFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate(
+  'RenameBoardBody',
+  json,
+  ($checkedConvert) {
+    final val = RenameBoardBody(
+      name: $checkedConvert('name', (v) => v as String?),
+      description: $checkedConvert('description', (v) => v as String?),
+      icon: $checkedConvert('icon', (v) => v as String?),
+      color: $checkedConvert('color', (v) => v as String?),
+      defaultWorkdir: $checkedConvert('default_workdir', (v) => v as String?),
+      projectId: $checkedConvert('project_id', (v) => v as String?),
+      projectProfile: $checkedConvert('project_profile', (v) => v as String?),
     );
+    return val;
+  },
+  fieldKeyMap: const {
+    'defaultWorkdir': 'default_workdir',
+    'projectId': 'project_id',
+    'projectProfile': 'project_profile',
+  },
+);
 
 Map<String, dynamic> _$RenameBoardBodyToJson(RenameBoardBody instance) =>
     <String, dynamic>{
@@ -153,4 +165,5 @@ Map<String, dynamic> _$RenameBoardBodyToJson(RenameBoardBody instance) =>
       'color': ?instance.color,
       'default_workdir': ?instance.defaultWorkdir,
       'project_id': ?instance.projectId,
+      'project_profile': ?instance.projectProfile,
     };

@@ -1,3 +1,4 @@
+import 'package:hermes_api/src/model/adopt_desktop_half.dart';
 import 'package:hermes_api/src/model/agent_plugin_install_body.dart';
 import 'package:hermes_api/src/model/apply_body.dart';
 import 'package:hermes_api/src/model/audio_transcription_request.dart';
@@ -7,6 +8,8 @@ import 'package:hermes_api/src/model/browsed_download_body.dart';
 import 'package:hermes_api/src/model/bulk_delete_sessions.dart';
 import 'package:hermes_api/src/model/bulk_task_body.dart';
 import 'package:hermes_api/src/model/chat_image_upload.dart';
+import 'package:hermes_api/src/model/cloud_agent_token_request.dart';
+import 'package:hermes_api/src/model/cloud_machines_refresh.dart';
 import 'package:hermes_api/src/model/comment_body.dart';
 import 'package:hermes_api/src/model/config_update.dart';
 import 'package:hermes_api/src/model/consent_answer.dart';
@@ -32,6 +35,7 @@ import 'package:hermes_api/src/model/estimate_body.dart';
 import 'package:hermes_api/src/model/export_board_body.dart';
 import 'package:hermes_api/src/model/file_ticket_request.dart';
 import 'package:hermes_api/src/model/font_set_body.dart';
+import 'package:hermes_api/src/model/fs_rename.dart';
 import 'package:hermes_api/src/model/fs_write_text.dart';
 import 'package:hermes_api/src/model/git_branch_switch_body.dart';
 import 'package:hermes_api/src/model/git_commit_body.dart';
@@ -49,9 +53,9 @@ import 'package:hermes_api/src/model/job_id_body.dart';
 import 'package:hermes_api/src/model/learning_node_edit.dart';
 import 'package:hermes_api/src/model/learning_node_ref.dart';
 import 'package:hermes_api/src/model/link_body.dart';
-import 'package:hermes_api/src/model/mcp_catalog_install.dart';
 import 'package:hermes_api/src/model/mcp_enabled_toggle.dart';
 import 'package:hermes_api/src/model/mcp_server_create.dart';
+import 'package:hermes_api/src/model/mcp_server_tools_update.dart';
 import 'package:hermes_api/src/model/mcp_servers_replace.dart';
 import 'package:hermes_api/src/model/managed_directory_create.dart';
 import 'package:hermes_api/src/model/managed_file_delete.dart';
@@ -77,8 +81,10 @@ import 'package:hermes_api/src/model/pairing_approve.dart';
 import 'package:hermes_api/src/model/pairing_revoke.dart';
 import 'package:hermes_api/src/model/password_login_body.dart';
 import 'package:hermes_api/src/model/plugin_auto_update_body.dart';
+import 'package:hermes_api/src/model/plugin_capability_consent_body.dart';
 import 'package:hermes_api/src/model/plugin_providers_put_body.dart';
 import 'package:hermes_api/src/model/plugin_visibility_body.dart';
+import 'package:hermes_api/src/model/pool_claim_body.dart';
 import 'package:hermes_api/src/model/preferences_patch.dart';
 import 'package:hermes_api/src/model/profile_active_update.dart';
 import 'package:hermes_api/src/model/profile_create.dart';
@@ -89,6 +95,7 @@ import 'package:hermes_api/src/model/profile_import.dart';
 import 'package:hermes_api/src/model/profile_model_update.dart';
 import 'package:hermes_api/src/model/profile_rename.dart';
 import 'package:hermes_api/src/model/profile_soul_update.dart';
+import 'package:hermes_api/src/model/project_membership_edit.dart';
 import 'package:hermes_api/src/model/quickstart_body.dart';
 import 'package:hermes_api/src/model/raw_config_update.dart';
 import 'package:hermes_api/src/model/reassign_body.dart';
@@ -153,6 +160,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return (valueString == 'true' || valueString == '1') as ReturnType;
     case 'double':
       return (value is double ? value : double.parse('$value')) as ReturnType;
+    case 'AdoptDesktopHalf':
+      return AdoptDesktopHalf.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'AgentPluginInstallBody':
       return AgentPluginInstallBody.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -178,6 +188,12 @@ ReturnType deserialize<ReturnType, BaseType>(
       return BulkTaskBody.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ChatImageUpload':
       return ChatImageUpload.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CloudAgentTokenRequest':
+      return CloudAgentTokenRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CloudMachinesRefresh':
+      return CloudMachinesRefresh.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'CommentBody':
       return CommentBody.fromJson(value as Map<String, dynamic>) as ReturnType;
@@ -246,6 +262,8 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'FontSetBody':
       return FontSetBody.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'FsRename':
+      return FsRename.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'FsWriteText':
       return FsWriteText.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'GitBranchSwitchBody':
@@ -290,14 +308,14 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'LinkBody':
       return LinkBody.fromJson(value as Map<String, dynamic>) as ReturnType;
-    case 'MCPCatalogInstall':
-      return MCPCatalogInstall.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
     case 'MCPEnabledToggle':
       return MCPEnabledToggle.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'MCPServerCreate':
       return MCPServerCreate.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MCPServerToolsUpdate':
+      return MCPServerToolsUpdate.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'MCPServersReplace':
       return MCPServersReplace.fromJson(value as Map<String, dynamic>)
@@ -372,11 +390,17 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'PluginAutoUpdateBody':
       return PluginAutoUpdateBody.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'PluginCapabilityConsentBody':
+      return PluginCapabilityConsentBody.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'PluginProvidersPutBody':
       return PluginProvidersPutBody.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'PluginVisibilityBody':
       return PluginVisibilityBody.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PoolClaimBody':
+      return PoolClaimBody.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'PreferencesPatch':
       return PreferencesPatch.fromJson(value as Map<String, dynamic>)
@@ -407,6 +431,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'ProfileSoulUpdate':
       return ProfileSoulUpdate.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'ProjectMembershipEdit':
+      return ProjectMembershipEdit.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'QuickstartBody':
       return QuickstartBody.fromJson(value as Map<String, dynamic>)

@@ -17,10 +17,13 @@ part 'preferences_patch.g.dart';
 )
 class PreferencesPatch {
   /// Returns a new [PreferencesPatch] instance.
-  PreferencesPatch({this.values, this.seed = false});
+  PreferencesPatch({this.values, this.bases, this.seed = false});
 
   @JsonKey(name: r'values', required: false, includeIfNull: false)
   final Map<String, String?>? values;
+
+  @JsonKey(name: r'bases', required: false, includeIfNull: false)
+  final Map<String, String?>? bases;
 
   @JsonKey(
     defaultValue: false,
@@ -33,10 +36,13 @@ class PreferencesPatch {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is PreferencesPatch && other.values == values && other.seed == seed;
+      other is PreferencesPatch &&
+          other.values == values &&
+          other.bases == bases &&
+          other.seed == seed;
 
   @override
-  int get hashCode => values.hashCode + seed.hashCode;
+  int get hashCode => values.hashCode + bases.hashCode + seed.hashCode;
 
   factory PreferencesPatch.fromJson(Map<String, dynamic> json) =>
       _$PreferencesPatchFromJson(json);

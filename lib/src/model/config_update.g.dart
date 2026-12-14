@@ -11,6 +11,8 @@ abstract class _$ConfigUpdateCWProxy {
 
   ConfigUpdate profile(String? profile);
 
+  ConfigUpdate unset(List<List<String>>? unset);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ConfigUpdate(...).copyWith.fieldName(value)`.
@@ -19,7 +21,11 @@ abstract class _$ConfigUpdateCWProxy {
   /// ```dart
   /// ConfigUpdate(...).copyWith(id: 12, name: "My name")
   /// ```
-  ConfigUpdate call({Map<String, Object> config, String? profile});
+  ConfigUpdate call({
+    Map<String, Object> config,
+    String? profile,
+    List<List<String>>? unset,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -35,6 +41,9 @@ class _$ConfigUpdateCWProxyImpl implements _$ConfigUpdateCWProxy {
   @override
   ConfigUpdate profile(String? profile) => call(profile: profile);
 
+  @override
+  ConfigUpdate unset(List<List<String>>? unset) => call(unset: unset);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ConfigUpdate(...).copyWith.fieldName(value)`.
@@ -47,6 +56,7 @@ class _$ConfigUpdateCWProxyImpl implements _$ConfigUpdateCWProxy {
   ConfigUpdate call({
     Object? config = const $CopyWithPlaceholder(),
     Object? profile = const $CopyWithPlaceholder(),
+    Object? unset = const $CopyWithPlaceholder(),
   }) {
     return ConfigUpdate(
       config: config == const $CopyWithPlaceholder() || config == null
@@ -57,6 +67,10 @@ class _$ConfigUpdateCWProxyImpl implements _$ConfigUpdateCWProxy {
           ? _value.profile
           // ignore: cast_nullable_to_non_nullable
           : profile as String?,
+      unset: unset == const $CopyWithPlaceholder()
+          ? _value.unset
+          // ignore: cast_nullable_to_non_nullable
+          : unset as List<List<String>>?,
     );
   }
 }
@@ -72,20 +86,30 @@ extension $ConfigUpdateCopyWith on ConfigUpdate {
 // JsonSerializableGenerator
 // **************************************************************************
 
-ConfigUpdate _$ConfigUpdateFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('ConfigUpdate', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['config']);
-      final val = ConfigUpdate(
-        config: $checkedConvert(
-          'config',
-          (v) => (v as Map<String, dynamic>).map(
-            (k, e) => MapEntry(k, e as Object),
-          ),
-        ),
-        profile: $checkedConvert('profile', (v) => v as String?),
-      );
-      return val;
-    });
+ConfigUpdate _$ConfigUpdateFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('ConfigUpdate', json, ($checkedConvert) {
+  $checkKeys(json, requiredKeys: const ['config']);
+  final val = ConfigUpdate(
+    config: $checkedConvert(
+      'config',
+      (v) =>
+          (v as Map<String, dynamic>).map((k, e) => MapEntry(k, e as Object)),
+    ),
+    profile: $checkedConvert('profile', (v) => v as String?),
+    unset: $checkedConvert(
+      'unset',
+      (v) => (v as List<dynamic>?)
+          ?.map((e) => (e as List<dynamic>).map((e) => e as String).toList())
+          .toList(),
+    ),
+  );
+  return val;
+});
 
 Map<String, dynamic> _$ConfigUpdateToJson(ConfigUpdate instance) =>
-    <String, dynamic>{'config': instance.config, 'profile': ?instance.profile};
+    <String, dynamic>{
+      'config': instance.config,
+      'profile': ?instance.profile,
+      'unset': ?instance.unset,
+    };

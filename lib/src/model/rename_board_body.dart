@@ -29,6 +29,8 @@ class RenameBoardBody {
     this.defaultWorkdir,
 
     this.projectId,
+
+    this.projectProfile,
   });
 
   @JsonKey(name: r'name', required: false, includeIfNull: false)
@@ -49,6 +51,9 @@ class RenameBoardBody {
   @JsonKey(name: r'project_id', required: false, includeIfNull: false)
   final String? projectId;
 
+  @JsonKey(name: r'project_profile', required: false, includeIfNull: false)
+  final String? projectProfile;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -58,7 +63,8 @@ class RenameBoardBody {
           other.icon == icon &&
           other.color == color &&
           other.defaultWorkdir == defaultWorkdir &&
-          other.projectId == projectId;
+          other.projectId == projectId &&
+          other.projectProfile == projectProfile;
 
   @override
   int get hashCode =>
@@ -67,7 +73,8 @@ class RenameBoardBody {
       (icon == null ? 0 : icon.hashCode) +
       (color == null ? 0 : color.hashCode) +
       (defaultWorkdir == null ? 0 : defaultWorkdir.hashCode) +
-      (projectId == null ? 0 : projectId.hashCode);
+      (projectId == null ? 0 : projectId.hashCode) +
+      (projectProfile == null ? 0 : projectProfile.hashCode);
 
   factory RenameBoardBody.fromJson(Map<String, dynamic> json) =>
       _$RenameBoardBodyFromJson(json);

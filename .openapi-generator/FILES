@@ -3,6 +3,7 @@
 README.md
 analysis_options.yaml
 build.yaml
+doc/AdoptDesktopHalf.md
 doc/AgentPluginInstallBody.md
 doc/ApplyBody.md
 doc/AudioTranscriptionRequest.md
@@ -12,6 +13,8 @@ doc/BrowsedDownloadBody.md
 doc/BulkDeleteSessions.md
 doc/BulkTaskBody.md
 doc/ChatImageUpload.md
+doc/CloudAgentTokenRequest.md
+doc/CloudMachinesRefresh.md
 doc/CommentBody.md
 doc/ConfigUpdate.md
 doc/ConsentAnswer.md
@@ -38,6 +41,7 @@ doc/EstimateBody.md
 doc/ExportBoardBody.md
 doc/FileTicketRequest.md
 doc/FontSetBody.md
+doc/FsRename.md
 doc/FsWriteText.md
 doc/GitBranchSwitchBody.md
 doc/GitCommitBody.md
@@ -55,9 +59,9 @@ doc/JobIdBody.md
 doc/LearningNodeEdit.md
 doc/LearningNodeRef.md
 doc/LinkBody.md
-doc/MCPCatalogInstall.md
 doc/MCPEnabledToggle.md
 doc/MCPServerCreate.md
+doc/MCPServerToolsUpdate.md
 doc/MCPServersReplace.md
 doc/ManagedDirectoryCreate.md
 doc/ManagedFileDelete.md
@@ -83,8 +87,10 @@ doc/PairingApprove.md
 doc/PairingRevoke.md
 doc/PasswordLoginBody.md
 doc/PluginAutoUpdateBody.md
+doc/PluginCapabilityConsentBody.md
 doc/PluginProvidersPutBody.md
 doc/PluginVisibilityBody.md
+doc/PoolClaimBody.md
 doc/PreferencesPatch.md
 doc/ProfileActiveUpdate.md
 doc/ProfileCreate.md
@@ -95,6 +101,7 @@ doc/ProfileImport.md
 doc/ProfileModelUpdate.md
 doc/ProfileRename.md
 doc/ProfileSoulUpdate.md
+doc/ProjectMembershipEdit.md
 doc/QuickstartBody.md
 doc/RawConfigUpdate.md
 doc/ReassignBody.md
@@ -145,6 +152,7 @@ lib/src/auth/basic_auth.dart
 lib/src/auth/bearer_auth.dart
 lib/src/auth/oauth.dart
 lib/src/deserialize.dart
+lib/src/model/adopt_desktop_half.dart
 lib/src/model/agent_plugin_install_body.dart
 lib/src/model/apply_body.dart
 lib/src/model/audio_transcription_request.dart
@@ -154,6 +162,8 @@ lib/src/model/browsed_download_body.dart
 lib/src/model/bulk_delete_sessions.dart
 lib/src/model/bulk_task_body.dart
 lib/src/model/chat_image_upload.dart
+lib/src/model/cloud_agent_token_request.dart
+lib/src/model/cloud_machines_refresh.dart
 lib/src/model/comment_body.dart
 lib/src/model/config_update.dart
 lib/src/model/consent_answer.dart
@@ -179,6 +189,7 @@ lib/src/model/estimate_body.dart
 lib/src/model/export_board_body.dart
 lib/src/model/file_ticket_request.dart
 lib/src/model/font_set_body.dart
+lib/src/model/fs_rename.dart
 lib/src/model/fs_write_text.dart
 lib/src/model/git_branch_switch_body.dart
 lib/src/model/git_commit_body.dart
@@ -199,9 +210,9 @@ lib/src/model/link_body.dart
 lib/src/model/managed_directory_create.dart
 lib/src/model/managed_file_delete.dart
 lib/src/model/managed_file_upload.dart
-lib/src/model/mcp_catalog_install.dart
 lib/src/model/mcp_enabled_toggle.dart
 lib/src/model/mcp_server_create.dart
+lib/src/model/mcp_server_tools_update.dart
 lib/src/model/mcp_servers_replace.dart
 lib/src/model/memory_provider_config_update.dart
 lib/src/model/memory_provider_select.dart
@@ -224,8 +235,10 @@ lib/src/model/pairing_approve.dart
 lib/src/model/pairing_revoke.dart
 lib/src/model/password_login_body.dart
 lib/src/model/plugin_auto_update_body.dart
+lib/src/model/plugin_capability_consent_body.dart
 lib/src/model/plugin_providers_put_body.dart
 lib/src/model/plugin_visibility_body.dart
+lib/src/model/pool_claim_body.dart
 lib/src/model/preferences_patch.dart
 lib/src/model/profile_active_update.dart
 lib/src/model/profile_create.dart
@@ -236,6 +249,7 @@ lib/src/model/profile_import.dart
 lib/src/model/profile_model_update.dart
 lib/src/model/profile_rename.dart
 lib/src/model/profile_soul_update.dart
+lib/src/model/project_membership_edit.dart
 lib/src/model/quickstart_body.dart
 lib/src/model/raw_config_update.dart
 lib/src/model/reassign_body.dart
@@ -278,6 +292,7 @@ lib/src/model/webhook_enabled_toggle.dart
 lib/src/model/whats_app_onboarding_apply.dart
 lib/src/model/whats_app_onboarding_start.dart
 pubspec.yaml
+test/adopt_desktop_half_test.dart
 test/agent_plugin_install_body_test.dart
 test/apply_body_test.dart
 test/audio_transcription_request_test.dart
@@ -287,6 +302,8 @@ test/browsed_download_body_test.dart
 test/bulk_delete_sessions_test.dart
 test/bulk_task_body_test.dart
 test/chat_image_upload_test.dart
+test/cloud_agent_token_request_test.dart
+test/cloud_machines_refresh_test.dart
 test/comment_body_test.dart
 test/config_update_test.dart
 test/consent_answer_test.dart
@@ -313,6 +330,7 @@ test/estimate_body_test.dart
 test/export_board_body_test.dart
 test/file_ticket_request_test.dart
 test/font_set_body_test.dart
+test/fs_rename_test.dart
 test/fs_write_text_test.dart
 test/git_branch_switch_body_test.dart
 test/git_commit_body_test.dart
@@ -333,9 +351,9 @@ test/link_body_test.dart
 test/managed_directory_create_test.dart
 test/managed_file_delete_test.dart
 test/managed_file_upload_test.dart
-test/mcp_catalog_install_test.dart
 test/mcp_enabled_toggle_test.dart
 test/mcp_server_create_test.dart
+test/mcp_server_tools_update_test.dart
 test/mcp_servers_replace_test.dart
 test/memory_provider_config_update_test.dart
 test/memory_provider_select_test.dart
@@ -358,8 +376,10 @@ test/pairing_approve_test.dart
 test/pairing_revoke_test.dart
 test/password_login_body_test.dart
 test/plugin_auto_update_body_test.dart
+test/plugin_capability_consent_body_test.dart
 test/plugin_providers_put_body_test.dart
 test/plugin_visibility_body_test.dart
+test/pool_claim_body_test.dart
 test/preferences_patch_test.dart
 test/profile_active_update_test.dart
 test/profile_create_test.dart
@@ -370,6 +390,7 @@ test/profile_import_test.dart
 test/profile_model_update_test.dart
 test/profile_rename_test.dart
 test/profile_soul_update_test.dart
+test/project_membership_edit_test.dart
 test/quickstart_body_test.dart
 test/raw_config_update_test.dart
 test/reassign_body_test.dart

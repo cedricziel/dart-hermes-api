@@ -11,5 +11,10 @@ void main() {
     test('to test the property `output`', () async {
       // TODO
     });
+
+    // bool routinesPaused (default value: false)
+    test('to test the property `routinesPaused`', () async {
+      // TODO
+    });
   });
 }

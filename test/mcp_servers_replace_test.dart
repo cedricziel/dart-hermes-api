@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the entity
 
   group(MCPServersReplace, () {
-    // Map<String, Map<String, Object>> servers (default value: {})
+    // Map<String, Map<String, Object>?> servers (default value: {})
     test('to test the property `servers`', () async {
       // TODO
     });

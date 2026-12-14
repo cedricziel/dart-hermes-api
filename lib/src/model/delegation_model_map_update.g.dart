@@ -7,7 +7,7 @@ part of 'delegation_model_map_update.dart';
 // **************************************************************************
 
 abstract class _$DelegationModelMapUpdateCWProxy {
-  DelegationModelMapUpdate options(List<Map<String, Object>> options);
+  DelegationModelMapUpdate options(List<Map<String, Object>?> options);
 
   DelegationModelMapUpdate default_(String? default_);
 
@@ -22,7 +22,7 @@ abstract class _$DelegationModelMapUpdateCWProxy {
   /// DelegationModelMapUpdate(...).copyWith(id: 12, name: "My name")
   /// ```
   DelegationModelMapUpdate call({
-    List<Map<String, Object>> options,
+    List<Map<String, Object>?> options,
     String? default_,
     String? profile,
   });
@@ -37,7 +37,7 @@ class _$DelegationModelMapUpdateCWProxyImpl
   final DelegationModelMapUpdate _value;
 
   @override
-  DelegationModelMapUpdate options(List<Map<String, Object>> options) =>
+  DelegationModelMapUpdate options(List<Map<String, Object>?> options) =>
       call(options: options);
 
   @override
@@ -65,7 +65,7 @@ class _$DelegationModelMapUpdateCWProxyImpl
       options: options == const $CopyWithPlaceholder() || options == null
           ? _value.options
           // ignore: cast_nullable_to_non_nullable
-          : options as List<Map<String, Object>>,
+          : options as List<Map<String, Object>?>,
       default_: default_ == const $CopyWithPlaceholder()
           ? _value.default_
           // ignore: cast_nullable_to_non_nullable
@@ -99,7 +99,7 @@ DelegationModelMapUpdate _$DelegationModelMapUpdateFromJson(
       'options',
       (v) => (v as List<dynamic>)
           .map(
-            (e) => (e as Map<String, dynamic>).map(
+            (e) => (e as Map<String, dynamic>?)?.map(
               (k, e) => MapEntry(k, e as Object),
             ),
           )

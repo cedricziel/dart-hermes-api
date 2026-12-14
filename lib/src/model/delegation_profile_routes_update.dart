@@ -26,7 +26,7 @@ class DelegationProfileRoutesUpdate {
   });
 
   @JsonKey(name: r'profiles', required: true, includeIfNull: false)
-  final List<Map<String, Object>> profiles;
+  final List<Map<String, Object>?> profiles;
 
   @JsonKey(name: r'default', required: false, includeIfNull: false)
   final String? default_;

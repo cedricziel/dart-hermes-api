@@ -17,29 +17,15 @@ part 'debug_share_request.g.dart';
 )
 class DebugShareRequest {
   /// Returns a new [DebugShareRequest] instance.
-  DebugShareRequest({
-    this.consent = false,
-
-    this.redact = true,
-
-    this.lines = 200,
-  });
+  DebugShareRequest({this.nousConsent = false, this.lines = 200});
 
   @JsonKey(
     defaultValue: false,
-    name: r'consent',
+    name: r'nous_consent',
     required: false,
     includeIfNull: false,
   )
-  final bool? consent;
-
-  @JsonKey(
-    defaultValue: true,
-    name: r'redact',
-    required: false,
-    includeIfNull: false,
-  )
-  final bool? redact;
+  final bool? nousConsent;
 
   @JsonKey(
     defaultValue: 200,
@@ -53,12 +39,11 @@ class DebugShareRequest {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is DebugShareRequest &&
-          other.consent == consent &&
-          other.redact == redact &&
+          other.nousConsent == nousConsent &&
           other.lines == lines;
 
   @override
-  int get hashCode => consent.hashCode + redact.hashCode + lines.hashCode;
+  int get hashCode => nousConsent.hashCode + lines.hashCode;
 
   factory DebugShareRequest.fromJson(Map<String, dynamic> json) =>
       _$DebugShareRequestFromJson(json);

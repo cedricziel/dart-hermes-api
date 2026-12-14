@@ -26,7 +26,7 @@ class DelegationModelMapUpdate {
   });
 
   @JsonKey(name: r'options', required: true, includeIfNull: false)
-  final List<Map<String, Object>> options;
+  final List<Map<String, Object>?> options;
 
   @JsonKey(name: r'default', required: false, includeIfNull: false)
   final String? default_;

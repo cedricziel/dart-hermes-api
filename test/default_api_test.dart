@@ -53,6 +53,15 @@ void main() {
       // TODO
     });
 
+    // Adopt Desktop Plugin Half
+    //
+    // Electron's ``adoptDesktopHalf``: \"Use vX in the app\" makes the app's copy of a package the desktop half from that agent's installed package.
+    //
+    //Future<Map<String, Object?>> adoptDesktopPluginHalfApiDesktopPluginsAdoptPost(AdoptDesktopHalf adoptDesktopHalf) async
+    test('test adoptDesktopPluginHalfApiDesktopPluginsAdoptPost', () async {
+      // TODO
+    });
+
     // Append Transfer Chunk
     //
     // Append one base64 chunk to a transfer upload; ``upload_id`` empty at offset 0 starts one.
@@ -265,11 +274,20 @@ void main() {
       // TODO
     });
 
+    // Cancel Hermes Update
+    //
+    // Cancel an in-flight ``hermes update`` through the atomic pre-commit cancel gate.
+    //
+    //Future<Object> cancelHermesUpdateApiHermesUpdateCancelPost() async
+    test('test cancelHermesUpdateApiHermesUpdateCancelPost', () async {
+      // TODO
+    });
+
     // Cancel Mcp Oauth Flow
     //
     // Cancel an in-flight flow. mark_error unblocks the worker so it frees the per-server \"already in progress\" slot — otherwise a renderer that stops polling leaves the flow squatting until the 300s callback timeout and every retry 409s. Idempotent: a settled flow is left as-is.
     //
-    //Future<Object> cancelMcpOauthFlowApiMcpOauthFlowsFlowIdDelete(String flowId) async
+    //Future<Object> cancelMcpOauthFlowApiMcpOauthFlowsFlowIdDelete(String flowId, { String profile }) async
     test('test cancelMcpOauthFlowApiMcpOauthFlowsFlowIdDelete', () async {
       // TODO
     });
@@ -302,7 +320,7 @@ void main() {
 
     // Check Hermes Update
     //
-    // Report whether a Hermes update is available, without applying it.  Returns install_method ('apt'|'git'|'docker'|'nix'|'nixos'|'unknown'), current_version, behind (commits behind, 0 = up to date, -1 = unknown count, null = check could not run), update_available, can_apply (git only — the dashboard button can apply in place), update_command, message (guidance for non-applyable methods) and, for git installs that are behind, commits [{sha, summary, author, at}] (additive; existing consumers ignore it).
+    // Report whether a Hermes update is available, without applying it.  Returns install_method ('apt'|'git'|'docker'|'nix'|'nixos'|'unknown'), current_version, behind (commits behind, 0 = up to date, -1 = unknown count, null = check could not run), update_available, can_apply (git only — the dashboard button can apply in place), channel_selectable (git source installs that can persist a channel via POST /api/hermes/update/channel), update_command, message (guidance for non-applyable methods), channel/branch/source_version/ ahead_of_release when resolved, and for git installs that are behind, commits [{sha, summary, author, at}] (additive; existing consumers ignore them).
     //
     //Future<Object> checkHermesUpdateApiHermesUpdateCheckGet({ bool force, String profile }) async
     test('test checkHermesUpdateApiHermesUpdateCheckGet', () async {
@@ -316,10 +334,33 @@ void main() {
       // TODO
     });
 
+    // Claim Pool Instance
+    //
+    //Future<Object> claimPoolInstanceApiPoolClaimPost(PoolClaimBody poolClaimBody) async
+    test('test claimPoolInstanceApiPoolClaimPost', () async {
+      // TODO
+    });
+
     // Clear Pending Pairing
     //
     //Future<Object> clearPendingPairingApiPairingClearPendingPost({ String profile }) async
     test('test clearPendingPairingApiPairingClearPendingPost', () async {
+      // TODO
+    });
+
+    // Cloud Machines
+    //
+    // The install account and its cached listing; a listing older than 60 s re-lists in the background.
+    //
+    //Future<Object> cloudMachinesApiCloudMachinesGet() async
+    test('test cloudMachinesApiCloudMachinesGet', () async {
+      // TODO
+    });
+
+    // Connect Cloud Agent
+    //
+    //Future<Object> connectCloudAgentApiCloudAgentsAgentIdConnectPost(String agentId, { String account }) async
+    test('test connectCloudAgentApiCloudAgentsAgentIdConnectPost', () async {
       // TODO
     });
 
@@ -389,7 +430,7 @@ void main() {
 
     // Create Voice Live Session
     //
-    // Exchange the renderer's WebRTC SDP offer for a GPT-Live session answer.  The project API key stays on this host; the renderer only receives the session id and the SDP answer. Client delegation is fixed at creation: every ``session.delegation.created`` the renderer receives becomes a Hermes turn on the session it belongs to.
+    // Open a session on one live voice engine with the profile's credentials.  Vendor keys stay on this host. GPT-Live exchanges the renderer's WebRTC SDP offer for the answer (client delegation fixed at creation). Gemini Live mints a single-use token with the persona and hand-off tools locked into it server-side. Grok Voice mints a short-lived client secret and returns the server-built ``session_update`` (persona + tools), which the renderer sends verbatim on connect; the secret itself does not lock it. ElevenLabs Realtime mints its secret with the whole session (persona + tools) and returns the same ``session_update``. Every answer carries ``greeting`` (``voice.greeting``).
     //
     //Future<Object> createVoiceLiveSessionApiAudioVoiceLiveSessionPost(VoiceLiveSessionRequest voiceLiveSessionRequest, { String profile }) async
     test('test createVoiceLiveSessionApiAudioVoiceLiveSessionPost', () async {
@@ -405,7 +446,7 @@ void main() {
 
     // Cron Fire Webhook
     //
-    // Chronos managed-cron fire webhook (NAS -> agent) — gateway forwarder.  Gated by the NAS-minted JWT (path is in ``PUBLIC_API_PATHS``), not the dashboard cookie. Execution belongs to the GATEWAY process (it owns the live platform adapters relay-fronted and E2EE targets need), so the fire is forwarded to the gateway api_server's own ``/api/cron/fire`` on loopback and its response passed through (the gateway re-verifies the JWT). Gateway unreachable -> 503 so NAS retries; deliberately NO local-execution fallback.
+    // Chronos managed-cron fire webhook (NAS -> agent) — gateway forwarder.  Gated by the NAS-minted JWT (path is in ``PUBLIC_API_PATHS``), not the dashboard cookie. Execution belongs to the GATEWAY process (it owns the live platform adapters relay-fronted and E2EE targets need), so the fire is handed to the gateway's ``cron-fire`` control-socket verb (never the API server channel) and its answer passed through (the gateway re-verifies the JWT). Gateway unreachable -> 503 so NAS retries; deliberately NO local-execution fallback.
     //
     //Future<Object> cronFireWebhookApiCronFirePost() async
     test('test cronFireWebhookApiCronFirePost', () async {
@@ -511,7 +552,9 @@ void main() {
 
     // Delete Session Endpoint
     //
-    //Future<Object> deleteSessionEndpointApiSessionsSessionIdDelete(String sessionId, { String profile, String requestId, int expectedRevision, int expectedGeneration }) async
+    // ``keep_pinned``: a bulk clean-up's delete, refused (409 ``session_pinned``) when any row it would remove is pinned.
+    //
+    //Future<Object> deleteSessionEndpointApiSessionsSessionIdDelete(String sessionId, { String profile, String requestId, int expectedRevision, int expectedGeneration, bool keepPinned }) async
     test('test deleteSessionEndpointApiSessionsSessionIdDelete', () async {
       // TODO
     });
@@ -553,7 +596,7 @@ void main() {
     //
     // Disconnect an OAuth provider. Token-protected (matches /env/reveal).
     //
-    //Future<Object> disconnectOauthProviderApiProvidersOauthProviderIdDelete(String providerId, { String profile }) async
+    //Future<Object> disconnectOauthProviderApiProvidersOauthProviderIdDelete(String providerId, { String profile, String mode, String sub }) async
     test(
       'test disconnectOauthProviderApiProvidersOauthProviderIdDelete',
       () async {
@@ -595,6 +638,16 @@ void main() {
     test('test downloadManagedFileApiFilesDownloadGet', () async {
       // TODO
     });
+
+    // Download Profile Export Endpoint
+    //
+    //Future<Object> downloadProfileExportEndpointApiProfilesNameExportDownloadPost(String name, { ProfileExport profileExport }) async
+    test(
+      'test downloadProfileExportEndpointApiProfilesNameExportDownloadPost',
+      () async {
+        // TODO
+      },
+    );
 
     // Enable Webhooks
     //
@@ -705,6 +758,24 @@ void main() {
       // TODO
     });
 
+    // Fs Rename
+    //
+    // Rename a workspace file or directory in place (server-backed File Browser rename).
+    //
+    //Future<Object> fsRenameApiFsRenamePost(FsRename fsRename, { String profile }) async
+    test('test fsRenameApiFsRenamePost', () async {
+      // TODO
+    });
+
+    // Fs Stat
+    //
+    // Return lightweight change metadata for a readable file without reading its bytes.
+    //
+    //Future<Object> fsStatApiFsStatGet(String path, { String profile, String sessionId }) async
+    test('test fsStatApiFsStatGet', () async {
+      // TODO
+    });
+
     // Fs Write Text
     //
     // Overwrite (or create) a UTF-8 text file for the in-app spot editor.  Mirrors the Electron ``hermes:fs:writeText`` hardening: path validated by ``_fs_path``, the parent must already exist (never build trees), only regular files may be replaced, payload size-capped, staged to a sibling temp file and ``os.replace``-d so a crash can't truncate the original. Stale-on-disk detection is the client's job (re-read before save). The target resolves as ``read-text`` resolves it, ``session_id`` included, so a file saves to the same place it was read from, behind the same guards: the sensitive-file denylist and a locked managed-files root (#95306).
@@ -745,7 +816,7 @@ void main() {
     //
     // Tail an action log and report whether the process is still running.
     //
-    //Future<Object> getActionStatusApiActionsNameStatusGet(String name, { int lines }) async
+    //Future<Object> getActionStatusApiActionsNameStatusGet(String name, { int lines, String actionId }) async
     test('test getActionStatusApiActionsNameStatusGet', () async {
       // TODO
     });
@@ -824,6 +895,15 @@ void main() {
     //
     //Future<Object> getConfigApiPluginsKanbanConfigGet({ String profile }) async
     test('test getConfigApiPluginsKanbanConfigGet', () async {
+      // TODO
+    });
+
+    // Get Config Issues
+    //
+    // The startup config.yaml warnings (``print_config_warnings``) for clients that never see stderr.  The gateway and classic CLI print these at launch; Desktop and the dashboard read them here so a section Hermes ignores (a custom provider missing its URL, a bad timezone) is not silent there.
+    //
+    //Future<Object> getConfigIssuesApiConfigIssuesGet({ String profile }) async
+    test('test getConfigIssuesApiConfigIssuesGet', () async {
       // TODO
     });
 
@@ -924,6 +1004,15 @@ void main() {
     //
     //Future<Object> getEnvVarsApiEnvGet({ String profile }) async
     test('test getEnvVarsApiEnvGet', () async {
+      // TODO
+    });
+
+    // Get Gemini Live Models
+    //
+    // Return conversational Gemini Live (``bidiGenerateContent``) models for the active profile.  Only non-secret model metadata is returned; the Gemini API key stays server-side.
+    //
+    //Future<Object> getGeminiLiveModelsApiAudioVoiceLiveGeminiModelsGet({ bool includeAll, String profile }) async
+    test('test getGeminiLiveModelsApiAudioVoiceLiveGeminiModelsGet', () async {
       // TODO
     });
 
@@ -1044,7 +1133,7 @@ void main() {
 
     // Get Model Info
     //
-    // Resolved metadata for the configured model: auto-detected vs configured context length (so the UI can show \"Auto-detected: 200K\" beside the override) plus models.dev capabilities when available.
+    // Resolved metadata for the model a new session runs on: auto-detected vs configured context length (so the UI can show \"Auto-detected: 200K\" beside the override) plus models.dev capabilities when available.
     //
     //Future<Object> getModelInfoApiModelInfoGet({ String profile }) async
     test('test getModelInfoApiModelInfoGet', () async {
@@ -1055,7 +1144,7 @@ void main() {
     //
     // Authenticated providers + curated model lists — REST twin of the ``model.options`` JSON-RPC on tui_gateway, same response shape so ``ModelPickerDialog`` shares the types. ``profile`` scopes the picker context so the Models page reads the SAME profile /api/model/set writes. ``refresh`` busts the per-provider model-id disk cache (picker's explicit \"Refresh Models\"); normal opens stay on the 1h cache.
     //
-    //Future<Object> getModelOptionsApiModelOptionsGet({ String profile, bool refresh, bool includeUnconfigured, bool explicitOnly }) async
+    //Future<Object> getModelOptionsApiModelOptionsGet({ String profile, bool refresh, bool includeUnconfigured, bool explicitOnly, bool pickerUsage }) async
     test('test getModelOptionsApiModelOptionsGet', () async {
       // TODO
     });
@@ -1150,16 +1239,16 @@ void main() {
 
     // Get Profiles Sessions
     //
-    // Unified, read-only session list aggregated across ALL profiles: opens each profile's ``state.db`` directly (no dashboard backend per profile) and tags rows with their owning ``profile``. Rows omit ``system_prompt`` / ``model_config`` unless ``full=1`` — same projection as ``/api/sessions``.
+    // Unified, read-only session list aggregated across ALL profiles: opens each profile's ``state.db`` directly (no dashboard backend per profile) and tags rows with their owning ``profile``. Rows omit ``system_prompt`` / ``model_config`` unless ``full=1`` — same projection as ``/api/sessions``. ``search`` / ``active_before`` / ``max_messages`` / ``exclude_pinned`` filter rows server-side (:class:`_ListRowFilter`); the answer echoes the applied ``search``.  Clients revalidate this aggregate with If-None-Match, so it gets the same conditional treatment as ``/api/sessions`` (#165247): content ETag + no-cache, and a matching validator answered 304 with zero bytes.
     //
-    //Future<Object> getProfilesSessionsApiProfilesSessionsGet({ int limit, int offset, int minMessages, String archived, String order, String profile, String source_, String sources, String excludeSources, bool full }) async
+    //Future<Object> getProfilesSessionsApiProfilesSessionsGet({ int limit, int offset, int minMessages, String archived, String order, String profile, String source_, String sources, String excludeSources, bool full, String search, num activeBefore, int maxMessages, bool excludePinned }) async
     test('test getProfilesSessionsApiProfilesSessionsGet', () async {
       // TODO
     });
 
     // Get Profiles Sessions Sidebar
     //
-    // Batched sidebar session slices (recents / cron / messaging) — one profile-DB open per refresh instead of three ``/api/profiles/sessions`` calls. Same row projection and 300s active heuristic as the per-slice endpoint; all slices use ``min_messages=1`` / ``archived=exclude`` / recency order.  ``recents_profile`` scopes the WHOLE payload, not just recents — the sidebar has one scope, so a concrete profile must never show another profile's Telegram threads or cronjobs; ``all`` asks for everything.  See #42651, #65710, #70629.
+    // The batched sidebar read with the conditional treatment ``/api/sessions`` gets (#165247).  The payload comes from the singleflight cache, keyed on the query parameters ONLY; the ETag / If-None-Match handling is stamped per request on top of it, so a revalidation that changed nothing answers 304 off the cached payload: zero bytes, no profile re-scan. An in-process call without a request keeps the plain dict contract.
     //
     //Future<Object> getProfilesSessionsSidebarApiProfilesSessionsSidebarGet({ String recentsProfile, int recentsLimit, String recentsExclude, int cronLimit, int messagingLimit, String messagingExclude }) async
     test(
@@ -1230,9 +1319,21 @@ void main() {
       },
     );
 
+    // Get Session Message
+    //
+    // Fetch one display-visible message row with its full, untruncated content (Show all).
+    //
+    //Future<Object> getSessionMessageApiSessionsSessionIdMessagesMessageIdGet(String sessionId, int messageId, { String profile, bool inlineImages }) async
+    test(
+      'test getSessionMessageApiSessionsSessionIdMessagesMessageIdGet',
+      () async {
+        // TODO
+      },
+    );
+
     // Get Session Messages
     //
-    //Future<Object> getSessionMessagesApiSessionsSessionIdMessagesGet(String sessionId, { String profile, int limit, int offset, String order, bool includeCompacted, bool inlineImages }) async
+    //Future<Object> getSessionMessagesApiSessionsSessionIdMessagesGet(String sessionId, { String profile, int limit, int offset, String order, bool includeCompacted, bool inlineImages, int toolPreviewChars, String beforeCursor }) async
     test('test getSessionMessagesApiSessionsSessionIdMessagesGet', () async {
       // TODO
     });
@@ -1241,7 +1342,7 @@ void main() {
     //
     // Bounded display page starting at a timeline prompt; no intervening payloads.
     //
-    //Future<Object> getSessionMessagesAroundApiSessionsSessionIdMessagesAroundGet(String sessionId, int rowId, { String profile, int limit }) async
+    //Future<Object> getSessionMessagesAroundApiSessionsSessionIdMessagesAroundGet(String sessionId, int rowId, { String profile, int limit, int toolPreviewChars }) async
     test(
       'test getSessionMessagesAroundApiSessionsSessionIdMessagesAroundGet',
       () async {
@@ -1407,6 +1508,15 @@ void main() {
       // TODO
     });
 
+    // Get Update Active Work
+    //
+    // Active work units that would hold an in-place ``hermes update`` pause.
+    //
+    //Future<Object> getUpdateActiveWorkApiHermesUpdateActiveWorkGet() async
+    test('test getUpdateActiveWorkApiHermesUpdateActiveWorkGet', () async {
+      // TODO
+    });
+
     // Get Update Receipt
     //
     // The FULL latest update receipt (steps, skips, gateway restart outcome, fleet matrix) plus a compact ``summary``; 404 when no update has run since receipts landed. Clients read this instead of inferring success from backend liveness, which misread the update's own restart gap as a failed update/boot.  See #81193, #87359, #91277.
@@ -1427,7 +1537,7 @@ void main() {
 
     // Get Voice Live Status
     //
-    // Which voice chat mode the profile selected (``chained`` | ``gpt-live``) and whether GPT-Live can start. Non-secret: the desktop decides which conversation engine to mount from this.
+    // The profile's voice chat mode (``selected``; ``auto`` resolved into ``mode``) and every live engine's readiness under that profile's keys. Non-secret: the desktop decides which conversation engine to mount, and which engine rows to enable, from this.
     //
     //Future<Object> getVoiceLiveStatusApiAudioVoiceLiveStatusGet({ String profile }) async
     test('test getVoiceLiveStatusApiAudioVoiceLiveStatusGet', () async {
@@ -1599,6 +1709,15 @@ void main() {
       // TODO
     });
 
+    // Github Pr Preview Route
+    //
+    // Live state + hover-card metadata for a GitHub pull-request link in chat.  Public and private repositories (the requesting profile's ``GH_TOKEN``/``GITHUB_TOKEN`` or the ``gh`` login), resolved inside that profile's home + secret scope; cached and coalesced per profile in ``hermes_cli.github_pr_preview``. 400 on a malformed reference, 404 when the PR does not exist or the credentials cannot see it, 429 when GitHub rate-limits or the preview budget is spent (with no earlier preview to answer from), 502 when GitHub cannot answer.
+    //
+    //Future<Object> githubPrPreviewRouteApiGitGithubPrGet({ String owner, String repo, String number, String profile }) async
+    test('test githubPrPreviewRouteApiGitGithubPrGet', () async {
+      // TODO
+    });
+
     // Grant Computer Use Permissions
     //
     // Spawn ``hermes computer-use permissions grant`` (macOS-only: launches CuaDriver via LaunchServices so the TCC dialog is attributed correctly). The frontend polls ``GET /api/actions/computer-use-grant/status``.
@@ -1655,15 +1774,6 @@ void main() {
       },
     );
 
-    // Install Mcp Catalog Entry
-    //
-    // Install a catalog MCP into config.yaml (declared env vars go to .env first; git-bootstrap entries run via the background CLI action path).
-    //
-    //Future<Object> installMcpCatalogEntryApiMcpCatalogInstallPost(MCPCatalogInstall mCPCatalogInstall, { String profile }) async
-    test('test installMcpCatalogEntryApiMcpCatalogInstallPost', () async {
-      // TODO
-    });
-
     // Install Messaging Catalog Platform
     //
     // Install and enable one catalog platform into the target profile, through the catalog install every surface uses (pinned commit, kill list, scan). A refusal is ``ok: false`` with the reason and the one command that installs it; the card's platforms are the ids it registered. The install clones and resolves dependencies, so it runs outside ``_profile_scope``'s process-wide lock (the installer serializes its own config writes), like the Plugins page's installs.
@@ -1675,6 +1785,13 @@ void main() {
         // TODO
       },
     );
+
+    // Install Removed Catalog Entry
+    //
+    //Future<Object> installRemovedCatalogEntryApiMcpCatalogInstallPost() async
+    test('test installRemovedCatalogEntryApiMcpCatalogInstallPost', () async {
+      // TODO
+    });
 
     // Install Skill Hub
     //
@@ -1703,9 +1820,9 @@ void main() {
 
     // Issue Socket Ticket
     //
-    // The browser's one-use ticket for one dial of *socket* on this same origin: ``gateway`` for ``/api/ws`` (also offered as the ``hermes-gateway-ticket.`` subprotocol), ``host-terminal`` for ``/api/host-terminal``, ``speak-stream`` and ``transcribe-stream`` for ``/api/audio/<name>``. The upgrade gate (``web_server_chat._consume_ws_ticket``) redeems it as this caller's login; it opens that socket and nothing else, so the browser mints one per dial. Minted locally: the server that serves this page runs the socket's sessions. A ``gateway`` ticket minted with *profile* names it: that socket answers a request that names no profile for *profile*, as a native ticket does (``chat_ws.gateway_ws``), never for the gateway's launch profile.
+    // The browser's one-use ticket for one dial of *socket* on this same origin: ``gateway`` for ``/api/ws`` (also offered as the ``hermes-gateway-ticket.`` subprotocol), ``host-terminal`` for ``/api/host-terminal``, ``speak-stream`` and ``transcribe-stream`` for ``/api/audio/<name>``, ``relay`` for ``/api/relay/<id>/...``, and ``plugin`` for ``/api/plugins/<plugin>/...`` (offered only as the ``hermes-plugin-ticket.`` subprotocol). The upgrade gate redeems it as this caller's login; it opens that socket and nothing else, so the browser mints one per dial. A ``gateway`` or ``plugin`` ticket minted with *profile* binds it so the socket answers for *profile*, never for the gateway's launch profile.  A reconnect burst can mint all of its tickets in ONE request: post ``{\"sockets\": [name, ...]}`` or ``{\"socket\": name, \"count\": n}`` and read ``{\"tickets\": [{socket, ticket, ttl_seconds}, ...]}`` back in the order asked. Every ticket keeps every property of the single form — single use, 30 s TTL, this caller's identity, this surface's policy, its own audit line at redemption — because the batch changes the round trip, not the grant. A batch carries no *plugin* or *connection_id* scope (400): those bind one plugin and one saved connection per ticket. A body-less request keeps the original single-ticket answer.
     //
-    //Future<Object> issueSocketTicketApiWebappSocketTicketPost({ String socket, String profile }) async
+    //Future<Object> issueSocketTicketApiWebappSocketTicketPost({ String socket, String profile, String plugin, String connectionId }) async
     test('test issueSocketTicketApiWebappSocketTicketPost', () async {
       // TODO
     });
@@ -1723,6 +1840,15 @@ void main() {
     //
     //Future<Object> launchPageWebappLaunchGet() async
     test('test launchPageWebappLaunchGet', () async {
+      // TODO
+    });
+
+    // Linear Issue Preview Route
+    //
+    // Live state + hover-card metadata for a Linear issue link in chat.  Resolved inside the requesting profile's home + secret scope with its ``LINEAR_API_KEY`` or the hosted Linear connector; cached and coalesced per profile in ``hermes_cli.linear_issue_preview``. 400 on a malformed reference, 404 when the issue does not exist, belongs to another workspace, or Linear is not connected, 429 when Linear rate-limits or the preview budget is spent (with no earlier preview to answer from), 502 when Linear cannot answer.
+    //
+    //Future<Object> linearIssuePreviewRouteApiLinearIssueGet({ String workspace, String identifier, String profile }) async
+    test('test linearIssuePreviewRouteApiLinearIssueGet', () async {
       // TODO
     });
 
@@ -1755,9 +1881,7 @@ void main() {
 
     // List Cloud Agents
     //
-    // The signed-in Nous account's Hermes Cloud agents, for a client with no portal session of its own (the Webapp's browser tab): ``hermes_cli.cloud_agents``.
-    //
-    //Future<Object> listCloudAgentsApiCloudAgentsGet({ String org, String profile }) async
+    //Future<Object> listCloudAgentsApiCloudAgentsGet({ String org, String account }) async
     test('test listCloudAgentsApiCloudAgentsGet', () async {
       // TODO
     });
@@ -1835,9 +1959,9 @@ void main() {
 
     // List Kanban Projects
     //
-    // Live (non-archived) projects available for board scoping.
+    // Live (non-archived) projects available for board scoping. ``all_agents``: every agent's, each tagged with its owner (a board is shared by all agents while each keeps its own projects; only id, slug, name and primary path are read from another agent's store).
     //
-    //Future<Object> listKanbanProjectsApiPluginsKanbanProjectsGet({ String profile }) async
+    //Future<Object> listKanbanProjectsApiPluginsKanbanProjectsGet({ bool allAgents, String profile }) async
     test('test listKanbanProjectsApiPluginsKanbanProjectsGet', () async {
       // TODO
     });
@@ -1846,15 +1970,6 @@ void main() {
     //
     //Future<Object> listManagedFilesApiFilesGet({ String path }) async
     test('test listManagedFilesApiFilesGet', () async {
-      // TODO
-    });
-
-    // List Mcp Catalog
-    //
-    // Browse the Nous-approved MCP catalog (optional-mcps/ manifests), each entry annotated with installed/enabled state for ``profile``.
-    //
-    //Future<Object> listMcpCatalogApiMcpCatalogGet({ String profile }) async
-    test('test listMcpCatalogApiMcpCatalogGet', () async {
       // TODO
     });
 
@@ -1906,9 +2021,16 @@ void main() {
       // TODO
     });
 
-    // List Skill Hub Updates
+    // List Removed Catalog
     //
-    // Hub-installed skills with an upstream update, scoped to ``profile`` (the ``hermes skills check`` pass; fetches from each skill's recorded source).
+    // The in-tree MCP catalog is gone; released desktops and dashboards still poll this route.
+    //
+    //Future<Object> listRemovedCatalogApiMcpCatalogGet() async
+    test('test listRemovedCatalogApiMcpCatalogGet', () async {
+      // TODO
+    });
+
+    // List Skill Hub Updates
     //
     //Future<Object> listSkillHubUpdatesApiSkillsHubUpdatesGet({ String profile }) async
     test('test listSkillHubUpdatesApiSkillsHubUpdatesGet', () async {
@@ -2136,7 +2258,7 @@ void main() {
 
     // Mcp Oauth Flow Status
     //
-    //Future<Object> mcpOauthFlowStatusApiMcpOauthFlowsFlowIdGet(String flowId) async
+    //Future<Object> mcpOauthFlowStatusApiMcpOauthFlowsFlowIdGet(String flowId, { String profile }) async
     test('test mcpOauthFlowStatusApiMcpOauthFlowsFlowIdGet', () async {
       // TODO
     });
@@ -2152,6 +2274,15 @@ void main() {
         // TODO
       },
     );
+
+    // Mint Cloud Agent Token
+    //
+    // A machine pass (agent-audience token) for the install account, from the relay's pass cache: repeat calls reuse one portal mint until ~60 s before it expires, except the pass the body names as ``rejectedToken`` (the machine answered 401 to it), which is re-minted. Never HTTP-cached.
+    //
+    //Future<Object> mintCloudAgentTokenApiCloudAgentsAgentIdTokenPost(String agentId, { String account, CloudAgentTokenRequest cloudAgentTokenRequest }) async
+    test('test mintCloudAgentTokenApiCloudAgentsAgentIdTokenPost', () async {
+      // TODO
+    });
 
     // Model Options
     //
@@ -2495,52 +2626,59 @@ void main() {
       // TODO
     });
 
-    // Relay Http
+    // Refresh Cloud Machines
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead', () async {
+    //Future<Object> refreshCloudMachinesApiCloudMachinesRefreshPost({ CloudMachinesRefresh cloudMachinesRefresh }) async
+    test('test refreshCloudMachinesApiCloudMachinesRefreshPost', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_0(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_0', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPut(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPut', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_1(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_1', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPut_0(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPut_0', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_2(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_2', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPut_1(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPut_1', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_3(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_3', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPut_2(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPut_2', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_4(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_4', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPut_3(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPut_3', () async {
       // TODO
     });
 
     // Relay Http
     //
-    //Future<Object> relayHttpApiRelayConnectionIdPathHead_5(String connectionId, String path) async
-    test('test relayHttpApiRelayConnectionIdPathHead_5', () async {
+    //Future<Object> relayHttpApiRelayConnectionIdPathPut_4(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPut_4', () async {
+      // TODO
+    });
+
+    // Relay Http
+    //
+    //Future<Object> relayHttpApiRelayConnectionIdPathPut_5(String connectionId, String path) async
+    test('test relayHttpApiRelayConnectionIdPathPut_5', () async {
       // TODO
     });
 
@@ -2683,7 +2821,7 @@ void main() {
 
     // Restore Transfer
     //
-    // Restore a finished transfer upload with ``hermes import --keep-host --messaging-off``: the agent's bots arrive switched off, so the computer it came from keeps answering.
+    // Restore a finished transfer upload with ``hermes import --keep-host --messaging-off --routines-paused``: the agent's bots arrive switched off and its scheduled jobs paused, so the computer it came from keeps answering and stays the only one running each routine.
     //
     //Future<Object> restoreTransferApiOpsTransferRestorePost({ String profile }) async
     test('test restoreTransferApiOpsTransferRestorePost', () async {
@@ -2738,7 +2876,7 @@ void main() {
 
     // Run Debug Share Endpoint
     //
-    // Upload the allowlisted public debug summary (no log text; full logs only via ``hermes debug share --nous``) and return the paste URL; refused (400) unless the body carries ``consent: true`` from a user confirmation. Synchronous, unlike the other diagnostics actions: the point is the shareable URLs, returned as a structured payload the dashboard renders as copyable links.
+    // ``hermes debug share --nous`` for the System page: upload the redacted report + full logs of the scoped profile to Nous-internal storage (never the public paste) and return the staff-only view URL / reference id. Refused (400) unless the body carries ``nous_consent: true`` from the user confirming the Nous-private notice. Redaction is not client-controllable here. Synchronous: the point is the reference the user hands support.
     //
     //Future<Object> runDebugShareEndpointApiOpsDebugSharePost({ String profile, DebugShareRequest debugShareRequest }) async
     test('test runDebugShareEndpointApiOpsDebugSharePost', () async {
@@ -2768,7 +2906,7 @@ void main() {
 
     // Run Import Upload
     //
-    //Future<Object> runImportUploadApiOpsImportUploadPost(MultipartFile file, { String profile, bool force }) async
+    //Future<Object> runImportUploadApiOpsImportUploadPost({ String profile }) async
     test('test runImportUploadApiOpsImportUploadPost', () async {
       // TODO
     });
@@ -2986,6 +3124,15 @@ void main() {
       // TODO
     });
 
+    // Set Hermes Update Channel
+    //
+    // Persist this source install's update channel (``stable`` | ``canary`` | ``main``) in root ``config.yaml`` and return a fresh forced update check.
+    //
+    //Future<Object> setHermesUpdateChannelApiHermesUpdateChannelPost({ String profile }) async
+    test('test setHermesUpdateChannelApiHermesUpdateChannelPost', () async {
+      // TODO
+    });
+
     // Set Last Used
     //
     //Future<Map<String, Object?>> setLastUsedApiGatewayConnectionsLastUsedPost(Map<String, Object> requestBody) async
@@ -3002,10 +3149,19 @@ void main() {
 
     // Set Mcp Server Enabled
     //
-    // Toggle ``enabled`` (takes effect on next session/gateway); disabled servers stay in config so they can be re-enabled without re-entry.
+    // Toggle ``enabled`` for config or plugin MCP servers.
     //
     //Future<Object> setMcpServerEnabledApiMcpServersNameEnabledPut(String name, MCPEnabledToggle mCPEnabledToggle, { String profile }) async
     test('test setMcpServerEnabledApiMcpServersNameEnabledPut', () async {
+      // TODO
+    });
+
+    // Set Mcp Server Tools
+    //
+    // Persist per-server include/exclude tool filters for both config and plugin MCP servers.
+    //
+    //Future<Object> setMcpServerToolsApiMcpServersNameToolsPut(String name, MCPServerToolsUpdate mCPServerToolsUpdate, { String profile }) async
+    test('test setMcpServerToolsApiMcpServersNameToolsPut', () async {
       // TODO
     });
 
@@ -3117,6 +3273,13 @@ void main() {
       // TODO
     });
 
+    // Start Cloud Agent
+    //
+    //Future<Object> startCloudAgentApiCloudAgentsAgentIdStartPost(String agentId, { String account }) async
+    test('test startCloudAgentApiCloudAgentsAgentIdStartPost', () async {
+      // TODO
+    });
+
     // Start Gateway
     //
     //Future<Object> startGatewayApiGatewayStartPost({ String profile }) async
@@ -3215,7 +3378,7 @@ void main() {
 
     // Submit Oauth Code
     //
-    // Submit the auth code for PKCE flows. Token-protected.
+    // Submit the auth code or pasted callback URL for PKCE flows. Token-protected. The provider lookup runs in the requested profile, the one ``/start`` found it in.
     //
     //Future<Object> submitOauthCodeApiProvidersOauthProviderIdSubmitPost(String providerId, OAuthSubmitBody oAuthSubmitBody, { String profile }) async
     test('test submitOauthCodeApiProvidersOauthProviderIdSubmitPost', () async {
@@ -3267,9 +3430,9 @@ void main() {
 
     // Test Mcp Server
     //
-    // Connect to the server, list its tools, disconnect.
+    // Return cached tools from a live server when available, else connect, list tools, disconnect.
     //
-    //Future<Object> testMcpServerApiMcpServersNameTestPost(String name, { String profile }) async
+    //Future<Object> testMcpServerApiMcpServersNameTestPost(String name, { String profile, bool refresh }) async
     test('test testMcpServerApiMcpServersNameTestPost', () async {
       // TODO
     });
@@ -3369,7 +3532,7 @@ void main() {
 
     // Update Hermes
     //
-    // Kick off ``hermes update`` in the background.
+    // Kick off ``hermes update`` or escalate an already-waiting update when ``escalate: true``.
     //
     //Future<Object> updateHermesApiHermesUpdatePost() async
     test('test updateHermesApiHermesUpdatePost', () async {

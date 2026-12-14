@@ -9,6 +9,8 @@ part of 'preferences_patch.dart';
 abstract class _$PreferencesPatchCWProxy {
   PreferencesPatch values(Map<String, String?>? values);
 
+  PreferencesPatch bases(Map<String, String?>? bases);
+
   PreferencesPatch seed(bool? seed);
 
   /// Creates a new instance with the provided field values.
@@ -19,7 +21,11 @@ abstract class _$PreferencesPatchCWProxy {
   /// ```dart
   /// PreferencesPatch(...).copyWith(id: 12, name: "My name")
   /// ```
-  PreferencesPatch call({Map<String, String?>? values, bool? seed});
+  PreferencesPatch call({
+    Map<String, String?>? values,
+    Map<String, String?>? bases,
+    bool? seed,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -31,6 +37,9 @@ class _$PreferencesPatchCWProxyImpl implements _$PreferencesPatchCWProxy {
 
   @override
   PreferencesPatch values(Map<String, String?>? values) => call(values: values);
+
+  @override
+  PreferencesPatch bases(Map<String, String?>? bases) => call(bases: bases);
 
   @override
   PreferencesPatch seed(bool? seed) => call(seed: seed);
@@ -46,6 +55,7 @@ class _$PreferencesPatchCWProxyImpl implements _$PreferencesPatchCWProxy {
   @override
   PreferencesPatch call({
     Object? values = const $CopyWithPlaceholder(),
+    Object? bases = const $CopyWithPlaceholder(),
     Object? seed = const $CopyWithPlaceholder(),
   }) {
     return PreferencesPatch(
@@ -53,6 +63,10 @@ class _$PreferencesPatchCWProxyImpl implements _$PreferencesPatchCWProxy {
           ? _value.values
           // ignore: cast_nullable_to_non_nullable
           : values as Map<String, String?>?,
+      bases: bases == const $CopyWithPlaceholder()
+          ? _value.bases
+          // ignore: cast_nullable_to_non_nullable
+          : bases as Map<String, String?>?,
       seed: seed == const $CopyWithPlaceholder()
           ? _value.seed
           // ignore: cast_nullable_to_non_nullable
@@ -81,10 +95,20 @@ PreferencesPatch _$PreferencesPatchFromJson(Map<String, dynamic> json) =>
             (k, e) => MapEntry(k, e as String?),
           ),
         ),
+        bases: $checkedConvert(
+          'bases',
+          (v) => (v as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, e as String?),
+          ),
+        ),
         seed: $checkedConvert('seed', (v) => v as bool? ?? false),
       );
       return val;
     });
 
 Map<String, dynamic> _$PreferencesPatchToJson(PreferencesPatch instance) =>
-    <String, dynamic>{'values': ?instance.values, 'seed': ?instance.seed};
+    <String, dynamic>{
+      'values': ?instance.values,
+      'bases': ?instance.bases,
+      'seed': ?instance.seed,
+    };

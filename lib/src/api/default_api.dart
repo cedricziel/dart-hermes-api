@@ -10,6 +10,7 @@ import 'dart:convert';
 import 'package:hermes_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:hermes_api/src/model/adopt_desktop_half.dart';
 import 'package:hermes_api/src/model/agent_plugin_install_body.dart';
 import 'package:hermes_api/src/model/apply_body.dart';
 import 'package:hermes_api/src/model/audio_transcription_request.dart';
@@ -19,6 +20,8 @@ import 'package:hermes_api/src/model/browsed_download_body.dart';
 import 'package:hermes_api/src/model/bulk_delete_sessions.dart';
 import 'package:hermes_api/src/model/bulk_task_body.dart';
 import 'package:hermes_api/src/model/chat_image_upload.dart';
+import 'package:hermes_api/src/model/cloud_agent_token_request.dart';
+import 'package:hermes_api/src/model/cloud_machines_refresh.dart';
 import 'package:hermes_api/src/model/comment_body.dart';
 import 'package:hermes_api/src/model/config_update.dart';
 import 'package:hermes_api/src/model/consent_answer.dart';
@@ -43,6 +46,7 @@ import 'package:hermes_api/src/model/estimate_body.dart';
 import 'package:hermes_api/src/model/export_board_body.dart';
 import 'package:hermes_api/src/model/file_ticket_request.dart';
 import 'package:hermes_api/src/model/font_set_body.dart';
+import 'package:hermes_api/src/model/fs_rename.dart';
 import 'package:hermes_api/src/model/fs_write_text.dart';
 import 'package:hermes_api/src/model/git_branch_switch_body.dart';
 import 'package:hermes_api/src/model/git_commit_body.dart';
@@ -63,9 +67,9 @@ import 'package:hermes_api/src/model/link_body.dart';
 import 'package:hermes_api/src/model/managed_directory_create.dart';
 import 'package:hermes_api/src/model/managed_file_delete.dart';
 import 'package:hermes_api/src/model/managed_file_upload.dart';
-import 'package:hermes_api/src/model/mcp_catalog_install.dart';
 import 'package:hermes_api/src/model/mcp_enabled_toggle.dart';
 import 'package:hermes_api/src/model/mcp_server_create.dart';
+import 'package:hermes_api/src/model/mcp_server_tools_update.dart';
 import 'package:hermes_api/src/model/mcp_servers_replace.dart';
 import 'package:hermes_api/src/model/memory_provider_config_update.dart';
 import 'package:hermes_api/src/model/memory_provider_select.dart';
@@ -88,6 +92,7 @@ import 'package:hermes_api/src/model/password_login_body.dart';
 import 'package:hermes_api/src/model/plugin_auto_update_body.dart';
 import 'package:hermes_api/src/model/plugin_providers_put_body.dart';
 import 'package:hermes_api/src/model/plugin_visibility_body.dart';
+import 'package:hermes_api/src/model/pool_claim_body.dart';
 import 'package:hermes_api/src/model/preferences_patch.dart';
 import 'package:hermes_api/src/model/profile_active_update.dart';
 import 'package:hermes_api/src/model/profile_create.dart';
@@ -678,6 +683,94 @@ class DefaultApi {
     }
 
     return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Adopt Desktop Plugin Half
+  /// Electron&#39;s &#x60;&#x60;adoptDesktopHalf&#x60;&#x60;: \&quot;Use vX in the app\&quot; makes the app&#39;s copy of a package the desktop half from that agent&#39;s installed package.
+  ///
+  /// Parameters:
+  /// * [adoptDesktopHalf]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Map<String, Object?>] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Map<String, Object?>>>
+  adoptDesktopPluginHalfApiDesktopPluginsAdoptPost({
+    required AdoptDesktopHalf adoptDesktopHalf,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/desktop-plugins/adopt';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(adoptDesktopHalf);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(_dio.options, _path),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Map<String, Object?>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Map<String, Object?>, Object>(
+              rawData,
+              'Map<String, Object?>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Map<String, Object?>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -2661,11 +2754,78 @@ class DefaultApi {
     );
   }
 
+  /// Cancel Hermes Update
+  /// Cancel an in-flight &#x60;&#x60;hermes update&#x60;&#x60; through the atomic pre-commit cancel gate.
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> cancelHermesUpdateApiHermesUpdateCancelPost({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/hermes/update/cancel';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Cancel Mcp Oauth Flow
   /// Cancel an in-flight flow. mark_error unblocks the worker so it frees the per-server \&quot;already in progress\&quot; slot — otherwise a renderer that stops polling leaves the flow squatting until the 300s callback timeout and every retry 409s. Idempotent: a settled flow is left as-is.
   ///
   /// Parameters:
   /// * [flowId]
+  /// * [profile]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -2677,6 +2837,7 @@ class DefaultApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<Object>> cancelMcpOauthFlowApiMcpOauthFlowsFlowIdDelete({
     required String flowId,
+    String? profile,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -2697,9 +2858,14 @@ class DefaultApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (profile != null) r'profile': profile,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -2964,7 +3130,7 @@ class DefaultApi {
   }
 
   /// Check Hermes Update
-  /// Report whether a Hermes update is available, without applying it.  Returns install_method (&#39;apt&#39;|&#39;git&#39;|&#39;docker&#39;|&#39;nix&#39;|&#39;nixos&#39;|&#39;unknown&#39;), current_version, behind (commits behind, 0 &#x3D; up to date, -1 &#x3D; unknown count, null &#x3D; check could not run), update_available, can_apply (git only — the dashboard button can apply in place), update_command, message (guidance for non-applyable methods) and, for git installs that are behind, commits [{sha, summary, author, at}] (additive; existing consumers ignore it).
+  /// Report whether a Hermes update is available, without applying it.  Returns install_method (&#39;apt&#39;|&#39;git&#39;|&#39;docker&#39;|&#39;nix&#39;|&#39;nixos&#39;|&#39;unknown&#39;), current_version, behind (commits behind, 0 &#x3D; up to date, -1 &#x3D; unknown count, null &#x3D; check could not run), update_available, can_apply (git only — the dashboard button can apply in place), channel_selectable (git source installs that can persist a channel via POST /api/hermes/update/channel), update_command, message (guidance for non-applyable methods), channel/branch/source_version/ ahead_of_release when resolved, and for git installs that are behind, commits [{sha, summary, author, at}] (additive; existing consumers ignore them).
   ///
   /// Parameters:
   /// * [force]
@@ -3105,6 +3271,89 @@ class DefaultApi {
     );
   }
 
+  /// Claim Pool Instance
+  ///
+  ///
+  /// Parameters:
+  /// * [poolClaimBody]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> claimPoolInstanceApiPoolClaimPost({
+    required PoolClaimBody poolClaimBody,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/pool/claim';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(poolClaimBody);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(_dio.options, _path),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Clear Pending Pairing
   ///
   ///
@@ -3138,6 +3387,152 @@ class DefaultApi {
 
     final _queryParameters = <String, dynamic>{
       if (profile != null) r'profile': profile,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Cloud Machines
+  /// The install account and its cached listing; a listing older than 60 s re-lists in the background.
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> cloudMachinesApiCloudMachinesGet({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/cloud/machines';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Connect Cloud Agent
+  ///
+  ///
+  /// Parameters:
+  /// * [agentId]
+  /// * [account]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> connectCloudAgentApiCloudAgentsAgentIdConnectPost({
+    required String agentId,
+    String? account,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/cloud/agents/{agent_id}/connect'.replaceAll(
+      '{'
+      r'agent_id'
+      '}',
+      agentId.toString(),
+    );
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (account != null) r'account': account,
     };
 
     final _response = await _dio.request<Object>(
@@ -3891,7 +4286,7 @@ class DefaultApi {
   }
 
   /// Create Voice Live Session
-  /// Exchange the renderer&#39;s WebRTC SDP offer for a GPT-Live session answer.  The project API key stays on this host; the renderer only receives the session id and the SDP answer. Client delegation is fixed at creation: every &#x60;&#x60;session.delegation.created&#x60;&#x60; the renderer receives becomes a Hermes turn on the session it belongs to.
+  /// Open a session on one live voice engine with the profile&#39;s credentials.  Vendor keys stay on this host. GPT-Live exchanges the renderer&#39;s WebRTC SDP offer for the answer (client delegation fixed at creation). Gemini Live mints a single-use token with the persona and hand-off tools locked into it server-side. Grok Voice mints a short-lived client secret and returns the server-built &#x60;&#x60;session_update&#x60;&#x60; (persona + tools), which the renderer sends verbatim on connect; the secret itself does not lock it. ElevenLabs Realtime mints its secret with the whole session (persona + tools) and returns the same &#x60;&#x60;session_update&#x60;&#x60;. Every answer carries &#x60;&#x60;greeting&#x60;&#x60; (&#x60;&#x60;voice.greeting&#x60;&#x60;).
   ///
   /// Parameters:
   /// * [voiceLiveSessionRequest]
@@ -4079,7 +4474,7 @@ class DefaultApi {
   }
 
   /// Cron Fire Webhook
-  /// Chronos managed-cron fire webhook (NAS -&gt; agent) — gateway forwarder.  Gated by the NAS-minted JWT (path is in &#x60;&#x60;PUBLIC_API_PATHS&#x60;&#x60;), not the dashboard cookie. Execution belongs to the GATEWAY process (it owns the live platform adapters relay-fronted and E2EE targets need), so the fire is forwarded to the gateway api_server&#39;s own &#x60;&#x60;/api/cron/fire&#x60;&#x60; on loopback and its response passed through (the gateway re-verifies the JWT). Gateway unreachable -&gt; 503 so NAS retries; deliberately NO local-execution fallback.
+  /// Chronos managed-cron fire webhook (NAS -&gt; agent) — gateway forwarder.  Gated by the NAS-minted JWT (path is in &#x60;&#x60;PUBLIC_API_PATHS&#x60;&#x60;), not the dashboard cookie. Execution belongs to the GATEWAY process (it owns the live platform adapters relay-fronted and E2EE targets need), so the fire is handed to the gateway&#39;s &#x60;&#x60;cron-fire&#x60;&#x60; control-socket verb (never the API server channel) and its answer passed through (the gateway re-verifies the JWT). Gateway unreachable -&gt; 503 so NAS retries; deliberately NO local-execution fallback.
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -5066,7 +5461,7 @@ class DefaultApi {
   }
 
   /// Delete Session Endpoint
-  ///
+  /// &#x60;&#x60;keep_pinned&#x60;&#x60;: a bulk clean-up&#39;s delete, refused (409 &#x60;&#x60;session_pinned&#x60;&#x60;) when any row it would remove is pinned.
   ///
   /// Parameters:
   /// * [sessionId]
@@ -5074,6 +5469,7 @@ class DefaultApi {
   /// * [requestId]
   /// * [expectedRevision]
   /// * [expectedGeneration]
+  /// * [keepPinned]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -5089,6 +5485,7 @@ class DefaultApi {
     String? requestId,
     int? expectedRevision,
     int? expectedGeneration,
+    bool? keepPinned = false,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -5115,6 +5512,7 @@ class DefaultApi {
       if (expectedRevision != null) r'expected_revision': expectedRevision,
       if (expectedGeneration != null)
         r'expected_generation': expectedGeneration,
+      if (keepPinned != null) r'keep_pinned': keepPinned,
     };
 
     final _response = await _dio.request<Object>(
@@ -5486,6 +5884,8 @@ class DefaultApi {
   /// Parameters:
   /// * [providerId]
   /// * [profile]
+  /// * [mode]
+  /// * [sub]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -5499,6 +5899,8 @@ class DefaultApi {
   disconnectOauthProviderApiProvidersOauthProviderIdDelete({
     required String providerId,
     String? profile,
+    String? mode,
+    String? sub,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -5521,6 +5923,8 @@ class DefaultApi {
 
     final _queryParameters = <String, dynamic>{
       if (profile != null) r'profile': profile,
+      if (mode != null) r'mode': mode,
+      if (sub != null) r'sub': sub,
     };
 
     final _response = await _dio.request<Object>(
@@ -5840,6 +6244,97 @@ class DefaultApi {
       _path,
       options: _options,
       queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Download Profile Export Endpoint
+  ///
+  ///
+  /// Parameters:
+  /// * [name]
+  /// * [profileExport]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>>
+  downloadProfileExportEndpointApiProfilesNameExportDownloadPost({
+    required String name,
+    ProfileExport? profileExport,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/profiles/{name}/export/download'.replaceAll(
+      '{'
+      r'name'
+      '}',
+      name.toString(),
+    );
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(profileExport);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(_dio.options, _path),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -6938,6 +7433,179 @@ class DefaultApi {
     );
   }
 
+  /// Fs Rename
+  /// Rename a workspace file or directory in place (server-backed File Browser rename).
+  ///
+  /// Parameters:
+  /// * [fsRename]
+  /// * [profile]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> fsRenameApiFsRenamePost({
+    required FsRename fsRename,
+    String? profile,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/fs/rename';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (profile != null) r'profile': profile,
+    };
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(fsRename);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Fs Stat
+  /// Return lightweight change metadata for a readable file without reading its bytes.
+  ///
+  /// Parameters:
+  /// * [path]
+  /// * [profile]
+  /// * [sessionId]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> fsStatApiFsStatGet({
+    required String path,
+    String? profile,
+    String? sessionId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/fs/stat';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      r'path': path,
+      if (profile != null) r'profile': profile,
+      if (sessionId != null) r'session_id': sessionId,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Fs Write Text
   /// Overwrite (or create) a UTF-8 text file for the in-app spot editor.  Mirrors the Electron &#x60;&#x60;hermes:fs:writeText&#x60;&#x60; hardening: path validated by &#x60;&#x60;_fs_path&#x60;&#x60;, the parent must already exist (never build trees), only regular files may be replaced, payload size-capped, staged to a sibling temp file and &#x60;&#x60;os.replace&#x60;&#x60;-d so a crash can&#39;t truncate the original. Stale-on-disk detection is the client&#39;s job (re-read before save). The target resolves as &#x60;&#x60;read-text&#x60;&#x60; resolves it, &#x60;&#x60;session_id&#x60;&#x60; included, so a file saves to the same place it was read from, behind the same guards: the sensitive-file denylist and a locked managed-files root (#95306).
   ///
@@ -7236,6 +7904,7 @@ class DefaultApi {
   /// Parameters:
   /// * [name]
   /// * [lines]
+  /// * [actionId]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -7248,6 +7917,7 @@ class DefaultApi {
   Future<Response<Object>> getActionStatusApiActionsNameStatusGet({
     required String name,
     int? lines = 200,
+    String? actionId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -7270,6 +7940,7 @@ class DefaultApi {
 
     final _queryParameters = <String, dynamic>{
       if (lines != null) r'lines': lines,
+      if (actionId != null) r'action_id': actionId,
     };
 
     final _response = await _dio.request<Object>(
@@ -7936,6 +8607,79 @@ class DefaultApi {
     ProgressCallback? onReceiveProgress,
   }) async {
     final _path = r'/api/plugins/kanban/config';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (profile != null) r'profile': profile,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Get Config Issues
+  /// The startup config.yaml warnings (&#x60;&#x60;print_config_warnings&#x60;&#x60;) for clients that never see stderr.  The gateway and classic CLI print these at launch; Desktop and the dashboard read them here so a section Hermes ignores (a custom provider missing its URL, a bad timezone) is not silent there.
+  ///
+  /// Parameters:
+  /// * [profile]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> getConfigIssuesApiConfigIssuesGet({
+    String? profile,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/config/issues';
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{...?headers},
@@ -8820,6 +9564,82 @@ class DefaultApi {
     );
 
     final _queryParameters = <String, dynamic>{
+      if (profile != null) r'profile': profile,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Get Gemini Live Models
+  /// Return conversational Gemini Live (&#x60;&#x60;bidiGenerateContent&#x60;&#x60;) models for the active profile.  Only non-secret model metadata is returned; the Gemini API key stays server-side.
+  ///
+  /// Parameters:
+  /// * [includeAll]
+  /// * [profile]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> getGeminiLiveModelsApiAudioVoiceLiveGeminiModelsGet({
+    bool? includeAll = false,
+    String? profile,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/audio/voice-live/gemini/models';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (includeAll != null) r'include_all': includeAll,
       if (profile != null) r'profile': profile,
     };
 
@@ -9824,7 +10644,7 @@ class DefaultApi {
   }
 
   /// Get Model Info
-  /// Resolved metadata for the configured model: auto-detected vs configured context length (so the UI can show \&quot;Auto-detected: 200K\&quot; beside the override) plus models.dev capabilities when available.
+  /// Resolved metadata for the model a new session runs on: auto-detected vs configured context length (so the UI can show \&quot;Auto-detected: 200K\&quot; beside the override) plus models.dev capabilities when available.
   ///
   /// Parameters:
   /// * [profile]
@@ -9904,6 +10724,7 @@ class DefaultApi {
   /// * [refresh]
   /// * [includeUnconfigured]
   /// * [explicitOnly]
+  /// * [pickerUsage]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -9918,6 +10739,7 @@ class DefaultApi {
     bool? refresh = false,
     bool? includeUnconfigured = false,
     bool? explicitOnly = false,
+    bool? pickerUsage = false,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -9939,6 +10761,7 @@ class DefaultApi {
       if (includeUnconfigured != null)
         r'include_unconfigured': includeUnconfigured,
       if (explicitOnly != null) r'explicit_only': explicitOnly,
+      if (pickerUsage != null) r'picker_usage': pickerUsage,
     };
 
     final _response = await _dio.request<Object>(
@@ -10709,7 +11532,7 @@ class DefaultApi {
   }
 
   /// Get Profiles Sessions
-  /// Unified, read-only session list aggregated across ALL profiles: opens each profile&#39;s &#x60;&#x60;state.db&#x60;&#x60; directly (no dashboard backend per profile) and tags rows with their owning &#x60;&#x60;profile&#x60;&#x60;. Rows omit &#x60;&#x60;system_prompt&#x60;&#x60; / &#x60;&#x60;model_config&#x60;&#x60; unless &#x60;&#x60;full&#x3D;1&#x60;&#x60; — same projection as &#x60;&#x60;/api/sessions&#x60;&#x60;.
+  /// Unified, read-only session list aggregated across ALL profiles: opens each profile&#39;s &#x60;&#x60;state.db&#x60;&#x60; directly (no dashboard backend per profile) and tags rows with their owning &#x60;&#x60;profile&#x60;&#x60;. Rows omit &#x60;&#x60;system_prompt&#x60;&#x60; / &#x60;&#x60;model_config&#x60;&#x60; unless &#x60;&#x60;full&#x3D;1&#x60;&#x60; — same projection as &#x60;&#x60;/api/sessions&#x60;&#x60;. &#x60;&#x60;search&#x60;&#x60; / &#x60;&#x60;active_before&#x60;&#x60; / &#x60;&#x60;max_messages&#x60;&#x60; / &#x60;&#x60;exclude_pinned&#x60;&#x60; filter rows server-side (:class:&#x60;_ListRowFilter&#x60;); the answer echoes the applied &#x60;&#x60;search&#x60;&#x60;.  Clients revalidate this aggregate with If-None-Match, so it gets the same conditional treatment as &#x60;&#x60;/api/sessions&#x60;&#x60; (#165247): content ETag + no-cache, and a matching validator answered 304 with zero bytes.
   ///
   /// Parameters:
   /// * [limit]
@@ -10722,6 +11545,10 @@ class DefaultApi {
   /// * [sources]
   /// * [excludeSources]
   /// * [full]
+  /// * [search]
+  /// * [activeBefore]
+  /// * [maxMessages]
+  /// * [excludePinned]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -10742,6 +11569,10 @@ class DefaultApi {
     String? sources,
     String? excludeSources,
     bool? full = false,
+    String? search,
+    num? activeBefore,
+    int? maxMessages,
+    bool? excludePinned = false,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -10768,6 +11599,10 @@ class DefaultApi {
       if (sources != null) r'sources': sources,
       if (excludeSources != null) r'exclude_sources': excludeSources,
       if (full != null) r'full': full,
+      if (search != null) r'search': search,
+      if (activeBefore != null) r'active_before': activeBefore,
+      if (maxMessages != null) r'max_messages': maxMessages,
+      if (excludePinned != null) r'exclude_pinned': excludePinned,
     };
 
     final _response = await _dio.request<Object>(
@@ -10809,7 +11644,7 @@ class DefaultApi {
   }
 
   /// Get Profiles Sessions Sidebar
-  /// Batched sidebar session slices (recents / cron / messaging) — one profile-DB open per refresh instead of three &#x60;&#x60;/api/profiles/sessions&#x60;&#x60; calls. Same row projection and 300s active heuristic as the per-slice endpoint; all slices use &#x60;&#x60;min_messages&#x3D;1&#x60;&#x60; / &#x60;&#x60;archived&#x3D;exclude&#x60;&#x60; / recency order.  &#x60;&#x60;recents_profile&#x60;&#x60; scopes the WHOLE payload, not just recents — the sidebar has one scope, so a concrete profile must never show another profile&#39;s Telegram threads or cronjobs; &#x60;&#x60;all&#x60;&#x60; asks for everything.  See #42651, #65710, #70629.
+  /// The batched sidebar read with the conditional treatment &#x60;&#x60;/api/sessions&#x60;&#x60; gets (#165247).  The payload comes from the singleflight cache, keyed on the query parameters ONLY; the ETag / If-None-Match handling is stamped per request on top of it, so a revalidation that changed nothing answers 304 off the cached payload: zero bytes, no profile re-scan. An in-process call without a request keeps the plain dict contract.
   ///
   /// Parameters:
   /// * [recentsProfile]
@@ -11430,6 +12265,99 @@ class DefaultApi {
     );
   }
 
+  /// Get Session Message
+  /// Fetch one display-visible message row with its full, untruncated content (Show all).
+  ///
+  /// Parameters:
+  /// * [sessionId]
+  /// * [messageId]
+  /// * [profile]
+  /// * [inlineImages]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>>
+  getSessionMessageApiSessionsSessionIdMessagesMessageIdGet({
+    required String sessionId,
+    required int messageId,
+    String? profile,
+    bool? inlineImages = true,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/sessions/{session_id}/messages/{message_id}'
+        .replaceAll(
+          '{'
+          r'session_id'
+          '}',
+          sessionId.toString(),
+        )
+        .replaceAll(
+          '{'
+          r'message_id'
+          '}',
+          messageId.toString(),
+        );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (profile != null) r'profile': profile,
+      if (inlineImages != null) r'inline_images': inlineImages,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Get Session Messages
   ///
   ///
@@ -11441,6 +12369,8 @@ class DefaultApi {
   /// * [order]
   /// * [includeCompacted]
   /// * [inlineImages]
+  /// * [toolPreviewChars]
+  /// * [beforeCursor]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -11458,6 +12388,8 @@ class DefaultApi {
     String? order,
     bool? includeCompacted = false,
     bool? inlineImages = true,
+    int? toolPreviewChars,
+    String? beforeCursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -11485,6 +12417,8 @@ class DefaultApi {
       if (order != null) r'order': order,
       if (includeCompacted != null) r'include_compacted': includeCompacted,
       if (inlineImages != null) r'inline_images': inlineImages,
+      if (toolPreviewChars != null) r'tool_preview_chars': toolPreviewChars,
+      if (beforeCursor != null) r'before_cursor': beforeCursor,
     };
 
     final _response = await _dio.request<Object>(
@@ -11533,6 +12467,7 @@ class DefaultApi {
   /// * [rowId]
   /// * [profile]
   /// * [limit]
+  /// * [toolPreviewChars]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -11548,6 +12483,7 @@ class DefaultApi {
     required int rowId,
     String? profile,
     int? limit = 120,
+    int? toolPreviewChars,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -11572,6 +12508,7 @@ class DefaultApi {
       r'row_id': rowId,
       if (profile != null) r'profile': profile,
       if (limit != null) r'limit': limit,
+      if (toolPreviewChars != null) r'tool_preview_chars': toolPreviewChars,
     };
 
     final _response = await _dio.request<Object>(
@@ -13086,6 +14023,72 @@ class DefaultApi {
     );
   }
 
+  /// Get Update Active Work
+  /// Active work units that would hold an in-place &#x60;&#x60;hermes update&#x60;&#x60; pause.
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> getUpdateActiveWorkApiHermesUpdateActiveWorkGet({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/hermes/update/active-work';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Get Update Receipt
   /// The FULL latest update receipt (steps, skips, gateway restart outcome, fleet matrix) plus a compact &#x60;&#x60;summary&#x60;&#x60;; 404 when no update has run since receipts landed. Clients read this instead of inferring success from backend liveness, which misread the update&#39;s own restart gap as a failed update/boot.  See #81193, #87359, #91277.
   ///
@@ -13229,7 +14232,7 @@ class DefaultApi {
   }
 
   /// Get Voice Live Status
-  /// Which voice chat mode the profile selected (&#x60;&#x60;chained&#x60;&#x60; | &#x60;&#x60;gpt-live&#x60;&#x60;) and whether GPT-Live can start. Non-secret: the desktop decides which conversation engine to mount from this.
+  /// The profile&#39;s voice chat mode (&#x60;&#x60;selected&#x60;&#x60;; &#x60;&#x60;auto&#x60;&#x60; resolved into &#x60;&#x60;mode&#x60;&#x60;) and every live engine&#39;s readiness under that profile&#39;s keys. Non-secret: the desktop decides which conversation engine to mount, and which engine rows to enable, from this.
   ///
   /// Parameters:
   /// * [profile]
@@ -15090,6 +16093,88 @@ class DefaultApi {
     );
   }
 
+  /// Github Pr Preview Route
+  /// Live state + hover-card metadata for a GitHub pull-request link in chat.  Public and private repositories (the requesting profile&#39;s &#x60;&#x60;GH_TOKEN&#x60;&#x60;/&#x60;&#x60;GITHUB_TOKEN&#x60;&#x60; or the &#x60;&#x60;gh&#x60;&#x60; login), resolved inside that profile&#39;s home + secret scope; cached and coalesced per profile in &#x60;&#x60;hermes_cli.github_pr_preview&#x60;&#x60;. 400 on a malformed reference, 404 when the PR does not exist or the credentials cannot see it, 429 when GitHub rate-limits or the preview budget is spent (with no earlier preview to answer from), 502 when GitHub cannot answer.
+  ///
+  /// Parameters:
+  /// * [owner]
+  /// * [repo]
+  /// * [number]
+  /// * [profile]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> githubPrPreviewRouteApiGitGithubPrGet({
+    String? owner = '',
+    String? repo = '',
+    String? number = '',
+    String? profile,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/git/github-pr';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (owner != null) r'owner': owner,
+      if (repo != null) r'repo': repo,
+      if (number != null) r'number': number,
+      if (profile != null) r'profile': profile,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Grant Computer Use Permissions
   /// Spawn &#x60;&#x60;hermes computer-use permissions grant&#x60;&#x60; (macOS-only: launches CuaDriver via LaunchServices so the TCC dialog is attributed correctly). The frontend polls &#x60;&#x60;GET /api/actions/computer-use-grant/status&#x60;&#x60;.
   ///
@@ -15557,100 +16642,6 @@ class DefaultApi {
     );
   }
 
-  /// Install Mcp Catalog Entry
-  /// Install a catalog MCP into config.yaml (declared env vars go to .env first; git-bootstrap entries run via the background CLI action path).
-  ///
-  /// Parameters:
-  /// * [mCPCatalogInstall]
-  /// * [profile]
-  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
-  /// * [headers] - Can be used to add additional headers to the request
-  /// * [extras] - Can be used to add flags to the request
-  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
-  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
-  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
-  ///
-  /// Returns a [Future] containing a [Response] with a [Object] as data
-  /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> installMcpCatalogEntryApiMcpCatalogInstallPost({
-    required MCPCatalogInstall mCPCatalogInstall,
-    String? profile,
-    CancelToken? cancelToken,
-    Map<String, dynamic>? headers,
-    Map<String, dynamic>? extra,
-    ValidateStatus? validateStatus,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) async {
-    final _path = r'/api/mcp/catalog/install';
-    final _options = Options(
-      method: r'POST',
-      headers: <String, dynamic>{...?headers},
-      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
-      contentType: 'application/json',
-      validateStatus: validateStatus,
-    );
-
-    final _queryParameters = <String, dynamic>{
-      if (profile != null) r'profile': profile,
-    };
-
-    dynamic _bodyData;
-
-    try {
-      _bodyData = jsonEncode(mCPCatalogInstall);
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _options.compose(
-          _dio.options,
-          _path,
-          queryParameters: _queryParameters,
-        ),
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    final _response = await _dio.request<Object>(
-      _path,
-      data: _bodyData,
-      options: _options,
-      queryParameters: _queryParameters,
-      cancelToken: cancelToken,
-      onSendProgress: onSendProgress,
-      onReceiveProgress: onReceiveProgress,
-    );
-
-    Object? _responseData;
-
-    try {
-      final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<Object, Object>(rawData, 'Object', growable: true);
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _response.requestOptions,
-        response: _response,
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return Response<Object>(
-      data: _responseData,
-      headers: _response.headers,
-      isRedirect: _response.isRedirect,
-      requestOptions: _response.requestOptions,
-      redirects: _response.redirects,
-      statusCode: _response.statusCode,
-      statusMessage: _response.statusMessage,
-      extra: _response.extra,
-    );
-  }
-
   /// Install Messaging Catalog Platform
   /// Install and enable one catalog platform into the target profile, through the catalog install every surface uses (pinned commit, kill list, scan). A refusal is &#x60;&#x60;ok: false&#x60;&#x60; with the reason and the one command that installs it; the card&#39;s platforms are the ids it registered. The install clones and resolves dependencies, so it runs outside &#x60;&#x60;_profile_scope&#x60;&#x60;&#39;s process-wide lock (the installer serializes its own config writes), like the Plugins page&#39;s installs.
   ///
@@ -15719,6 +16710,72 @@ class DefaultApi {
       data: _bodyData,
       options: _options,
       queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Install Removed Catalog Entry
+  ///
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> installRemovedCatalogEntryApiMcpCatalogInstallPost({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/mcp/catalog/install';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -16026,11 +17083,13 @@ class DefaultApi {
   }
 
   /// Issue Socket Ticket
-  /// The browser&#39;s one-use ticket for one dial of *socket* on this same origin: &#x60;&#x60;gateway&#x60;&#x60; for &#x60;&#x60;/api/ws&#x60;&#x60; (also offered as the &#x60;&#x60;hermes-gateway-ticket.&#x60;&#x60; subprotocol), &#x60;&#x60;host-terminal&#x60;&#x60; for &#x60;&#x60;/api/host-terminal&#x60;&#x60;, &#x60;&#x60;speak-stream&#x60;&#x60; and &#x60;&#x60;transcribe-stream&#x60;&#x60; for &#x60;&#x60;/api/audio/&lt;name&gt;&#x60;&#x60;. The upgrade gate (&#x60;&#x60;web_server_chat._consume_ws_ticket&#x60;&#x60;) redeems it as this caller&#39;s login; it opens that socket and nothing else, so the browser mints one per dial. Minted locally: the server that serves this page runs the socket&#39;s sessions. A &#x60;&#x60;gateway&#x60;&#x60; ticket minted with *profile* names it: that socket answers a request that names no profile for *profile*, as a native ticket does (&#x60;&#x60;chat_ws.gateway_ws&#x60;&#x60;), never for the gateway&#39;s launch profile.
+  /// The browser&#39;s one-use ticket for one dial of *socket* on this same origin: &#x60;&#x60;gateway&#x60;&#x60; for &#x60;&#x60;/api/ws&#x60;&#x60; (also offered as the &#x60;&#x60;hermes-gateway-ticket.&#x60;&#x60; subprotocol), &#x60;&#x60;host-terminal&#x60;&#x60; for &#x60;&#x60;/api/host-terminal&#x60;&#x60;, &#x60;&#x60;speak-stream&#x60;&#x60; and &#x60;&#x60;transcribe-stream&#x60;&#x60; for &#x60;&#x60;/api/audio/&lt;name&gt;&#x60;&#x60;, &#x60;&#x60;relay&#x60;&#x60; for &#x60;&#x60;/api/relay/&lt;id&gt;/...&#x60;&#x60;, and &#x60;&#x60;plugin&#x60;&#x60; for &#x60;&#x60;/api/plugins/&lt;plugin&gt;/...&#x60;&#x60; (offered only as the &#x60;&#x60;hermes-plugin-ticket.&#x60;&#x60; subprotocol). The upgrade gate redeems it as this caller&#39;s login; it opens that socket and nothing else, so the browser mints one per dial. A &#x60;&#x60;gateway&#x60;&#x60; or &#x60;&#x60;plugin&#x60;&#x60; ticket minted with *profile* binds it so the socket answers for *profile*, never for the gateway&#39;s launch profile.  A reconnect burst can mint all of its tickets in ONE request: post &#x60;&#x60;{\&quot;sockets\&quot;: [name, ...]}&#x60;&#x60; or &#x60;&#x60;{\&quot;socket\&quot;: name, \&quot;count\&quot;: n}&#x60;&#x60; and read &#x60;&#x60;{\&quot;tickets\&quot;: [{socket, ticket, ttl_seconds}, ...]}&#x60;&#x60; back in the order asked. Every ticket keeps every property of the single form — single use, 30 s TTL, this caller&#39;s identity, this surface&#39;s policy, its own audit line at redemption — because the batch changes the round trip, not the grant. A batch carries no *plugin* or *connection_id* scope (400): those bind one plugin and one saved connection per ticket. A body-less request keeps the original single-ticket answer.
   ///
   /// Parameters:
   /// * [socket]
   /// * [profile]
+  /// * [plugin]
+  /// * [connectionId]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -16043,6 +17102,8 @@ class DefaultApi {
   Future<Response<Object>> issueSocketTicketApiWebappSocketTicketPost({
     String? socket = '',
     String? profile,
+    String? plugin,
+    String? connectionId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -16061,6 +17122,8 @@ class DefaultApi {
     final _queryParameters = <String, dynamic>{
       if (socket != null) r'socket': socket,
       if (profile != null) r'profile': profile,
+      if (plugin != null) r'plugin': plugin,
+      if (connectionId != null) r'connection_id': connectionId,
     };
 
     final _response = await _dio.request<Object>(
@@ -16199,6 +17262,85 @@ class DefaultApi {
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Linear Issue Preview Route
+  /// Live state + hover-card metadata for a Linear issue link in chat.  Resolved inside the requesting profile&#39;s home + secret scope with its &#x60;&#x60;LINEAR_API_KEY&#x60;&#x60; or the hosted Linear connector; cached and coalesced per profile in &#x60;&#x60;hermes_cli.linear_issue_preview&#x60;&#x60;. 400 on a malformed reference, 404 when the issue does not exist, belongs to another workspace, or Linear is not connected, 429 when Linear rate-limits or the preview budget is spent (with no earlier preview to answer from), 502 when Linear cannot answer.
+  ///
+  /// Parameters:
+  /// * [workspace]
+  /// * [identifier]
+  /// * [profile]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> linearIssuePreviewRouteApiLinearIssueGet({
+    String? workspace = '',
+    String? identifier = '',
+    String? profile,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/linear/issue';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (workspace != null) r'workspace': workspace,
+      if (identifier != null) r'identifier': identifier,
+      if (profile != null) r'profile': profile,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -16459,11 +17601,11 @@ class DefaultApi {
   }
 
   /// List Cloud Agents
-  /// The signed-in Nous account&#39;s Hermes Cloud agents, for a client with no portal session of its own (the Webapp&#39;s browser tab): &#x60;&#x60;hermes_cli.cloud_agents&#x60;&#x60;.
+  ///
   ///
   /// Parameters:
   /// * [org]
-  /// * [profile]
+  /// * [account]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -16475,7 +17617,7 @@ class DefaultApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<Object>> listCloudAgentsApiCloudAgentsGet({
     String? org,
-    String? profile,
+    String? account,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -16493,7 +17635,7 @@ class DefaultApi {
 
     final _queryParameters = <String, dynamic>{
       if (org != null) r'org': org,
-      if (profile != null) r'profile': profile,
+      if (account != null) r'account': account,
     };
 
     final _response = await _dio.request<Object>(
@@ -17209,9 +18351,10 @@ class DefaultApi {
   }
 
   /// List Kanban Projects
-  /// Live (non-archived) projects available for board scoping.
+  /// Live (non-archived) projects available for board scoping. &#x60;&#x60;all_agents&#x60;&#x60;: every agent&#39;s, each tagged with its owner (a board is shared by all agents while each keeps its own projects; only id, slug, name and primary path are read from another agent&#39;s store).
   ///
   /// Parameters:
+  /// * [allAgents]
   /// * [profile]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -17223,6 +18366,7 @@ class DefaultApi {
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<Object>> listKanbanProjectsApiPluginsKanbanProjectsGet({
+    bool? allAgents = false,
     String? profile,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -17240,6 +18384,7 @@ class DefaultApi {
     );
 
     final _queryParameters = <String, dynamic>{
+      if (allAgents != null) r'all_agents': allAgents,
       if (profile != null) r'profile': profile,
     };
 
@@ -17313,79 +18458,6 @@ class DefaultApi {
     );
 
     final _queryParameters = <String, dynamic>{if (path != null) r'path': path};
-
-    final _response = await _dio.request<Object>(
-      _path,
-      options: _options,
-      queryParameters: _queryParameters,
-      cancelToken: cancelToken,
-      onSendProgress: onSendProgress,
-      onReceiveProgress: onReceiveProgress,
-    );
-
-    Object? _responseData;
-
-    try {
-      final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<Object, Object>(rawData, 'Object', growable: true);
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _response.requestOptions,
-        response: _response,
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return Response<Object>(
-      data: _responseData,
-      headers: _response.headers,
-      isRedirect: _response.isRedirect,
-      requestOptions: _response.requestOptions,
-      redirects: _response.redirects,
-      statusCode: _response.statusCode,
-      statusMessage: _response.statusMessage,
-      extra: _response.extra,
-    );
-  }
-
-  /// List Mcp Catalog
-  /// Browse the Nous-approved MCP catalog (optional-mcps/ manifests), each entry annotated with installed/enabled state for &#x60;&#x60;profile&#x60;&#x60;.
-  ///
-  /// Parameters:
-  /// * [profile]
-  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
-  /// * [headers] - Can be used to add additional headers to the request
-  /// * [extras] - Can be used to add flags to the request
-  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
-  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
-  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
-  ///
-  /// Returns a [Future] containing a [Response] with a [Object] as data
-  /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> listMcpCatalogApiMcpCatalogGet({
-    String? profile,
-    CancelToken? cancelToken,
-    Map<String, dynamic>? headers,
-    Map<String, dynamic>? extra,
-    ValidateStatus? validateStatus,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) async {
-    final _path = r'/api/mcp/catalog';
-    final _options = Options(
-      method: r'GET',
-      headers: <String, dynamic>{...?headers},
-      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
-      validateStatus: validateStatus,
-    );
-
-    final _queryParameters = <String, dynamic>{
-      if (profile != null) r'profile': profile,
-    };
 
     final _response = await _dio.request<Object>(
       _path,
@@ -17856,8 +18928,74 @@ class DefaultApi {
     );
   }
 
+  /// List Removed Catalog
+  /// The in-tree MCP catalog is gone; released desktops and dashboards still poll this route.
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> listRemovedCatalogApiMcpCatalogGet({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/mcp/catalog';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// List Skill Hub Updates
-  /// Hub-installed skills with an upstream update, scoped to &#x60;&#x60;profile&#x60;&#x60; (the &#x60;&#x60;hermes skills check&#x60;&#x60; pass; fetches from each skill&#39;s recorded source).
+  ///
   ///
   /// Parameters:
   /// * [profile]
@@ -19837,6 +20975,7 @@ class DefaultApi {
   ///
   /// Parameters:
   /// * [flowId]
+  /// * [profile]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -19848,6 +20987,7 @@ class DefaultApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<Object>> mcpOauthFlowStatusApiMcpOauthFlowsFlowIdGet({
     required String flowId,
+    String? profile,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -19868,9 +21008,14 @@ class DefaultApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (profile != null) r'profile': profile,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -19950,6 +21095,107 @@ class DefaultApi {
 
     final _response = await _dio.request<Object>(
       _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Mint Cloud Agent Token
+  /// A machine pass (agent-audience token) for the install account, from the relay&#39;s pass cache: repeat calls reuse one portal mint until ~60 s before it expires, except the pass the body names as &#x60;&#x60;rejectedToken&#x60;&#x60; (the machine answered 401 to it), which is re-minted. Never HTTP-cached.
+  ///
+  /// Parameters:
+  /// * [agentId]
+  /// * [account]
+  /// * [cloudAgentTokenRequest]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> mintCloudAgentTokenApiCloudAgentsAgentIdTokenPost({
+    required String agentId,
+    String? account,
+    CloudAgentTokenRequest? cloudAgentTokenRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/cloud/agents/{agent_id}/token'.replaceAll(
+      '{'
+      r'agent_id'
+      '}',
+      agentId.toString(),
+    );
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (account != null) r'account': account,
+    };
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(cloudAgentTokenRequest);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
       options: _options,
       queryParameters: _queryParameters,
       cancelToken: cancelToken,
@@ -22964,6 +24210,89 @@ class DefaultApi {
     );
   }
 
+  /// Refresh Cloud Machines
+  ///
+  ///
+  /// Parameters:
+  /// * [cloudMachinesRefresh]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> refreshCloudMachinesApiCloudMachinesRefreshPost({
+    CloudMachinesRefresh? cloudMachinesRefresh,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/cloud/machines/refresh';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(cloudMachinesRefresh);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(_dio.options, _path),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Relay Http
   ///
   ///
@@ -22979,7 +24308,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPut({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23061,7 +24390,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_1({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPut_1({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23143,7 +24472,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_2({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPut_2({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23225,7 +24554,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_3({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPut_3({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23307,7 +24636,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_4({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPut_4({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23389,7 +24718,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_5({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPut_5({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -23471,7 +24800,7 @@ class DefaultApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> relayHttpApiRelayConnectionIdPathHead_6({
+  Future<Response<Object>> relayHttpApiRelayConnectionIdPathPut_6({
     required String connectionId,
     required String path,
     CancelToken? cancelToken,
@@ -24873,7 +26202,7 @@ class DefaultApi {
   }
 
   /// Restore Transfer
-  /// Restore a finished transfer upload with &#x60;&#x60;hermes import --keep-host --messaging-off&#x60;&#x60;: the agent&#39;s bots arrive switched off, so the computer it came from keeps answering.
+  /// Restore a finished transfer upload with &#x60;&#x60;hermes import --keep-host --messaging-off --routines-paused&#x60;&#x60;: the agent&#39;s bots arrive switched off and its scheduled jobs paused, so the computer it came from keeps answering and stays the only one running each routine.
   ///
   /// Parameters:
   /// * [profile]
@@ -25443,7 +26772,7 @@ class DefaultApi {
   }
 
   /// Run Debug Share Endpoint
-  /// Upload the allowlisted public debug summary (no log text; full logs only via &#x60;&#x60;hermes debug share --nous&#x60;&#x60;) and return the paste URL; refused (400) unless the body carries &#x60;&#x60;consent: true&#x60;&#x60; from a user confirmation. Synchronous, unlike the other diagnostics actions: the point is the shareable URLs, returned as a structured payload the dashboard renders as copyable links.
+  /// &#x60;&#x60;hermes debug share --nous&#x60;&#x60; for the System page: upload the redacted report + full logs of the scoped profile to Nous-internal storage (never the public paste) and return the staff-only view URL / reference id. Refused (400) unless the body carries &#x60;&#x60;nous_consent: true&#x60;&#x60; from the user confirming the Nous-private notice. Redaction is not client-controllable here. Synchronous: the point is the reference the user hands support.
   ///
   /// Parameters:
   /// * [profile]
@@ -25780,9 +27109,7 @@ class DefaultApi {
   ///
   ///
   /// Parameters:
-  /// * [file]
   /// * [profile]
-  /// * [force]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -25793,9 +27120,7 @@ class DefaultApi {
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<Object>> runImportUploadApiOpsImportUploadPost({
-    required MultipartFile file,
     String? profile,
-    bool? force,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -25808,7 +27133,6 @@ class DefaultApi {
       method: r'POST',
       headers: <String, dynamic>{...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
-      contentType: 'multipart/form-data',
       validateStatus: validateStatus,
     );
 
@@ -25816,29 +27140,8 @@ class DefaultApi {
       if (profile != null) r'profile': profile,
     };
 
-    dynamic _bodyData;
-
-    try {
-      _bodyData = FormData.fromMap(<String, dynamic>{
-        r'file': file,
-        if (force != null) r'force': force,
-      });
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _options.compose(
-          _dio.options,
-          _path,
-          queryParameters: _queryParameters,
-        ),
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
     final _response = await _dio.request<Object>(
       _path,
-      data: _bodyData,
       options: _options,
       queryParameters: _queryParameters,
       cancelToken: cancelToken,
@@ -28080,6 +29383,79 @@ class DefaultApi {
     );
   }
 
+  /// Set Hermes Update Channel
+  /// Persist this source install&#39;s update channel (&#x60;&#x60;stable&#x60;&#x60; | &#x60;&#x60;canary&#x60;&#x60; | &#x60;&#x60;main&#x60;&#x60;) in root &#x60;&#x60;config.yaml&#x60;&#x60; and return a fresh forced update check.
+  ///
+  /// Parameters:
+  /// * [profile]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> setHermesUpdateChannelApiHermesUpdateChannelPost({
+    String? profile,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/hermes/update/channel';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (profile != null) r'profile': profile,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Set Last Used
   ///
   ///
@@ -28257,7 +29633,7 @@ class DefaultApi {
   }
 
   /// Set Mcp Server Enabled
-  /// Toggle &#x60;&#x60;enabled&#x60;&#x60; (takes effect on next session/gateway); disabled servers stay in config so they can be re-enabled without re-entry.
+  /// Toggle &#x60;&#x60;enabled&#x60;&#x60; for config or plugin MCP servers.
   ///
   /// Parameters:
   /// * [name]
@@ -28305,6 +29681,107 @@ class DefaultApi {
 
     try {
       _bodyData = jsonEncode(mCPEnabledToggle);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Set Mcp Server Tools
+  /// Persist per-server include/exclude tool filters for both config and plugin MCP servers.
+  ///
+  /// Parameters:
+  /// * [name]
+  /// * [mCPServerToolsUpdate]
+  /// * [profile]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> setMcpServerToolsApiMcpServersNameToolsPut({
+    required String name,
+    required MCPServerToolsUpdate mCPServerToolsUpdate,
+    String? profile,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/mcp/servers/{name}/tools'.replaceAll(
+      '{'
+      r'name'
+      '}',
+      name.toString(),
+    );
+    final _options = Options(
+      method: r'PUT',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (profile != null) r'profile': profile,
+    };
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(mCPServerToolsUpdate);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _options.compose(
@@ -29448,6 +30925,86 @@ class DefaultApi {
     );
   }
 
+  /// Start Cloud Agent
+  ///
+  ///
+  /// Parameters:
+  /// * [agentId]
+  /// * [account]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Object] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Object>> startCloudAgentApiCloudAgentsAgentIdStartPost({
+    required String agentId,
+    String? account,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/cloud/agents/{agent_id}/start'.replaceAll(
+      '{'
+      r'agent_id'
+      '}',
+      agentId.toString(),
+    );
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (account != null) r'account': account,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Object? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<Object, Object>(rawData, 'Object', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Object>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Start Gateway
   ///
   ///
@@ -30357,7 +31914,7 @@ class DefaultApi {
   }
 
   /// Submit Oauth Code
-  /// Submit the auth code for PKCE flows. Token-protected.
+  /// Submit the auth code or pasted callback URL for PKCE flows. Token-protected. The provider lookup runs in the requested profile, the one &#x60;&#x60;/start&#x60;&#x60; found it in.
   ///
   /// Parameters:
   /// * [providerId]
@@ -30816,11 +32373,12 @@ class DefaultApi {
   }
 
   /// Test Mcp Server
-  /// Connect to the server, list its tools, disconnect.
+  /// Return cached tools from a live server when available, else connect, list tools, disconnect.
   ///
   /// Parameters:
   /// * [name]
   /// * [profile]
+  /// * [refresh]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -30833,6 +32391,7 @@ class DefaultApi {
   Future<Response<Object>> testMcpServerApiMcpServersNameTestPost({
     required String name,
     String? profile,
+    bool? refresh = false,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -30855,6 +32414,7 @@ class DefaultApi {
 
     final _queryParameters = <String, dynamic>{
       if (profile != null) r'profile': profile,
+      if (refresh != null) r'refresh': refresh,
     };
 
     final _response = await _dio.request<Object>(
@@ -32003,7 +33563,7 @@ class DefaultApi {
   }
 
   /// Update Hermes
-  /// Kick off &#x60;&#x60;hermes update&#x60;&#x60; in the background.
+  /// Kick off &#x60;&#x60;hermes update&#x60;&#x60; or escalate an already-waiting update when &#x60;&#x60;escalate: true&#x60;&#x60;.
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation

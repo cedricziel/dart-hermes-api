@@ -36,5 +36,10 @@ void main() {
     test('to test the property `projectId`', () async {
       // TODO
     });
+
+    // String projectProfile
+    test('to test the property `projectProfile`', () async {
+      // TODO
+    });
   });
 }
