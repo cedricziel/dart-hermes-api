@@ -32,5 +32,15 @@ void main() {
     test('to test the property `ref`', () async {
       // TODO
     });
+
+    // String inspectedSha
+    test('to test the property `inspectedSha`', () async {
+      // TODO
+    });
+
+    // PluginCapabilityConsentBody capabilityConsent
+    test('to test the property `capabilityConsent`', () async {
+      // TODO
+    });
   });
 }

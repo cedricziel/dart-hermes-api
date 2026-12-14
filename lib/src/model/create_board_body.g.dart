@@ -21,6 +21,8 @@ abstract class _$CreateBoardBodyCWProxy {
 
   CreateBoardBody projectId(String? projectId);
 
+  CreateBoardBody projectProfile(String? projectProfile);
+
   CreateBoardBody switch_(bool? switch_);
 
   /// Creates a new instance with the provided field values.
@@ -39,6 +41,7 @@ abstract class _$CreateBoardBodyCWProxy {
     String? color,
     String? defaultWorkdir,
     String? projectId,
+    String? projectProfile,
     bool? switch_,
   });
 }
@@ -74,6 +77,10 @@ class _$CreateBoardBodyCWProxyImpl implements _$CreateBoardBodyCWProxy {
   CreateBoardBody projectId(String? projectId) => call(projectId: projectId);
 
   @override
+  CreateBoardBody projectProfile(String? projectProfile) =>
+      call(projectProfile: projectProfile);
+
+  @override
   CreateBoardBody switch_(bool? switch_) => call(switch_: switch_);
 
   /// Creates a new instance with the provided field values.
@@ -93,6 +100,7 @@ class _$CreateBoardBodyCWProxyImpl implements _$CreateBoardBodyCWProxy {
     Object? color = const $CopyWithPlaceholder(),
     Object? defaultWorkdir = const $CopyWithPlaceholder(),
     Object? projectId = const $CopyWithPlaceholder(),
+    Object? projectProfile = const $CopyWithPlaceholder(),
     Object? switch_ = const $CopyWithPlaceholder(),
   }) {
     return CreateBoardBody(
@@ -124,6 +132,10 @@ class _$CreateBoardBodyCWProxyImpl implements _$CreateBoardBodyCWProxy {
           ? _value.projectId
           // ignore: cast_nullable_to_non_nullable
           : projectId as String?,
+      projectProfile: projectProfile == const $CopyWithPlaceholder()
+          ? _value.projectProfile
+          // ignore: cast_nullable_to_non_nullable
+          : projectProfile as String?,
       switch_: switch_ == const $CopyWithPlaceholder()
           ? _value.switch_
           // ignore: cast_nullable_to_non_nullable
@@ -143,33 +155,33 @@ extension $CreateBoardBodyCopyWith on CreateBoardBody {
 // JsonSerializableGenerator
 // **************************************************************************
 
-CreateBoardBody _$CreateBoardBodyFromJson(Map<String, dynamic> json) =>
-    $checkedCreate(
-      'CreateBoardBody',
-      json,
-      ($checkedConvert) {
-        $checkKeys(json, requiredKeys: const ['slug']);
-        final val = CreateBoardBody(
-          slug: $checkedConvert('slug', (v) => v as String),
-          name: $checkedConvert('name', (v) => v as String?),
-          description: $checkedConvert('description', (v) => v as String?),
-          icon: $checkedConvert('icon', (v) => v as String?),
-          color: $checkedConvert('color', (v) => v as String?),
-          defaultWorkdir: $checkedConvert(
-            'default_workdir',
-            (v) => v as String?,
-          ),
-          projectId: $checkedConvert('project_id', (v) => v as String?),
-          switch_: $checkedConvert('switch', (v) => v as bool? ?? false),
-        );
-        return val;
-      },
-      fieldKeyMap: const {
-        'defaultWorkdir': 'default_workdir',
-        'projectId': 'project_id',
-        'switch_': 'switch',
-      },
+CreateBoardBody _$CreateBoardBodyFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate(
+  'CreateBoardBody',
+  json,
+  ($checkedConvert) {
+    $checkKeys(json, requiredKeys: const ['slug']);
+    final val = CreateBoardBody(
+      slug: $checkedConvert('slug', (v) => v as String),
+      name: $checkedConvert('name', (v) => v as String?),
+      description: $checkedConvert('description', (v) => v as String?),
+      icon: $checkedConvert('icon', (v) => v as String?),
+      color: $checkedConvert('color', (v) => v as String?),
+      defaultWorkdir: $checkedConvert('default_workdir', (v) => v as String?),
+      projectId: $checkedConvert('project_id', (v) => v as String?),
+      projectProfile: $checkedConvert('project_profile', (v) => v as String?),
+      switch_: $checkedConvert('switch', (v) => v as bool? ?? false),
     );
+    return val;
+  },
+  fieldKeyMap: const {
+    'defaultWorkdir': 'default_workdir',
+    'projectId': 'project_id',
+    'projectProfile': 'project_profile',
+    'switch_': 'switch',
+  },
+);
 
 Map<String, dynamic> _$CreateBoardBodyToJson(CreateBoardBody instance) =>
     <String, dynamic>{
@@ -180,5 +192,6 @@ Map<String, dynamic> _$CreateBoardBodyToJson(CreateBoardBody instance) =>
       'color': ?instance.color,
       'default_workdir': ?instance.defaultWorkdir,
       'project_id': ?instance.projectId,
+      'project_profile': ?instance.projectProfile,
       'switch': ?instance.switch_,
     };

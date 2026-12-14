@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **hidden** | **bool** |  | [optional] 
 **pinned** | **bool** |  | [optional] 
 **unread** | **bool** |  | [optional] 
+**projectMembership** | [**ProjectMembershipEdit**](ProjectMembershipEdit.md) |  | [optional] 
 **profile** | **String** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

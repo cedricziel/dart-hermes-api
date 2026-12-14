@@ -23,6 +23,8 @@ abstract class _$SessionRenameCWProxy {
 
   SessionRename unread(bool? unread);
 
+  SessionRename projectMembership(ProjectMembershipEdit? projectMembership);
+
   SessionRename profile(String? profile);
 
   /// Creates a new instance with the provided field values.
@@ -42,6 +44,7 @@ abstract class _$SessionRenameCWProxy {
     bool? hidden,
     bool? pinned,
     bool? unread,
+    ProjectMembershipEdit? projectMembership,
     String? profile,
   });
 }
@@ -80,6 +83,10 @@ class _$SessionRenameCWProxyImpl implements _$SessionRenameCWProxy {
   SessionRename unread(bool? unread) => call(unread: unread);
 
   @override
+  SessionRename projectMembership(ProjectMembershipEdit? projectMembership) =>
+      call(projectMembership: projectMembership);
+
+  @override
   SessionRename profile(String? profile) => call(profile: profile);
 
   /// Creates a new instance with the provided field values.
@@ -100,6 +107,7 @@ class _$SessionRenameCWProxyImpl implements _$SessionRenameCWProxy {
     Object? hidden = const $CopyWithPlaceholder(),
     Object? pinned = const $CopyWithPlaceholder(),
     Object? unread = const $CopyWithPlaceholder(),
+    Object? projectMembership = const $CopyWithPlaceholder(),
     Object? profile = const $CopyWithPlaceholder(),
   }) {
     return SessionRename(
@@ -135,6 +143,10 @@ class _$SessionRenameCWProxyImpl implements _$SessionRenameCWProxy {
           ? _value.unread
           // ignore: cast_nullable_to_non_nullable
           : unread as bool?,
+      projectMembership: projectMembership == const $CopyWithPlaceholder()
+          ? _value.projectMembership
+          // ignore: cast_nullable_to_non_nullable
+          : projectMembership as ProjectMembershipEdit?,
       profile: profile == const $CopyWithPlaceholder()
           ? _value.profile
           // ignore: cast_nullable_to_non_nullable
@@ -174,6 +186,12 @@ SessionRename _$SessionRenameFromJson(Map<String, dynamic> json) =>
           hidden: $checkedConvert('hidden', (v) => v as bool?),
           pinned: $checkedConvert('pinned', (v) => v as bool?),
           unread: $checkedConvert('unread', (v) => v as bool?),
+          projectMembership: $checkedConvert(
+            'project_membership',
+            (v) => v == null
+                ? null
+                : ProjectMembershipEdit.fromJson(v as Map<String, dynamic>),
+          ),
           profile: $checkedConvert('profile', (v) => v as String?),
         );
         return val;
@@ -182,6 +200,7 @@ SessionRename _$SessionRenameFromJson(Map<String, dynamic> json) =>
         'requestId': 'request_id',
         'expectedRevision': 'expected_revision',
         'expectedGeneration': 'expected_generation',
+        'projectMembership': 'project_membership',
       },
     );
 
@@ -195,5 +214,6 @@ Map<String, dynamic> _$SessionRenameToJson(SessionRename instance) =>
       'hidden': ?instance.hidden,
       'pinned': ?instance.pinned,
       'unread': ?instance.unread,
+      'project_membership': ?instance.projectMembership?.toJson(),
       'profile': ?instance.profile,
     };

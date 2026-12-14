@@ -47,6 +47,11 @@ void main() {
       // TODO
     });
 
+    // ProjectMembershipEdit projectMembership
+    test('to test the property `projectMembership`', () async {
+      // TODO
+    });
+
     // String profile
     test('to test the property `profile`', () async {
       // TODO

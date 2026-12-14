@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**addCredentialPoolEntryApiCredentialsPoolPost**](DefaultApi.md#addcredentialpoolentryapicredentialspoolpost) | **POST** /api/credentials/pool | Add Credential Pool Entry
 [**addLinkApiPluginsKanbanLinksPost**](DefaultApi.md#addlinkapipluginskanbanlinkspost) | **POST** /api/plugins/kanban/links | Add Link
 [**addMcpServerApiMcpServersPost**](DefaultApi.md#addmcpserverapimcpserverspost) | **POST** /api/mcp/servers | Add Mcp Server
+[**adoptDesktopPluginHalfApiDesktopPluginsAdoptPost**](DefaultApi.md#adoptdesktoppluginhalfapidesktoppluginsadoptpost) | **POST** /api/desktop-plugins/adopt | Adopt Desktop Plugin Half
 [**appendTransferChunkApiOpsTransferChunkPost**](DefaultApi.md#appendtransferchunkapiopstransferchunkpost) | **POST** /api/ops/transfer/chunk | Append Transfer Chunk
 [**applyTelegramOnboardingApiMessagingTelegramOnboardingPairingIdApplyPost**](DefaultApi.md#applytelegramonboardingapimessagingtelegramonboardingpairingidapplypost) | **POST** /api/messaging/telegram/onboarding/{pairing_id}/apply | Apply Telegram Onboarding
 [**applyWhatsappOnboardingApiMessagingWhatsappOnboardingPairingIdApplyPost**](DefaultApi.md#applywhatsapponboardingapimessagingwhatsapponboardingpairingidapplypost) | **POST** /api/messaging/whatsapp/onboarding/{pairing_id}/apply | Apply Whatsapp Onboarding
@@ -39,13 +40,17 @@ Method | HTTP request | Description
 [**bulkDeleteSessionsEndpointApiSessionsBulkDeletePost**](DefaultApi.md#bulkdeletesessionsendpointapisessionsbulkdeletepost) | **POST** /api/sessions/bulk-delete | Bulk Delete Sessions Endpoint
 [**bulkUpdateApiPluginsKanbanTasksBulkPost**](DefaultApi.md#bulkupdateapipluginskanbantasksbulkpost) | **POST** /api/plugins/kanban/tasks/bulk | Bulk Update
 [**cancelCronJobApiCronJobsJobIdCancelPost**](DefaultApi.md#cancelcronjobapicronjobsjobidcancelpost) | **POST** /api/cron/jobs/{job_id}/cancel | Cancel Cron Job
+[**cancelHermesUpdateApiHermesUpdateCancelPost**](DefaultApi.md#cancelhermesupdateapihermesupdatecancelpost) | **POST** /api/hermes/update/cancel | Cancel Hermes Update
 [**cancelMcpOauthFlowApiMcpOauthFlowsFlowIdDelete**](DefaultApi.md#cancelmcpoauthflowapimcpoauthflowsflowiddelete) | **DELETE** /api/mcp/oauth/flows/{flow_id} | Cancel Mcp Oauth Flow
 [**cancelOauthSessionApiProvidersOauthSessionsSessionIdDelete**](DefaultApi.md#canceloauthsessionapiprovidersoauthsessionssessioniddelete) | **DELETE** /api/providers/oauth/sessions/{session_id} | Cancel Oauth Session
 [**cancelTelegramOnboardingApiMessagingTelegramOnboardingPairingIdDelete**](DefaultApi.md#canceltelegramonboardingapimessagingtelegramonboardingpairingiddelete) | **DELETE** /api/messaging/telegram/onboarding/{pairing_id} | Cancel Telegram Onboarding
 [**cancelWhatsappOnboardingApiMessagingWhatsappOnboardingPairingIdDelete**](DefaultApi.md#cancelwhatsapponboardingapimessagingwhatsapponboardingpairingiddelete) | **DELETE** /api/messaging/whatsapp/onboarding/{pairing_id} | Cancel Whatsapp Onboarding
 [**checkHermesUpdateApiHermesUpdateCheckGet**](DefaultApi.md#checkhermesupdateapihermesupdatecheckget) | **GET** /api/hermes/update/check | Check Hermes Update
 [**childWindowPageWebappWindowGet**](DefaultApi.md#childwindowpagewebappwindowget) | **GET** /webapp/window | Child Window Page
+[**claimPoolInstanceApiPoolClaimPost**](DefaultApi.md#claimpoolinstanceapipoolclaimpost) | **POST** /api/pool/claim | Claim Pool Instance
 [**clearPendingPairingApiPairingClearPendingPost**](DefaultApi.md#clearpendingpairingapipairingclearpendingpost) | **POST** /api/pairing/clear-pending | Clear Pending Pairing
+[**cloudMachinesApiCloudMachinesGet**](DefaultApi.md#cloudmachinesapicloudmachinesget) | **GET** /api/cloud/machines | Cloud Machines
+[**connectCloudAgentApiCloudAgentsAgentIdConnectPost**](DefaultApi.md#connectcloudagentapicloudagentsagentidconnectpost) | **POST** /api/cloud/agents/{agent_id}/connect | Connect Cloud Agent
 [**countEmptySessionsEndpointApiSessionsEmptyCountGet**](DefaultApi.md#countemptysessionsendpointapisessionsemptycountget) | **GET** /api/sessions/empty/count | Count Empty Sessions Endpoint
 [**createBoardEndpointApiPluginsKanbanBoardsPost**](DefaultApi.md#createboardendpointapipluginskanbanboardspost) | **POST** /api/plugins/kanban/boards | Create Board Endpoint
 [**createCronJobApiCronJobsPost**](DefaultApi.md#createcronjobapicronjobspost) | **POST** /api/cron/jobs | Create Cron Job
@@ -78,6 +83,7 @@ Method | HTTP request | Description
 [**downloadAttachmentApiPluginsKanbanAttachmentsAttachmentIdGet**](DefaultApi.md#downloadattachmentapipluginskanbanattachmentsattachmentidget) | **GET** /api/plugins/kanban/attachments/{attachment_id} | Download Attachment
 [**downloadDashboardBackupApiOpsBackupDownloadGet**](DefaultApi.md#downloaddashboardbackupapiopsbackupdownloadget) | **GET** /api/ops/backup/download | Download Dashboard Backup
 [**downloadManagedFileApiFilesDownloadGet**](DefaultApi.md#downloadmanagedfileapifilesdownloadget) | **GET** /api/files/download | Download Managed File
+[**downloadProfileExportEndpointApiProfilesNameExportDownloadPost**](DefaultApi.md#downloadprofileexportendpointapiprofilesnameexportdownloadpost) | **POST** /api/profiles/{name}/export/download | Download Profile Export Endpoint
 [**enableWebhooksApiWebhooksEnablePost**](DefaultApi.md#enablewebhooksapiwebhooksenablepost) | **POST** /api/webhooks/enable | Enable Webhooks
 [**estimateTaskEndpointApiPluginsKanbanTasksTaskIdEstimatePost**](DefaultApi.md#estimatetaskendpointapipluginskanbantaskstaskidestimatepost) | **POST** /api/plugins/kanban/tasks/{task_id}/estimate | Estimate Task Endpoint
 [**estimateTextEndpointApiPluginsKanbanEstimatePost**](DefaultApi.md#estimatetextendpointapipluginskanbanestimatepost) | **POST** /api/plugins/kanban/estimate | Estimate Text Endpoint
@@ -91,6 +97,8 @@ Method | HTTP request | Description
 [**fsListApiFsListGet**](DefaultApi.md#fslistapifslistget) | **GET** /api/fs/list | Fs List
 [**fsReadDataUrlApiFsReadDataUrlGet**](DefaultApi.md#fsreaddataurlapifsreaddataurlget) | **GET** /api/fs/read-data-url | Fs Read Data Url
 [**fsReadTextApiFsReadTextGet**](DefaultApi.md#fsreadtextapifsreadtextget) | **GET** /api/fs/read-text | Fs Read Text
+[**fsRenameApiFsRenamePost**](DefaultApi.md#fsrenameapifsrenamepost) | **POST** /api/fs/rename | Fs Rename
+[**fsStatApiFsStatGet**](DefaultApi.md#fsstatapifsstatget) | **GET** /api/fs/stat | Fs Stat
 [**fsWriteTextApiFsWriteTextPost**](DefaultApi.md#fswritetextapifswritetextpost) | **POST** /api/fs/write-text | Fs Write Text
 [**gatewayDrainApiGatewayDrainPost**](DefaultApi.md#gatewaydrainapigatewaydrainpost) | **POST** /api/gateway/drain | Gateway Drain
 [**gatewayMigrateApiGatewayMigratePost**](DefaultApi.md#gatewaymigrateapigatewaymigratepost) | **POST** /api/gateway/migrate | Gateway Migrate
@@ -105,6 +113,7 @@ Method | HTTP request | Description
 [**getComputerUseStatusApiToolsComputerUseStatusGet**](DefaultApi.md#getcomputerusestatusapitoolscomputerusestatusget) | **GET** /api/tools/computer-use/status | Get Computer Use Status
 [**getConfigApiConfigGet**](DefaultApi.md#getconfigapiconfigget) | **GET** /api/config | Get Config
 [**getConfigApiPluginsKanbanConfigGet**](DefaultApi.md#getconfigapipluginskanbanconfigget) | **GET** /api/plugins/kanban/config | Get Config
+[**getConfigIssuesApiConfigIssuesGet**](DefaultApi.md#getconfigissuesapiconfigissuesget) | **GET** /api/config/issues | Get Config Issues
 [**getConfigRawApiConfigRawGet**](DefaultApi.md#getconfigrawapiconfigrawget) | **GET** /api/config/raw | Get Config Raw
 [**getCronDeliveryTargetsApiCronDeliveryTargetsGet**](DefaultApi.md#getcrondeliverytargetsapicrondeliverytargetsget) | **GET** /api/cron/delivery-targets | Get Cron Delivery Targets
 [**getCronJobApiCronJobsJobIdGet**](DefaultApi.md#getcronjobapicronjobsjobidget) | **GET** /api/cron/jobs/{job_id} | Get Cron Job
@@ -117,6 +126,7 @@ Method | HTTP request | Description
 [**getEgressStatusApiEgressStatusGet**](DefaultApi.md#getegressstatusapiegressstatusget) | **GET** /api/egress/status | Get Egress Status
 [**getElevenlabsVoicesApiAudioElevenlabsVoicesGet**](DefaultApi.md#getelevenlabsvoicesapiaudioelevenlabsvoicesget) | **GET** /api/audio/elevenlabs/voices | Get Elevenlabs Voices
 [**getEnvVarsApiEnvGet**](DefaultApi.md#getenvvarsapienvget) | **GET** /api/env | Get Env Vars
+[**getGeminiLiveModelsApiAudioVoiceLiveGeminiModelsGet**](DefaultApi.md#getgeminilivemodelsapiaudiovoicelivegeminimodelsget) | **GET** /api/audio/voice-live/gemini/models | Get Gemini Live Models
 [**getHealthApiHealthGet**](DefaultApi.md#gethealthapihealthget) | **GET** /api/health | Get Health
 [**getHealthIdleApiHealthIdleGet**](DefaultApi.md#gethealthidleapihealthidleget) | **GET** /api/health/idle | Get Health Idle
 [**getHomeChannelsApiPluginsKanbanHomeChannelsGet**](DefaultApi.md#gethomechannelsapipluginskanbanhomechannelsget) | **GET** /api/plugins/kanban/home-channels | Get Home Channels
@@ -151,6 +161,7 @@ Method | HTTP request | Description
 [**getSchemaApiConfigSchemaGet**](DefaultApi.md#getschemaapiconfigschemaget) | **GET** /api/config/schema | Get Schema
 [**getSessionDetailApiSessionsSessionIdGet**](DefaultApi.md#getsessiondetailapisessionssessionidget) | **GET** /api/sessions/{session_id} | Get Session Detail
 [**getSessionLatestDescendantApiSessionsSessionIdLatestDescendantGet**](DefaultApi.md#getsessionlatestdescendantapisessionssessionidlatestdescendantget) | **GET** /api/sessions/{session_id}/latest-descendant | Get Session Latest Descendant
+[**getSessionMessageApiSessionsSessionIdMessagesMessageIdGet**](DefaultApi.md#getsessionmessageapisessionssessionidmessagesmessageidget) | **GET** /api/sessions/{session_id}/messages/{message_id} | Get Session Message
 [**getSessionMessagesApiSessionsSessionIdMessagesGet**](DefaultApi.md#getsessionmessagesapisessionssessionidmessagesget) | **GET** /api/sessions/{session_id}/messages | Get Session Messages
 [**getSessionMessagesAroundApiSessionsSessionIdMessagesAroundGet**](DefaultApi.md#getsessionmessagesaroundapisessionssessionidmessagesaroundget) | **GET** /api/sessions/{session_id}/messages/around | Get Session Messages Around
 [**getSessionMutationSnapshotApiSessionsSessionIdMutationSnapshotGet**](DefaultApi.md#getsessionmutationsnapshotapisessionssessionidmutationsnapshotget) | **GET** /api/sessions/{session_id}/mutation-snapshot | Get Session Mutation Snapshot
@@ -172,6 +183,7 @@ Method | HTTP request | Description
 [**getToolsetModelsApiToolsToolsetsNameModelsGet**](DefaultApi.md#gettoolsetmodelsapitoolstoolsetsnamemodelsget) | **GET** /api/tools/toolsets/{name}/models | Get Toolset Models
 [**getToolsetsApiToolsToolsetsGet**](DefaultApi.md#gettoolsetsapitoolstoolsetsget) | **GET** /api/tools/toolsets | Get Toolsets
 [**getUiPreferencesApiUiPreferencesGet**](DefaultApi.md#getuipreferencesapiuipreferencesget) | **GET** /api/ui-preferences | Get Ui Preferences
+[**getUpdateActiveWorkApiHermesUpdateActiveWorkGet**](DefaultApi.md#getupdateactiveworkapihermesupdateactiveworkget) | **GET** /api/hermes/update/active-work | Get Update Active Work
 [**getUpdateReceiptApiHermesUpdateReceiptGet**](DefaultApi.md#getupdatereceiptapihermesupdatereceiptget) | **GET** /api/hermes/update/receipt | Get Update Receipt
 [**getUsageAnalyticsApiAnalyticsUsageGet**](DefaultApi.md#getusageanalyticsapianalyticsusageget) | **GET** /api/analytics/usage | Get Usage Analytics
 [**getVoiceLiveStatusApiAudioVoiceLiveStatusGet**](DefaultApi.md#getvoicelivestatusapiaudiovoicelivestatusget) | **GET** /api/audio/voice-live/status | Get Voice Live Status
@@ -198,20 +210,22 @@ Method | HTTP request | Description
 [**gitWorktreeAddRouteApiGitWorktreeAddPost**](DefaultApi.md#gitworktreeaddrouteapigitworktreeaddpost) | **POST** /api/git/worktree/add | Git Worktree Add Route
 [**gitWorktreeRemoveRouteApiGitWorktreeRemovePost**](DefaultApi.md#gitworktreeremoverouteapigitworktreeremovepost) | **POST** /api/git/worktree/remove | Git Worktree Remove Route
 [**gitWorktreesRouteApiGitWorktreesGet**](DefaultApi.md#gitworktreesrouteapigitworktreesget) | **GET** /api/git/worktrees | Git Worktrees Route
+[**githubPrPreviewRouteApiGitGithubPrGet**](DefaultApi.md#githubprpreviewrouteapigitgithubprget) | **GET** /api/git/github-pr | Github Pr Preview Route
 [**grantComputerUsePermissionsApiToolsComputerUsePermissionsGrantPost**](DefaultApi.md#grantcomputerusepermissionsapitoolscomputerusepermissionsgrantpost) | **POST** /api/tools/computer-use/permissions/grant | Grant Computer Use Permissions
 [**guestDocumentAssetsWebappGuestHtmlGet**](DefaultApi.md#guestdocumentassetswebappguesthtmlget) | **GET** /assets/webapp-guest.html | Guest Document
 [**importBoardEndpointApiPluginsKanbanBoardsImportPost**](DefaultApi.md#importboardendpointapipluginskanbanboardsimportpost) | **POST** /api/plugins/kanban/boards/import | Import Board Endpoint
 [**importProfileEndpointApiProfilesImportPost**](DefaultApi.md#importprofileendpointapiprofilesimportpost) | **POST** /api/profiles/import | Import Profile Endpoint
 [**importSessionsEndpointApiSessionsImportPost**](DefaultApi.md#importsessionsendpointapisessionsimportpost) | **POST** /api/sessions/import | Import Sessions Endpoint
 [**inspectRunEndpointApiPluginsKanbanRunsRunIdInspectGet**](DefaultApi.md#inspectrunendpointapipluginskanbanrunsrunidinspectget) | **GET** /api/plugins/kanban/runs/{run_id}/inspect | Inspect Run Endpoint
-[**installMcpCatalogEntryApiMcpCatalogInstallPost**](DefaultApi.md#installmcpcatalogentryapimcpcataloginstallpost) | **POST** /api/mcp/catalog/install | Install Mcp Catalog Entry
 [**installMessagingCatalogPlatformApiMessagingCatalogNameInstallPost**](DefaultApi.md#installmessagingcatalogplatformapimessagingcatalognameinstallpost) | **POST** /api/messaging/catalog/{name}/install | Install Messaging Catalog Platform
+[**installRemovedCatalogEntryApiMcpCatalogInstallPost**](DefaultApi.md#installremovedcatalogentryapimcpcataloginstallpost) | **POST** /api/mcp/catalog/install | Install Removed Catalog Entry
 [**installSkillHubApiSkillsHubInstallPost**](DefaultApi.md#installskillhubapiskillshubinstallpost) | **POST** /api/skills/hub/install | Install Skill Hub
 [**instantiateBlueprintApiCronBlueprintsInstantiatePost**](DefaultApi.md#instantiateblueprintapicronblueprintsinstantiatepost) | **POST** /api/cron/blueprints/instantiate | Instantiate Blueprint
 [**issueFileTicketApiFilesTicketPost**](DefaultApi.md#issuefileticketapifilesticketpost) | **POST** /api/files/ticket | Issue File Ticket
 [**issueSocketTicketApiWebappSocketTicketPost**](DefaultApi.md#issuesocketticketapiwebappsocketticketpost) | **POST** /api/webapp/socket-ticket | Issue Socket Ticket
 [**issueWindowTicketApiWebappWindowTicketPost**](DefaultApi.md#issuewindowticketapiwebappwindowticketpost) | **POST** /api/webapp/window-ticket | Issue Window Ticket
 [**launchPageWebappLaunchGet**](DefaultApi.md#launchpagewebapplaunchget) | **GET** /webapp/launch | Launch Page
+[**linearIssuePreviewRouteApiLinearIssueGet**](DefaultApi.md#linearissuepreviewrouteapilinearissueget) | **GET** /api/linear/issue | Linear Issue Preview Route
 [**listActiveWorkersApiPluginsKanbanWorkersActiveGet**](DefaultApi.md#listactiveworkersapipluginskanbanworkersactiveget) | **GET** /api/plugins/kanban/workers/active | List Active Workers
 [**listBoardsApiPluginsKanbanBoardsGet**](DefaultApi.md#listboardsapipluginskanbanboardsget) | **GET** /api/plugins/kanban/boards | List Boards
 [**listCheckpointsApiOpsCheckpointsGet**](DefaultApi.md#listcheckpointsapiopscheckpointsget) | **GET** /api/ops/checkpoints | List Checkpoints
@@ -227,13 +241,13 @@ Method | HTTP request | Description
 [**listHooksApiOpsHooksGet**](DefaultApi.md#listhooksapiopshooksget) | **GET** /api/ops/hooks | List Hooks
 [**listKanbanProjectsApiPluginsKanbanProjectsGet**](DefaultApi.md#listkanbanprojectsapipluginskanbanprojectsget) | **GET** /api/plugins/kanban/projects | List Kanban Projects
 [**listManagedFilesApiFilesGet**](DefaultApi.md#listmanagedfilesapifilesget) | **GET** /api/files | List Managed Files
-[**listMcpCatalogApiMcpCatalogGet**](DefaultApi.md#listmcpcatalogapimcpcatalogget) | **GET** /api/mcp/catalog | List Mcp Catalog
 [**listMcpServersApiMcpServersGet**](DefaultApi.md#listmcpserversapimcpserversget) | **GET** /api/mcp/servers | List Mcp Servers
 [**listOauthProvidersApiProvidersOauthGet**](DefaultApi.md#listoauthprovidersapiprovidersoauthget) | **GET** /api/providers/oauth | List Oauth Providers
 [**listOfficialSkillsApiSkillsHubOfficialGet**](DefaultApi.md#listofficialskillsapiskillshubofficialget) | **GET** /api/skills/hub/official | List Official Skills
 [**listPairingApiPairingGet**](DefaultApi.md#listpairingapipairingget) | **GET** /api/pairing | List Pairing
 [**listProfileRosterApiPluginsKanbanProfilesGet**](DefaultApi.md#listprofilerosterapipluginskanbanprofilesget) | **GET** /api/plugins/kanban/profiles | List Profile Roster
 [**listProfilesEndpointApiProfilesGet**](DefaultApi.md#listprofilesendpointapiprofilesget) | **GET** /api/profiles | List Profiles Endpoint
+[**listRemovedCatalogApiMcpCatalogGet**](DefaultApi.md#listremovedcatalogapimcpcatalogget) | **GET** /api/mcp/catalog | List Removed Catalog
 [**listSkillHubUpdatesApiSkillsHubUpdatesGet**](DefaultApi.md#listskillhubupdatesapiskillshubupdatesget) | **GET** /api/skills/hub/updates | List Skill Hub Updates
 [**listSkillsHubSourcesApiSkillsHubSourcesGet**](DefaultApi.md#listskillshubsourcesapiskillshubsourcesget) | **GET** /api/skills/hub/sources | List Skills Hub Sources
 [**listTaskAttachmentsApiPluginsKanbanTasksTaskIdAttachmentsGet**](DefaultApi.md#listtaskattachmentsapipluginskanbantaskstaskidattachmentsget) | **GET** /api/plugins/kanban/tasks/{task_id}/attachments | List Task Attachments
@@ -261,6 +275,7 @@ Method | HTTP request | Description
 [**mcpOauthCallbackApiMcpOauthCallbackServerNameGet**](DefaultApi.md#mcpoauthcallbackapimcpoauthcallbackservernameget) | **GET** /api/mcp/oauth/callback/{server_name} | Mcp Oauth Callback
 [**mcpOauthFlowStatusApiMcpOauthFlowsFlowIdGet**](DefaultApi.md#mcpoauthflowstatusapimcpoauthflowsflowidget) | **GET** /api/mcp/oauth/flows/{flow_id} | Mcp Oauth Flow Status
 [**memoryOauthStatusApiMemoryProvidersProviderOauthStatusGet**](DefaultApi.md#memoryoauthstatusapimemoryprovidersprovideroauthstatusget) | **GET** /api/memory/providers/{provider}/oauth/status | Memory Oauth Status
+[**mintCloudAgentTokenApiCloudAgentsAgentIdTokenPost**](DefaultApi.md#mintcloudagenttokenapicloudagentsagentidtokenpost) | **POST** /api/cloud/agents/{agent_id}/token | Mint Cloud Agent Token
 [**modelOptionsApiPluginsKanbanModelOptionsGet**](DefaultApi.md#modeloptionsapipluginskanbanmodeloptionsget) | **GET** /api/plugins/kanban/model-options | Model Options
 [**nousHandoffStatusApiProvidersOauthNousHandoffGet**](DefaultApi.md#noushandoffstatusapiprovidersoauthnoushandoffget) | **GET** /api/providers/oauth/nous/handoff | Nous Handoff Status
 [**oauthCallbackWebappGatewayConnectionsOauthCallbackGet**](DefaultApi.md#oauthcallbackwebappgatewayconnectionsoauthcallbackget) | **GET** /webapp/gateway-connections/oauth/callback | Oauth Callback
@@ -298,13 +313,14 @@ Method | HTTP request | Description
 [**reclaimTaskEndpointApiPluginsKanbanTasksTaskIdReclaimPost**](DefaultApi.md#reclaimtaskendpointapipluginskanbantaskstaskidreclaimpost) | **POST** /api/plugins/kanban/tasks/{task_id}/reclaim | Reclaim Task Endpoint
 [**reconcileDesktopPluginsApiDesktopPluginsReconcilePost**](DefaultApi.md#reconciledesktoppluginsapidesktoppluginsreconcilepost) | **POST** /api/desktop-plugins/reconcile | Reconcile Desktop Plugins
 [**redeemWindowTicketWebappWindowSessionPost**](DefaultApi.md#redeemwindowticketwebappwindowsessionpost) | **POST** /webapp/window-session | Redeem Window Ticket
-[**relayHttpApiRelayConnectionIdPathHead**](DefaultApi.md#relayhttpapirelayconnectionidpathhead) | **GET** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_0**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_0) | **HEAD** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_1**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_1) | **PUT** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_2**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_2) | **POST** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_3**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_3) | **DELETE** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_4**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_4) | **PATCH** /api/relay/{connection_id}/{path} | Relay Http
-[**relayHttpApiRelayConnectionIdPathHead_5**](DefaultApi.md#relayhttpapirelayconnectionidpathhead_5) | **OPTIONS** /api/relay/{connection_id}/{path} | Relay Http
+[**refreshCloudMachinesApiCloudMachinesRefreshPost**](DefaultApi.md#refreshcloudmachinesapicloudmachinesrefreshpost) | **POST** /api/cloud/machines/refresh | Refresh Cloud Machines
+[**relayHttpApiRelayConnectionIdPathPut**](DefaultApi.md#relayhttpapirelayconnectionidpathput) | **GET** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathPut_0**](DefaultApi.md#relayhttpapirelayconnectionidpathput_0) | **HEAD** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathPut_1**](DefaultApi.md#relayhttpapirelayconnectionidpathput_1) | **PUT** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathPut_2**](DefaultApi.md#relayhttpapirelayconnectionidpathput_2) | **POST** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathPut_3**](DefaultApi.md#relayhttpapirelayconnectionidpathput_3) | **DELETE** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathPut_4**](DefaultApi.md#relayhttpapirelayconnectionidpathput_4) | **PATCH** /api/relay/{connection_id}/{path} | Relay Http
+[**relayHttpApiRelayConnectionIdPathPut_5**](DefaultApi.md#relayhttpapirelayconnectionidpathput_5) | **OPTIONS** /api/relay/{connection_id}/{path} | Relay Http
 [**removeAttachmentApiPluginsKanbanAttachmentsAttachmentIdDelete**](DefaultApi.md#removeattachmentapipluginskanbanattachmentsattachmentiddelete) | **DELETE** /api/plugins/kanban/attachments/{attachment_id} | Remove Attachment
 [**removeConnectionApiGatewayConnectionsConnectionIdDelete**](DefaultApi.md#removeconnectionapigatewayconnectionsconnectioniddelete) | **DELETE** /api/gateway-connections/{connection_id} | Remove Connection
 [**removeCredentialPoolEntryApiCredentialsPoolProviderIndexDelete**](DefaultApi.md#removecredentialpoolentryapicredentialspoolproviderindexdelete) | **DELETE** /api/credentials/pool/{provider}/{index} | Remove Credential Pool Entry
@@ -358,9 +374,11 @@ Method | HTTP request | Description
 [**setDashboardFontApiDashboardFontPut**](DefaultApi.md#setdashboardfontapidashboardfontput) | **PUT** /api/dashboard/font | Set Dashboard Font
 [**setDashboardThemeApiDashboardThemePut**](DefaultApi.md#setdashboardthemeapidashboardthemeput) | **PUT** /api/dashboard/theme | Set Dashboard Theme
 [**setEnvVarApiEnvPut**](DefaultApi.md#setenvvarapienvput) | **PUT** /api/env | Set Env Var
+[**setHermesUpdateChannelApiHermesUpdateChannelPost**](DefaultApi.md#sethermesupdatechannelapihermesupdatechannelpost) | **POST** /api/hermes/update/channel | Set Hermes Update Channel
 [**setLastUsedApiGatewayConnectionsLastUsedPost**](DefaultApi.md#setlastusedapigatewayconnectionslastusedpost) | **POST** /api/gateway-connections/last-used | Set Last Used
 [**setLaunchModeApiGatewayConnectionsLaunchModePost**](DefaultApi.md#setlaunchmodeapigatewayconnectionslaunchmodepost) | **POST** /api/gateway-connections/launch-mode | Set Launch Mode
 [**setMcpServerEnabledApiMcpServersNameEnabledPut**](DefaultApi.md#setmcpserverenabledapimcpserversnameenabledput) | **PUT** /api/mcp/servers/{name}/enabled | Set Mcp Server Enabled
+[**setMcpServerToolsApiMcpServersNameToolsPut**](DefaultApi.md#setmcpservertoolsapimcpserversnametoolsput) | **PUT** /api/mcp/servers/{name}/tools | Set Mcp Server Tools
 [**setMemoryProviderApiMemoryProviderPut**](DefaultApi.md#setmemoryproviderapimemoryproviderput) | **PUT** /api/memory/provider | Set Memory Provider
 [**setMoaModelsApiModelMoaPut**](DefaultApi.md#setmoamodelsapimodelmoaput) | **PUT** /api/model/moa | Set Moa Models
 [**setModelAssignmentApiModelSetPost**](DefaultApi.md#setmodelassignmentapimodelsetpost) | **POST** /api/model/set | Set Model Assignment
@@ -373,6 +391,7 @@ Method | HTTP request | Description
 [**sshConnectApiGatewayConnectionsConnectionIdSshPost**](DefaultApi.md#sshconnectapigatewayconnectionsconnectionidsshpost) | **POST** /api/gateway-connections/{connection_id}/ssh | Ssh Connect
 [**sshDisconnectApiGatewayConnectionsConnectionIdSshDelete**](DefaultApi.md#sshdisconnectapigatewayconnectionsconnectionidsshdelete) | **DELETE** /api/gateway-connections/{connection_id}/ssh | Ssh Disconnect
 [**sshStatusApiGatewayConnectionsConnectionIdSshGet**](DefaultApi.md#sshstatusapigatewayconnectionsconnectionidsshget) | **GET** /api/gateway-connections/{connection_id}/ssh | Ssh Status
+[**startCloudAgentApiCloudAgentsAgentIdStartPost**](DefaultApi.md#startcloudagentapicloudagentsagentidstartpost) | **POST** /api/cloud/agents/{agent_id}/start | Start Cloud Agent
 [**startGatewayApiGatewayStartPost**](DefaultApi.md#startgatewayapigatewaystartpost) | **POST** /api/gateway/start | Start Gateway
 [**startMemoryOauthApiMemoryProvidersProviderOauthStartPost**](DefaultApi.md#startmemoryoauthapimemoryprovidersprovideroauthstartpost) | **POST** /api/memory/providers/{provider}/oauth/start | Start Memory Oauth
 [**startOauthLoginApiProvidersOauthProviderIdStartPost**](DefaultApi.md#startoauthloginapiprovidersoauthprovideridstartpost) | **POST** /api/providers/oauth/{provider_id}/start | Start Oauth Login
@@ -676,6 +695,49 @@ Name | Type | Description  | Notes
 ### Return type
 
 **Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adoptDesktopPluginHalfApiDesktopPluginsAdoptPost**
+> Map<String, Object?> adoptDesktopPluginHalfApiDesktopPluginsAdoptPost(adoptDesktopHalf)
+
+Adopt Desktop Plugin Half
+
+Electron's ``adoptDesktopHalf``: \"Use vX in the app\" makes the app's copy of a package the desktop half from that agent's installed package.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final AdoptDesktopHalf adoptDesktopHalf = ; // AdoptDesktopHalf | 
+
+try {
+    final response = api.adoptDesktopPluginHalfApiDesktopPluginsAdoptPost(adoptDesktopHalf);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->adoptDesktopPluginHalfApiDesktopPluginsAdoptPost: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **adoptDesktopHalf** | [**AdoptDesktopHalf**](AdoptDesktopHalf.md)|  | 
+
+### Return type
+
+**Map&lt;String, Object?&gt;**
 
 ### Authorization
 
@@ -1732,8 +1794,47 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **cancelHermesUpdateApiHermesUpdateCancelPost**
+> Object cancelHermesUpdateApiHermesUpdateCancelPost()
+
+Cancel Hermes Update
+
+Cancel an in-flight ``hermes update`` through the atomic pre-commit cancel gate.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+
+try {
+    final response = api.cancelHermesUpdateApiHermesUpdateCancelPost();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->cancelHermesUpdateApiHermesUpdateCancelPost: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **cancelMcpOauthFlowApiMcpOauthFlowsFlowIdDelete**
-> Object cancelMcpOauthFlowApiMcpOauthFlowsFlowIdDelete(flowId)
+> Object cancelMcpOauthFlowApiMcpOauthFlowsFlowIdDelete(flowId, profile)
 
 Cancel Mcp Oauth Flow
 
@@ -1745,9 +1846,10 @@ import 'package:hermes_api/api.dart';
 
 final api = HermesApi().getDefaultApi();
 final String flowId = flowId_example; // String | 
+final String profile = profile_example; // String | 
 
 try {
-    final response = api.cancelMcpOauthFlowApiMcpOauthFlowsFlowIdDelete(flowId);
+    final response = api.cancelMcpOauthFlowApiMcpOauthFlowsFlowIdDelete(flowId, profile);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->cancelMcpOauthFlowApiMcpOauthFlowsFlowIdDelete: $e\n');
@@ -1759,6 +1861,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **flowId** | **String**|  | 
+ **profile** | **String**|  | [optional] 
 
 ### Return type
 
@@ -1907,7 +2010,7 @@ No authorization required
 
 Check Hermes Update
 
-Report whether a Hermes update is available, without applying it.  Returns install_method ('apt'|'git'|'docker'|'nix'|'nixos'|'unknown'), current_version, behind (commits behind, 0 = up to date, -1 = unknown count, null = check could not run), update_available, can_apply (git only — the dashboard button can apply in place), update_command, message (guidance for non-applyable methods) and, for git installs that are behind, commits [{sha, summary, author, at}] (additive; existing consumers ignore it).
+Report whether a Hermes update is available, without applying it.  Returns install_method ('apt'|'git'|'docker'|'nix'|'nixos'|'unknown'), current_version, behind (commits behind, 0 = up to date, -1 = unknown count, null = check could not run), update_available, can_apply (git only — the dashboard button can apply in place), channel_selectable (git source installs that can persist a channel via POST /api/hermes/update/channel), update_command, message (guidance for non-applyable methods), channel/branch/source_version/ ahead_of_release when resolved, and for git installs that are behind, commits [{sha, summary, author, at}] (additive; existing consumers ignore them).
 
 ### Example
 ```dart
@@ -1984,6 +2087,47 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **claimPoolInstanceApiPoolClaimPost**
+> Object claimPoolInstanceApiPoolClaimPost(poolClaimBody)
+
+Claim Pool Instance
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final PoolClaimBody poolClaimBody = ; // PoolClaimBody | 
+
+try {
+    final response = api.claimPoolInstanceApiPoolClaimPost(poolClaimBody);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->claimPoolInstanceApiPoolClaimPost: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **poolClaimBody** | [**PoolClaimBody**](PoolClaimBody.md)|  | 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **clearPendingPairingApiPairingClearPendingPost**
 > Object clearPendingPairingApiPairingClearPendingPost(profile)
 
@@ -2009,6 +2153,88 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **profile** | **String**|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **cloudMachinesApiCloudMachinesGet**
+> Object cloudMachinesApiCloudMachinesGet()
+
+Cloud Machines
+
+The install account and its cached listing; a listing older than 60 s re-lists in the background.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+
+try {
+    final response = api.cloudMachinesApiCloudMachinesGet();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->cloudMachinesApiCloudMachinesGet: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **connectCloudAgentApiCloudAgentsAgentIdConnectPost**
+> Object connectCloudAgentApiCloudAgentsAgentIdConnectPost(agentId, account)
+
+Connect Cloud Agent
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final String agentId = agentId_example; // String | 
+final String account = account_example; // String | 
+
+try {
+    final response = api.connectCloudAgentApiCloudAgentsAgentIdConnectPost(agentId, account);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->connectCloudAgentApiCloudAgentsAgentIdConnectPost: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agentId** | **String**|  | 
+ **account** | **String**|  | [optional] 
 
 ### Return type
 
@@ -2378,7 +2604,7 @@ No authorization required
 
 Create Voice Live Session
 
-Exchange the renderer's WebRTC SDP offer for a GPT-Live session answer.  The project API key stays on this host; the renderer only receives the session id and the SDP answer. Client delegation is fixed at creation: every ``session.delegation.created`` the renderer receives becomes a Hermes turn on the session it belongs to.
+Open a session on one live voice engine with the profile's credentials.  Vendor keys stay on this host. GPT-Live exchanges the renderer's WebRTC SDP offer for the answer (client delegation fixed at creation). Gemini Live mints a single-use token with the persona and hand-off tools locked into it server-side. Grok Voice mints a short-lived client secret and returns the server-built ``session_update`` (persona + tools), which the renderer sends verbatim on connect; the secret itself does not lock it. ElevenLabs Realtime mints its secret with the whole session (persona + tools) and returns the same ``session_update``. Every answer carries ``greeting`` (``voice.greeting``).
 
 ### Example
 ```dart
@@ -2466,7 +2692,7 @@ No authorization required
 
 Cron Fire Webhook
 
-Chronos managed-cron fire webhook (NAS -> agent) — gateway forwarder.  Gated by the NAS-minted JWT (path is in ``PUBLIC_API_PATHS``), not the dashboard cookie. Execution belongs to the GATEWAY process (it owns the live platform adapters relay-fronted and E2EE targets need), so the fire is forwarded to the gateway api_server's own ``/api/cron/fire`` on loopback and its response passed through (the gateway re-verifies the JWT). Gateway unreachable -> 503 so NAS retries; deliberately NO local-execution fallback.
+Chronos managed-cron fire webhook (NAS -> agent) — gateway forwarder.  Gated by the NAS-minted JWT (path is in ``PUBLIC_API_PATHS``), not the dashboard cookie. Execution belongs to the GATEWAY process (it owns the live platform adapters relay-fronted and E2EE targets need), so the fire is handed to the gateway's ``cron-fire`` control-socket verb (never the API server channel) and its answer passed through (the gateway re-verifies the JWT). Gateway unreachable -> 503 so NAS retries; deliberately NO local-execution fallback.
 
 ### Example
 ```dart
@@ -2990,9 +3216,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deleteSessionEndpointApiSessionsSessionIdDelete**
-> Object deleteSessionEndpointApiSessionsSessionIdDelete(sessionId, profile, requestId, expectedRevision, expectedGeneration)
+> Object deleteSessionEndpointApiSessionsSessionIdDelete(sessionId, profile, requestId, expectedRevision, expectedGeneration, keepPinned)
 
 Delete Session Endpoint
+
+``keep_pinned``: a bulk clean-up's delete, refused (409 ``session_pinned``) when any row it would remove is pinned.
 
 ### Example
 ```dart
@@ -3004,9 +3232,10 @@ final String profile = profile_example; // String |
 final String requestId = requestId_example; // String | 
 final int expectedRevision = 56; // int | 
 final int expectedGeneration = 56; // int | 
+final bool keepPinned = true; // bool | 
 
 try {
-    final response = api.deleteSessionEndpointApiSessionsSessionIdDelete(sessionId, profile, requestId, expectedRevision, expectedGeneration);
+    final response = api.deleteSessionEndpointApiSessionsSessionIdDelete(sessionId, profile, requestId, expectedRevision, expectedGeneration, keepPinned);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->deleteSessionEndpointApiSessionsSessionIdDelete: $e\n');
@@ -3022,6 +3251,7 @@ Name | Type | Description  | Notes
  **requestId** | **String**|  | [optional] 
  **expectedRevision** | **int**|  | [optional] 
  **expectedGeneration** | **int**|  | [optional] 
+ **keepPinned** | **bool**|  | [optional] [default to false]
 
 ### Return type
 
@@ -3209,7 +3439,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **disconnectOauthProviderApiProvidersOauthProviderIdDelete**
-> Object disconnectOauthProviderApiProvidersOauthProviderIdDelete(providerId, profile)
+> Object disconnectOauthProviderApiProvidersOauthProviderIdDelete(providerId, profile, mode, sub)
 
 Disconnect Oauth Provider
 
@@ -3222,9 +3452,11 @@ import 'package:hermes_api/api.dart';
 final api = HermesApi().getDefaultApi();
 final String providerId = providerId_example; // String | 
 final String profile = profile_example; // String | 
+final String mode = mode_example; // String | 
+final String sub = sub_example; // String | 
 
 try {
-    final response = api.disconnectOauthProviderApiProvidersOauthProviderIdDelete(providerId, profile);
+    final response = api.disconnectOauthProviderApiProvidersOauthProviderIdDelete(providerId, profile, mode, sub);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->disconnectOauthProviderApiProvidersOauthProviderIdDelete: $e\n');
@@ -3237,6 +3469,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **providerId** | **String**|  | 
  **profile** | **String**|  | [optional] 
+ **mode** | **String**|  | [optional] 
+ **sub** | **String**|  | [optional] 
 
 ### Return type
 
@@ -3429,6 +3663,49 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **downloadProfileExportEndpointApiProfilesNameExportDownloadPost**
+> Object downloadProfileExportEndpointApiProfilesNameExportDownloadPost(name, profileExport)
+
+Download Profile Export Endpoint
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final String name = name_example; // String | 
+final ProfileExport profileExport = ; // ProfileExport | 
+
+try {
+    final response = api.downloadProfileExportEndpointApiProfilesNameExportDownloadPost(name, profileExport);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->downloadProfileExportEndpointApiProfilesNameExportDownloadPost: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **name** | **String**|  | 
+ **profileExport** | [**ProfileExport**](ProfileExport.md)|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -4012,6 +4289,98 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **fsRenameApiFsRenamePost**
+> Object fsRenameApiFsRenamePost(fsRename, profile)
+
+Fs Rename
+
+Rename a workspace file or directory in place (server-backed File Browser rename).
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final FsRename fsRename = ; // FsRename | 
+final String profile = profile_example; // String | 
+
+try {
+    final response = api.fsRenameApiFsRenamePost(fsRename, profile);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->fsRenameApiFsRenamePost: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **fsRename** | [**FsRename**](FsRename.md)|  | 
+ **profile** | **String**|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fsStatApiFsStatGet**
+> Object fsStatApiFsStatGet(path, profile, sessionId)
+
+Fs Stat
+
+Return lightweight change metadata for a readable file without reading its bytes.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final String path = path_example; // String | 
+final String profile = profile_example; // String | 
+final String sessionId = sessionId_example; // String | 
+
+try {
+    final response = api.fsStatApiFsStatGet(path, profile, sessionId);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->fsStatApiFsStatGet: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **path** | **String**|  | 
+ **profile** | **String**|  | [optional] 
+ **sessionId** | **String**|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **fsWriteTextApiFsWriteTextPost**
 > Object fsWriteTextApiFsWriteTextPost(fsWriteText, profile)
 
@@ -4175,7 +4544,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getActionStatusApiActionsNameStatusGet**
-> Object getActionStatusApiActionsNameStatusGet(name, lines)
+> Object getActionStatusApiActionsNameStatusGet(name, lines, actionId)
 
 Get Action Status
 
@@ -4188,9 +4557,10 @@ import 'package:hermes_api/api.dart';
 final api = HermesApi().getDefaultApi();
 final String name = name_example; // String | 
 final int lines = 56; // int | 
+final String actionId = actionId_example; // String | 
 
 try {
-    final response = api.getActionStatusApiActionsNameStatusGet(name, lines);
+    final response = api.getActionStatusApiActionsNameStatusGet(name, lines, actionId);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->getActionStatusApiActionsNameStatusGet: $e\n');
@@ -4203,6 +4573,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **name** | **String**|  | 
  **lines** | **int**|  | [optional] [default to 200]
+ **actionId** | **String**|  | [optional] 
 
 ### Return type
 
@@ -4590,6 +4961,49 @@ try {
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->getConfigApiPluginsKanbanConfigGet: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **profile** | **String**|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getConfigIssuesApiConfigIssuesGet**
+> Object getConfigIssuesApiConfigIssuesGet(profile)
+
+Get Config Issues
+
+The startup config.yaml warnings (``print_config_warnings``) for clients that never see stderr.  The gateway and classic CLI print these at launch; Desktop and the dashboard read them here so a section Hermes ignores (a custom provider missing its URL, a bad timezone) is not silent there.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final String profile = profile_example; // String | 
+
+try {
+    final response = api.getConfigIssuesApiConfigIssuesGet(profile);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->getConfigIssuesApiConfigIssuesGet: $e\n');
 }
 ```
 
@@ -5103,6 +5517,51 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **profile** | **String**|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getGeminiLiveModelsApiAudioVoiceLiveGeminiModelsGet**
+> Object getGeminiLiveModelsApiAudioVoiceLiveGeminiModelsGet(includeAll, profile)
+
+Get Gemini Live Models
+
+Return conversational Gemini Live (``bidiGenerateContent``) models for the active profile.  Only non-secret model metadata is returned; the Gemini API key stays server-side.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final bool includeAll = true; // bool | 
+final String profile = profile_example; // String | 
+
+try {
+    final response = api.getGeminiLiveModelsApiAudioVoiceLiveGeminiModelsGet(includeAll, profile);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->getGeminiLiveModelsApiAudioVoiceLiveGeminiModelsGet: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **includeAll** | **bool**|  | [optional] [default to false]
  **profile** | **String**|  | [optional] 
 
 ### Return type
@@ -5684,7 +6143,7 @@ No authorization required
 
 Get Model Info
 
-Resolved metadata for the configured model: auto-detected vs configured context length (so the UI can show \"Auto-detected: 200K\" beside the override) plus models.dev capabilities when available.
+Resolved metadata for the model a new session runs on: auto-detected vs configured context length (so the UI can show \"Auto-detected: 200K\" beside the override) plus models.dev capabilities when available.
 
 ### Example
 ```dart
@@ -5723,7 +6182,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getModelOptionsApiModelOptionsGet**
-> Object getModelOptionsApiModelOptionsGet(profile, refresh, includeUnconfigured, explicitOnly)
+> Object getModelOptionsApiModelOptionsGet(profile, refresh, includeUnconfigured, explicitOnly, pickerUsage)
 
 Get Model Options
 
@@ -5738,9 +6197,10 @@ final String profile = profile_example; // String |
 final bool refresh = true; // bool | 
 final bool includeUnconfigured = true; // bool | 
 final bool explicitOnly = true; // bool | 
+final bool pickerUsage = true; // bool | 
 
 try {
-    final response = api.getModelOptionsApiModelOptionsGet(profile, refresh, includeUnconfigured, explicitOnly);
+    final response = api.getModelOptionsApiModelOptionsGet(profile, refresh, includeUnconfigured, explicitOnly, pickerUsage);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->getModelOptionsApiModelOptionsGet: $e\n');
@@ -5755,6 +6215,7 @@ Name | Type | Description  | Notes
  **refresh** | **bool**|  | [optional] [default to false]
  **includeUnconfigured** | **bool**|  | [optional] [default to false]
  **explicitOnly** | **bool**|  | [optional] [default to false]
+ **pickerUsage** | **bool**|  | [optional] [default to false]
 
 ### Return type
 
@@ -6192,11 +6653,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getProfilesSessionsApiProfilesSessionsGet**
-> Object getProfilesSessionsApiProfilesSessionsGet(limit, offset, minMessages, archived, order, profile, source_, sources, excludeSources, full)
+> Object getProfilesSessionsApiProfilesSessionsGet(limit, offset, minMessages, archived, order, profile, source_, sources, excludeSources, full, search, activeBefore, maxMessages, excludePinned)
 
 Get Profiles Sessions
 
-Unified, read-only session list aggregated across ALL profiles: opens each profile's ``state.db`` directly (no dashboard backend per profile) and tags rows with their owning ``profile``. Rows omit ``system_prompt`` / ``model_config`` unless ``full=1`` — same projection as ``/api/sessions``.
+Unified, read-only session list aggregated across ALL profiles: opens each profile's ``state.db`` directly (no dashboard backend per profile) and tags rows with their owning ``profile``. Rows omit ``system_prompt`` / ``model_config`` unless ``full=1`` — same projection as ``/api/sessions``. ``search`` / ``active_before`` / ``max_messages`` / ``exclude_pinned`` filter rows server-side (:class:`_ListRowFilter`); the answer echoes the applied ``search``.  Clients revalidate this aggregate with If-None-Match, so it gets the same conditional treatment as ``/api/sessions`` (#165247): content ETag + no-cache, and a matching validator answered 304 with zero bytes.
 
 ### Example
 ```dart
@@ -6213,9 +6674,13 @@ final String source_ = source__example; // String |
 final String sources = sources_example; // String | 
 final String excludeSources = excludeSources_example; // String | 
 final bool full = true; // bool | 
+final String search = search_example; // String | 
+final num activeBefore = 8.14; // num | 
+final int maxMessages = 56; // int | 
+final bool excludePinned = true; // bool | 
 
 try {
-    final response = api.getProfilesSessionsApiProfilesSessionsGet(limit, offset, minMessages, archived, order, profile, source_, sources, excludeSources, full);
+    final response = api.getProfilesSessionsApiProfilesSessionsGet(limit, offset, minMessages, archived, order, profile, source_, sources, excludeSources, full, search, activeBefore, maxMessages, excludePinned);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->getProfilesSessionsApiProfilesSessionsGet: $e\n');
@@ -6236,6 +6701,10 @@ Name | Type | Description  | Notes
  **sources** | **String**|  | [optional] 
  **excludeSources** | **String**|  | [optional] 
  **full** | **bool**|  | [optional] [default to false]
+ **search** | **String**|  | [optional] 
+ **activeBefore** | **num**|  | [optional] 
+ **maxMessages** | **int**|  | [optional] 
+ **excludePinned** | **bool**|  | [optional] [default to false]
 
 ### Return type
 
@@ -6257,7 +6726,7 @@ No authorization required
 
 Get Profiles Sessions Sidebar
 
-Batched sidebar session slices (recents / cron / messaging) — one profile-DB open per refresh instead of three ``/api/profiles/sessions`` calls. Same row projection and 300s active heuristic as the per-slice endpoint; all slices use ``min_messages=1`` / ``archived=exclude`` / recency order.  ``recents_profile`` scopes the WHOLE payload, not just recents — the sidebar has one scope, so a concrete profile must never show another profile's Telegram threads or cronjobs; ``all`` asks for everything.  See #42651, #65710, #70629.
+The batched sidebar read with the conditional treatment ``/api/sessions`` gets (#165247).  The payload comes from the singleflight cache, keyed on the query parameters ONLY; the ETag / If-None-Match handling is stamped per request on top of it, so a revalidation that changed nothing answers 304 off the cached payload: zero bytes, no profile re-scan. An in-process call without a request keeps the plain dict contract.
 
 ### Example
 ```dart
@@ -6604,10 +7073,12 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **getSessionMessagesApiSessionsSessionIdMessagesGet**
-> Object getSessionMessagesApiSessionsSessionIdMessagesGet(sessionId, profile, limit, offset, order, includeCompacted, inlineImages)
+# **getSessionMessageApiSessionsSessionIdMessagesMessageIdGet**
+> Object getSessionMessageApiSessionsSessionIdMessagesMessageIdGet(sessionId, messageId, profile, inlineImages)
 
-Get Session Messages
+Get Session Message
+
+Fetch one display-visible message row with its full, untruncated content (Show all).
 
 ### Example
 ```dart
@@ -6615,18 +7086,15 @@ import 'package:hermes_api/api.dart';
 
 final api = HermesApi().getDefaultApi();
 final String sessionId = sessionId_example; // String | 
+final int messageId = 56; // int | 
 final String profile = profile_example; // String | 
-final int limit = 56; // int | 
-final int offset = 56; // int | 
-final String order = order_example; // String | 
-final bool includeCompacted = true; // bool | 
 final bool inlineImages = true; // bool | 
 
 try {
-    final response = api.getSessionMessagesApiSessionsSessionIdMessagesGet(sessionId, profile, limit, offset, order, includeCompacted, inlineImages);
+    final response = api.getSessionMessageApiSessionsSessionIdMessagesMessageIdGet(sessionId, messageId, profile, inlineImages);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->getSessionMessagesApiSessionsSessionIdMessagesGet: $e\n');
+    print('Exception when calling DefaultApi->getSessionMessageApiSessionsSessionIdMessagesMessageIdGet: $e\n');
 }
 ```
 
@@ -6635,11 +7103,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **sessionId** | **String**|  | 
+ **messageId** | **int**|  | 
  **profile** | **String**|  | [optional] 
- **limit** | **int**|  | [optional] 
- **offset** | **int**|  | [optional] [default to 0]
- **order** | **String**|  | [optional] 
- **includeCompacted** | **bool**|  | [optional] [default to false]
  **inlineImages** | **bool**|  | [optional] [default to true]
 
 ### Return type
@@ -6657,8 +7122,65 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getSessionMessagesApiSessionsSessionIdMessagesGet**
+> Object getSessionMessagesApiSessionsSessionIdMessagesGet(sessionId, profile, limit, offset, order, includeCompacted, inlineImages, toolPreviewChars, beforeCursor)
+
+Get Session Messages
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final String sessionId = sessionId_example; // String | 
+final String profile = profile_example; // String | 
+final int limit = 56; // int | 
+final int offset = 56; // int | 
+final String order = order_example; // String | 
+final bool includeCompacted = true; // bool | 
+final bool inlineImages = true; // bool | 
+final int toolPreviewChars = 56; // int | 
+final String beforeCursor = beforeCursor_example; // String | 
+
+try {
+    final response = api.getSessionMessagesApiSessionsSessionIdMessagesGet(sessionId, profile, limit, offset, order, includeCompacted, inlineImages, toolPreviewChars, beforeCursor);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->getSessionMessagesApiSessionsSessionIdMessagesGet: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **sessionId** | **String**|  | 
+ **profile** | **String**|  | [optional] 
+ **limit** | **int**|  | [optional] 
+ **offset** | **int**|  | [optional] [default to 0]
+ **order** | **String**|  | [optional] 
+ **includeCompacted** | **bool**|  | [optional] [default to false]
+ **inlineImages** | **bool**|  | [optional] [default to true]
+ **toolPreviewChars** | **int**|  | [optional] 
+ **beforeCursor** | **String**|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getSessionMessagesAroundApiSessionsSessionIdMessagesAroundGet**
-> Object getSessionMessagesAroundApiSessionsSessionIdMessagesAroundGet(sessionId, rowId, profile, limit)
+> Object getSessionMessagesAroundApiSessionsSessionIdMessagesAroundGet(sessionId, rowId, profile, limit, toolPreviewChars)
 
 Get Session Messages Around
 
@@ -6673,9 +7195,10 @@ final String sessionId = sessionId_example; // String |
 final int rowId = 56; // int | 
 final String profile = profile_example; // String | 
 final int limit = 56; // int | 
+final int toolPreviewChars = 56; // int | 
 
 try {
-    final response = api.getSessionMessagesAroundApiSessionsSessionIdMessagesAroundGet(sessionId, rowId, profile, limit);
+    final response = api.getSessionMessagesAroundApiSessionsSessionIdMessagesAroundGet(sessionId, rowId, profile, limit, toolPreviewChars);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->getSessionMessagesAroundApiSessionsSessionIdMessagesAroundGet: $e\n');
@@ -6690,6 +7213,7 @@ Name | Type | Description  | Notes
  **rowId** | **int**|  | 
  **profile** | **String**|  | [optional] 
  **limit** | **int**|  | [optional] [default to 120]
+ **toolPreviewChars** | **int**|  | [optional] 
 
 ### Return type
 
@@ -7547,6 +8071,45 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getUpdateActiveWorkApiHermesUpdateActiveWorkGet**
+> Object getUpdateActiveWorkApiHermesUpdateActiveWorkGet()
+
+Get Update Active Work
+
+Active work units that would hold an in-place ``hermes update`` pause.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+
+try {
+    final response = api.getUpdateActiveWorkApiHermesUpdateActiveWorkGet();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->getUpdateActiveWorkApiHermesUpdateActiveWorkGet: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getUpdateReceiptApiHermesUpdateReceiptGet**
 > Object getUpdateReceiptApiHermesUpdateReceiptGet()
 
@@ -7636,7 +8199,7 @@ No authorization required
 
 Get Voice Live Status
 
-Which voice chat mode the profile selected (``chained`` | ``gpt-live``) and whether GPT-Live can start. Non-secret: the desktop decides which conversation engine to mount from this.
+The profile's voice chat mode (``selected``; ``auto`` resolved into ``mode``) and every live engine's readiness under that profile's keys. Non-secret: the desktop decides which conversation engine to mount, and which engine rows to enable, from this.
 
 ### Example
 ```dart
@@ -8637,6 +9200,55 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **githubPrPreviewRouteApiGitGithubPrGet**
+> Object githubPrPreviewRouteApiGitGithubPrGet(owner, repo, number, profile)
+
+Github Pr Preview Route
+
+Live state + hover-card metadata for a GitHub pull-request link in chat.  Public and private repositories (the requesting profile's ``GH_TOKEN``/``GITHUB_TOKEN`` or the ``gh`` login), resolved inside that profile's home + secret scope; cached and coalesced per profile in ``hermes_cli.github_pr_preview``. 400 on a malformed reference, 404 when the PR does not exist or the credentials cannot see it, 429 when GitHub rate-limits or the preview budget is spent (with no earlier preview to answer from), 502 when GitHub cannot answer.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final String owner = owner_example; // String | 
+final String repo = repo_example; // String | 
+final String number = number_example; // String | 
+final String profile = profile_example; // String | 
+
+try {
+    final response = api.githubPrPreviewRouteApiGitGithubPrGet(owner, repo, number, profile);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->githubPrPreviewRouteApiGitGithubPrGet: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **owner** | **String**|  | [optional] [default to '']
+ **repo** | **String**|  | [optional] [default to '']
+ **number** | **String**|  | [optional] [default to '']
+ **profile** | **String**|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **grantComputerUsePermissionsApiToolsComputerUsePermissionsGrantPost**
 > Object grantComputerUsePermissionsApiToolsComputerUsePermissionsGrantPost(profile)
 
@@ -8889,51 +9501,6 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **installMcpCatalogEntryApiMcpCatalogInstallPost**
-> Object installMcpCatalogEntryApiMcpCatalogInstallPost(mCPCatalogInstall, profile)
-
-Install Mcp Catalog Entry
-
-Install a catalog MCP into config.yaml (declared env vars go to .env first; git-bootstrap entries run via the background CLI action path).
-
-### Example
-```dart
-import 'package:hermes_api/api.dart';
-
-final api = HermesApi().getDefaultApi();
-final MCPCatalogInstall mCPCatalogInstall = ; // MCPCatalogInstall | 
-final String profile = profile_example; // String | 
-
-try {
-    final response = api.installMcpCatalogEntryApiMcpCatalogInstallPost(mCPCatalogInstall, profile);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling DefaultApi->installMcpCatalogEntryApiMcpCatalogInstallPost: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **mCPCatalogInstall** | [**MCPCatalogInstall**](MCPCatalogInstall.md)|  | 
- **profile** | **String**|  | [optional] 
-
-### Return type
-
-**Object**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **installMessagingCatalogPlatformApiMessagingCatalogNameInstallPost**
 > Object installMessagingCatalogPlatformApiMessagingCatalogNameInstallPost(name, messagingCatalogInstall, profile)
 
@@ -8977,6 +9544,43 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **installRemovedCatalogEntryApiMcpCatalogInstallPost**
+> Object installRemovedCatalogEntryApiMcpCatalogInstallPost()
+
+Install Removed Catalog Entry
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+
+try {
+    final response = api.installRemovedCatalogEntryApiMcpCatalogInstallPost();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->installRemovedCatalogEntryApiMcpCatalogInstallPost: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -9113,11 +9717,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issueSocketTicketApiWebappSocketTicketPost**
-> Object issueSocketTicketApiWebappSocketTicketPost(socket, profile)
+> Object issueSocketTicketApiWebappSocketTicketPost(socket, profile, plugin, connectionId)
 
 Issue Socket Ticket
 
-The browser's one-use ticket for one dial of *socket* on this same origin: ``gateway`` for ``/api/ws`` (also offered as the ``hermes-gateway-ticket.`` subprotocol), ``host-terminal`` for ``/api/host-terminal``, ``speak-stream`` and ``transcribe-stream`` for ``/api/audio/<name>``. The upgrade gate (``web_server_chat._consume_ws_ticket``) redeems it as this caller's login; it opens that socket and nothing else, so the browser mints one per dial. Minted locally: the server that serves this page runs the socket's sessions. A ``gateway`` ticket minted with *profile* names it: that socket answers a request that names no profile for *profile*, as a native ticket does (``chat_ws.gateway_ws``), never for the gateway's launch profile.
+The browser's one-use ticket for one dial of *socket* on this same origin: ``gateway`` for ``/api/ws`` (also offered as the ``hermes-gateway-ticket.`` subprotocol), ``host-terminal`` for ``/api/host-terminal``, ``speak-stream`` and ``transcribe-stream`` for ``/api/audio/<name>``, ``relay`` for ``/api/relay/<id>/...``, and ``plugin`` for ``/api/plugins/<plugin>/...`` (offered only as the ``hermes-plugin-ticket.`` subprotocol). The upgrade gate redeems it as this caller's login; it opens that socket and nothing else, so the browser mints one per dial. A ``gateway`` or ``plugin`` ticket minted with *profile* binds it so the socket answers for *profile*, never for the gateway's launch profile.  A reconnect burst can mint all of its tickets in ONE request: post ``{\"sockets\": [name, ...]}`` or ``{\"socket\": name, \"count\": n}`` and read ``{\"tickets\": [{socket, ticket, ttl_seconds}, ...]}`` back in the order asked. Every ticket keeps every property of the single form — single use, 30 s TTL, this caller's identity, this surface's policy, its own audit line at redemption — because the batch changes the round trip, not the grant. A batch carries no *plugin* or *connection_id* scope (400): those bind one plugin and one saved connection per ticket. A body-less request keeps the original single-ticket answer.
 
 ### Example
 ```dart
@@ -9126,9 +9730,11 @@ import 'package:hermes_api/api.dart';
 final api = HermesApi().getDefaultApi();
 final String socket = socket_example; // String | 
 final String profile = profile_example; // String | 
+final String plugin = plugin_example; // String | 
+final String connectionId = connectionId_example; // String | 
 
 try {
-    final response = api.issueSocketTicketApiWebappSocketTicketPost(socket, profile);
+    final response = api.issueSocketTicketApiWebappSocketTicketPost(socket, profile, plugin, connectionId);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->issueSocketTicketApiWebappSocketTicketPost: $e\n');
@@ -9141,6 +9747,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **socket** | **String**|  | [optional] [default to '']
  **profile** | **String**|  | [optional] 
+ **plugin** | **String**|  | [optional] 
+ **connectionId** | **String**|  | [optional] 
 
 ### Return type
 
@@ -9217,6 +9825,53 @@ try {
 
 ### Parameters
 This endpoint does not need any parameter.
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **linearIssuePreviewRouteApiLinearIssueGet**
+> Object linearIssuePreviewRouteApiLinearIssueGet(workspace, identifier, profile)
+
+Linear Issue Preview Route
+
+Live state + hover-card metadata for a Linear issue link in chat.  Resolved inside the requesting profile's home + secret scope with its ``LINEAR_API_KEY`` or the hosted Linear connector; cached and coalesced per profile in ``hermes_cli.linear_issue_preview``. 400 on a malformed reference, 404 when the issue does not exist, belongs to another workspace, or Linear is not connected, 429 when Linear rate-limits or the preview budget is spent (with no earlier preview to answer from), 502 when Linear cannot answer.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final String workspace = workspace_example; // String | 
+final String identifier = identifier_example; // String | 
+final String profile = profile_example; // String | 
+
+try {
+    final response = api.linearIssuePreviewRouteApiLinearIssueGet(workspace, identifier, profile);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->linearIssuePreviewRouteApiLinearIssueGet: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **workspace** | **String**|  | [optional] [default to '']
+ **identifier** | **String**|  | [optional] [default to '']
+ **profile** | **String**|  | [optional] 
 
 ### Return type
 
@@ -9367,11 +10022,9 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listCloudAgentsApiCloudAgentsGet**
-> Object listCloudAgentsApiCloudAgentsGet(org, profile)
+> Object listCloudAgentsApiCloudAgentsGet(org, account)
 
 List Cloud Agents
-
-The signed-in Nous account's Hermes Cloud agents, for a client with no portal session of its own (the Webapp's browser tab): ``hermes_cli.cloud_agents``.
 
 ### Example
 ```dart
@@ -9379,10 +10032,10 @@ import 'package:hermes_api/api.dart';
 
 final api = HermesApi().getDefaultApi();
 final String org = org_example; // String | 
-final String profile = profile_example; // String | 
+final String account = account_example; // String | 
 
 try {
-    final response = api.listCloudAgentsApiCloudAgentsGet(org, profile);
+    final response = api.listCloudAgentsApiCloudAgentsGet(org, account);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->listCloudAgentsApiCloudAgentsGet: $e\n');
@@ -9394,7 +10047,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **String**|  | [optional] 
- **profile** | **String**|  | [optional] 
+ **account** | **String**|  | [optional] 
 
 ### Return type
 
@@ -9793,21 +10446,22 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listKanbanProjectsApiPluginsKanbanProjectsGet**
-> Object listKanbanProjectsApiPluginsKanbanProjectsGet(profile)
+> Object listKanbanProjectsApiPluginsKanbanProjectsGet(allAgents, profile)
 
 List Kanban Projects
 
-Live (non-archived) projects available for board scoping.
+Live (non-archived) projects available for board scoping. ``all_agents``: every agent's, each tagged with its owner (a board is shared by all agents while each keeps its own projects; only id, slug, name and primary path are read from another agent's store).
 
 ### Example
 ```dart
 import 'package:hermes_api/api.dart';
 
 final api = HermesApi().getDefaultApi();
+final bool allAgents = true; // bool | 
 final String profile = profile_example; // String | 
 
 try {
-    final response = api.listKanbanProjectsApiPluginsKanbanProjectsGet(profile);
+    final response = api.listKanbanProjectsApiPluginsKanbanProjectsGet(allAgents, profile);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->listKanbanProjectsApiPluginsKanbanProjectsGet: $e\n');
@@ -9818,6 +10472,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **allAgents** | **bool**|  | [optional] [default to false]
  **profile** | **String**|  | [optional] 
 
 ### Return type
@@ -9860,49 +10515,6 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **path** | **String**|  | [optional] 
-
-### Return type
-
-**Object**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **listMcpCatalogApiMcpCatalogGet**
-> Object listMcpCatalogApiMcpCatalogGet(profile)
-
-List Mcp Catalog
-
-Browse the Nous-approved MCP catalog (optional-mcps/ manifests), each entry annotated with installed/enabled state for ``profile``.
-
-### Example
-```dart
-import 'package:hermes_api/api.dart';
-
-final api = HermesApi().getDefaultApi();
-final String profile = profile_example; // String | 
-
-try {
-    final response = api.listMcpCatalogApiMcpCatalogGet(profile);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling DefaultApi->listMcpCatalogApiMcpCatalogGet: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **profile** | **String**|  | [optional] 
 
 ### Return type
 
@@ -10167,12 +10779,49 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **listRemovedCatalogApiMcpCatalogGet**
+> Object listRemovedCatalogApiMcpCatalogGet()
+
+List Removed Catalog
+
+The in-tree MCP catalog is gone; released desktops and dashboards still poll this route.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+
+try {
+    final response = api.listRemovedCatalogApiMcpCatalogGet();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->listRemovedCatalogApiMcpCatalogGet: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **listSkillHubUpdatesApiSkillsHubUpdatesGet**
 > Object listSkillHubUpdatesApiSkillsHubUpdatesGet(profile)
 
 List Skill Hub Updates
-
-Hub-installed skills with an upstream update, scoped to ``profile`` (the ``hermes skills check`` pass; fetches from each skill's recorded source).
 
 ### Example
 ```dart
@@ -11233,7 +11882,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **mcpOauthFlowStatusApiMcpOauthFlowsFlowIdGet**
-> Object mcpOauthFlowStatusApiMcpOauthFlowsFlowIdGet(flowId)
+> Object mcpOauthFlowStatusApiMcpOauthFlowsFlowIdGet(flowId, profile)
 
 Mcp Oauth Flow Status
 
@@ -11243,9 +11892,10 @@ import 'package:hermes_api/api.dart';
 
 final api = HermesApi().getDefaultApi();
 final String flowId = flowId_example; // String | 
+final String profile = profile_example; // String | 
 
 try {
-    final response = api.mcpOauthFlowStatusApiMcpOauthFlowsFlowIdGet(flowId);
+    final response = api.mcpOauthFlowStatusApiMcpOauthFlowsFlowIdGet(flowId, profile);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->mcpOauthFlowStatusApiMcpOauthFlowsFlowIdGet: $e\n');
@@ -11257,6 +11907,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **flowId** | **String**|  | 
+ **profile** | **String**|  | [optional] 
 
 ### Return type
 
@@ -11314,6 +11965,53 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **mintCloudAgentTokenApiCloudAgentsAgentIdTokenPost**
+> Object mintCloudAgentTokenApiCloudAgentsAgentIdTokenPost(agentId, account, cloudAgentTokenRequest)
+
+Mint Cloud Agent Token
+
+A machine pass (agent-audience token) for the install account, from the relay's pass cache: repeat calls reuse one portal mint until ~60 s before it expires, except the pass the body names as ``rejectedToken`` (the machine answered 401 to it), which is re-minted. Never HTTP-cached.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final String agentId = agentId_example; // String | 
+final String account = account_example; // String | 
+final CloudAgentTokenRequest cloudAgentTokenRequest = ; // CloudAgentTokenRequest | 
+
+try {
+    final response = api.mintCloudAgentTokenApiCloudAgentsAgentIdTokenPost(agentId, account, cloudAgentTokenRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->mintCloudAgentTokenApiCloudAgentsAgentIdTokenPost: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agentId** | **String**|  | 
+ **account** | **String**|  | [optional] 
+ **cloudAgentTokenRequest** | [**CloudAgentTokenRequest**](CloudAgentTokenRequest.md)|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -12891,8 +13589,49 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead**
-> Object relayHttpApiRelayConnectionIdPathHead(connectionId, path)
+# **refreshCloudMachinesApiCloudMachinesRefreshPost**
+> Object refreshCloudMachinesApiCloudMachinesRefreshPost(cloudMachinesRefresh)
+
+Refresh Cloud Machines
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final CloudMachinesRefresh cloudMachinesRefresh = ; // CloudMachinesRefresh | 
+
+try {
+    final response = api.refreshCloudMachinesApiCloudMachinesRefreshPost(cloudMachinesRefresh);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->refreshCloudMachinesApiCloudMachinesRefreshPost: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cloudMachinesRefresh** | [**CloudMachinesRefresh**](CloudMachinesRefresh.md)|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **relayHttpApiRelayConnectionIdPathPut**
+> Object relayHttpApiRelayConnectionIdPathPut(connectionId, path)
 
 Relay Http
 
@@ -12905,10 +13644,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathPut(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathPut: $e\n');
 }
 ```
 
@@ -12934,8 +13673,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_0**
-> Object relayHttpApiRelayConnectionIdPathHead_0(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathPut_0**
+> Object relayHttpApiRelayConnectionIdPathPut_0(connectionId, path)
 
 Relay Http
 
@@ -12948,10 +13687,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_0(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathPut_0(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_0: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathPut_0: $e\n');
 }
 ```
 
@@ -12977,8 +13716,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_1**
-> Object relayHttpApiRelayConnectionIdPathHead_1(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathPut_1**
+> Object relayHttpApiRelayConnectionIdPathPut_1(connectionId, path)
 
 Relay Http
 
@@ -12991,10 +13730,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_1(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathPut_1(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_1: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathPut_1: $e\n');
 }
 ```
 
@@ -13020,8 +13759,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_2**
-> Object relayHttpApiRelayConnectionIdPathHead_2(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathPut_2**
+> Object relayHttpApiRelayConnectionIdPathPut_2(connectionId, path)
 
 Relay Http
 
@@ -13034,10 +13773,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_2(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathPut_2(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_2: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathPut_2: $e\n');
 }
 ```
 
@@ -13063,8 +13802,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_3**
-> Object relayHttpApiRelayConnectionIdPathHead_3(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathPut_3**
+> Object relayHttpApiRelayConnectionIdPathPut_3(connectionId, path)
 
 Relay Http
 
@@ -13077,10 +13816,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_3(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathPut_3(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_3: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathPut_3: $e\n');
 }
 ```
 
@@ -13106,8 +13845,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_4**
-> Object relayHttpApiRelayConnectionIdPathHead_4(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathPut_4**
+> Object relayHttpApiRelayConnectionIdPathPut_4(connectionId, path)
 
 Relay Http
 
@@ -13120,10 +13859,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_4(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathPut_4(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_4: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathPut_4: $e\n');
 }
 ```
 
@@ -13149,8 +13888,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **relayHttpApiRelayConnectionIdPathHead_5**
-> Object relayHttpApiRelayConnectionIdPathHead_5(connectionId, path)
+# **relayHttpApiRelayConnectionIdPathPut_5**
+> Object relayHttpApiRelayConnectionIdPathPut_5(connectionId, path)
 
 Relay Http
 
@@ -13163,10 +13902,10 @@ final String connectionId = connectionId_example; // String |
 final String path = path_example; // String | 
 
 try {
-    final response = api.relayHttpApiRelayConnectionIdPathHead_5(connectionId, path);
+    final response = api.relayHttpApiRelayConnectionIdPathPut_5(connectionId, path);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathHead_5: $e\n');
+    print('Exception when calling DefaultApi->relayHttpApiRelayConnectionIdPathPut_5: $e\n');
 }
 ```
 
@@ -13893,7 +14632,7 @@ No authorization required
 
 Restore Transfer
 
-Restore a finished transfer upload with ``hermes import --keep-host --messaging-off``: the agent's bots arrive switched off, so the computer it came from keeps answering.
+Restore a finished transfer upload with ``hermes import --keep-host --messaging-off --routines-paused``: the agent's bots arrive switched off and its scheduled jobs paused, so the computer it came from keeps answering and stays the only one running each routine.
 
 ### Example
 ```dart
@@ -14192,7 +14931,7 @@ No authorization required
 
 Run Debug Share Endpoint
 
-Upload the allowlisted public debug summary (no log text; full logs only via ``hermes debug share --nous``) and return the paste URL; refused (400) unless the body carries ``consent: true`` from a user confirmation. Synchronous, unlike the other diagnostics actions: the point is the shareable URLs, returned as a structured payload the dashboard renders as copyable links.
+``hermes debug share --nous`` for the System page: upload the redacted report + full logs of the scoped profile to Nous-internal storage (never the public paste) and return the staff-only view URL / reference id. Refused (400) unless the body carries ``nous_consent: true`` from the user confirming the Nous-private notice. Redaction is not client-controllable here. Synchronous: the point is the reference the user hands support.
 
 ### Example
 ```dart
@@ -14358,7 +15097,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **runImportUploadApiOpsImportUploadPost**
-> Object runImportUploadApiOpsImportUploadPost(file, profile, force)
+> Object runImportUploadApiOpsImportUploadPost(profile)
 
 Run Import Upload
 
@@ -14367,12 +15106,10 @@ Run Import Upload
 import 'package:hermes_api/api.dart';
 
 final api = HermesApi().getDefaultApi();
-final MultipartFile file = BINARY_DATA_HERE; // MultipartFile | 
 final String profile = profile_example; // String | 
-final bool force = true; // bool | 
 
 try {
-    final response = api.runImportUploadApiOpsImportUploadPost(file, profile, force);
+    final response = api.runImportUploadApiOpsImportUploadPost(profile);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->runImportUploadApiOpsImportUploadPost: $e\n');
@@ -14383,9 +15120,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **file** | **MultipartFile**|  | 
  **profile** | **String**|  | [optional] 
- **force** | **bool**|  | [optional] [default to false]
 
 ### Return type
 
@@ -14397,7 +15132,7 @@ No authorization required
 
 ### HTTP request headers
 
- - **Content-Type**: multipart/form-data
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -15519,6 +16254,49 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **setHermesUpdateChannelApiHermesUpdateChannelPost**
+> Object setHermesUpdateChannelApiHermesUpdateChannelPost(profile)
+
+Set Hermes Update Channel
+
+Persist this source install's update channel (``stable`` | ``canary`` | ``main``) in root ``config.yaml`` and return a fresh forced update check.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final String profile = profile_example; // String | 
+
+try {
+    final response = api.setHermesUpdateChannelApiHermesUpdateChannelPost(profile);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->setHermesUpdateChannelApiHermesUpdateChannelPost: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **profile** | **String**|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **setLastUsedApiGatewayConnectionsLastUsedPost**
 > Map<String, Object?> setLastUsedApiGatewayConnectionsLastUsedPost(requestBody)
 
@@ -15606,7 +16384,7 @@ No authorization required
 
 Set Mcp Server Enabled
 
-Toggle ``enabled`` (takes effect on next session/gateway); disabled servers stay in config so they can be re-enabled without re-entry.
+Toggle ``enabled`` for config or plugin MCP servers.
 
 ### Example
 ```dart
@@ -15631,6 +16409,53 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **name** | **String**|  | 
  **mCPEnabledToggle** | [**MCPEnabledToggle**](MCPEnabledToggle.md)|  | 
+ **profile** | **String**|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setMcpServerToolsApiMcpServersNameToolsPut**
+> Object setMcpServerToolsApiMcpServersNameToolsPut(name, mCPServerToolsUpdate, profile)
+
+Set Mcp Server Tools
+
+Persist per-server include/exclude tool filters for both config and plugin MCP servers.
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final String name = name_example; // String | 
+final MCPServerToolsUpdate mCPServerToolsUpdate = ; // MCPServerToolsUpdate | 
+final String profile = profile_example; // String | 
+
+try {
+    final response = api.setMcpServerToolsApiMcpServersNameToolsPut(name, mCPServerToolsUpdate, profile);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->setMcpServerToolsApiMcpServersNameToolsPut: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **name** | **String**|  | 
+ **mCPServerToolsUpdate** | [**MCPServerToolsUpdate**](MCPServerToolsUpdate.md)|  | 
  **profile** | **String**|  | [optional] 
 
 ### Return type
@@ -16176,6 +17001,49 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **startCloudAgentApiCloudAgentsAgentIdStartPost**
+> Object startCloudAgentApiCloudAgentsAgentIdStartPost(agentId, account)
+
+Start Cloud Agent
+
+### Example
+```dart
+import 'package:hermes_api/api.dart';
+
+final api = HermesApi().getDefaultApi();
+final String agentId = agentId_example; // String | 
+final String account = account_example; // String | 
+
+try {
+    final response = api.startCloudAgentApiCloudAgentsAgentIdStartPost(agentId, account);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling DefaultApi->startCloudAgentApiCloudAgentsAgentIdStartPost: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agentId** | **String**|  | 
+ **account** | **String**|  | [optional] 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **startGatewayApiGatewayStartPost**
 > Object startGatewayApiGatewayStartPost(profile)
 
@@ -16662,7 +17530,7 @@ No authorization required
 
 Submit Oauth Code
 
-Submit the auth code for PKCE flows. Token-protected.
+Submit the auth code or pasted callback URL for PKCE flows. Token-protected. The provider lookup runs in the requested profile, the one ``/start`` found it in.
 
 ### Example
 ```dart
@@ -16889,11 +17757,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **testMcpServerApiMcpServersNameTestPost**
-> Object testMcpServerApiMcpServersNameTestPost(name, profile)
+> Object testMcpServerApiMcpServersNameTestPost(name, profile, refresh)
 
 Test Mcp Server
 
-Connect to the server, list its tools, disconnect.
+Return cached tools from a live server when available, else connect, list tools, disconnect.
 
 ### Example
 ```dart
@@ -16902,9 +17770,10 @@ import 'package:hermes_api/api.dart';
 final api = HermesApi().getDefaultApi();
 final String name = name_example; // String | 
 final String profile = profile_example; // String | 
+final bool refresh = true; // bool | 
 
 try {
-    final response = api.testMcpServerApiMcpServersNameTestPost(name, profile);
+    final response = api.testMcpServerApiMcpServersNameTestPost(name, profile, refresh);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling DefaultApi->testMcpServerApiMcpServersNameTestPost: $e\n');
@@ -16917,6 +17786,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **name** | **String**|  | 
  **profile** | **String**|  | [optional] 
+ **refresh** | **bool**|  | [optional] [default to false]
 
 ### Return type
 
@@ -17470,7 +18340,7 @@ No authorization required
 
 Update Hermes
 
-Kick off ``hermes update`` in the background.
+Kick off ``hermes update`` or escalate an already-waiting update when ``escalate: true``.
 
 ### Example
 ```dart

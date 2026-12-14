@@ -8,7 +8,7 @@ void main() {
   // TODO add properties to the entity
 
   group(DelegationProfileRoutesUpdate, () {
-    // List<Map<String, Object>> profiles
+    // List<Map<String, Object>?> profiles
     test('to test the property `profiles`', () async {
       // TODO
     });

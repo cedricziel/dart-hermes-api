@@ -42,6 +42,11 @@ void main() {
       // TODO
     });
 
+    // String projectProfile
+    test('to test the property `projectProfile`', () async {
+      // TODO
+    });
+
     // bool switch_ (default value: false)
     test('to test the property `switch_`', () async {
       // TODO

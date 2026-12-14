@@ -7,13 +7,8 @@ void main() {
   // TODO add properties to the entity
 
   group(DebugShareRequest, () {
-    // bool consent (default value: false)
-    test('to test the property `consent`', () async {
-      // TODO
-    });
-
-    // bool redact (default value: true)
-    test('to test the property `redact`', () async {
+    // bool nousConsent (default value: false)
+    test('to test the property `nousConsent`', () async {
       // TODO
     });
 

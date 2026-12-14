@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Hermes Agent",
-    "version": "0.23.5"
+    "version": "1.0.3"
   },
   "paths": {
     "/api/memory/providers/{provider}/oauth/start": {
@@ -858,10 +858,135 @@
         }
       }
     },
+    "/api/fs/rename": {
+      "post": {
+        "summary": "Fs Rename",
+        "description": "Rename a workspace file or directory in place (server-backed File Browser rename).",
+        "operationId": "fs_rename_api_fs_rename_post",
+        "parameters": [
+          {
+            "name": "profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FsRename"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/fs/read-data-url": {
       "get": {
         "summary": "Fs Read Data Url",
         "operationId": "fs_read_data_url_api_fs_read_data_url_get",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fs/stat": {
+      "get": {
+        "summary": "Fs Stat",
+        "description": "Return lightweight change metadata for a readable file without reading its bytes.",
+        "operationId": "fs_stat_api_fs_stat_get",
         "parameters": [
           {
             "name": "path",
@@ -1258,6 +1383,47 @@
         }
       }
     },
+    "/api/desktop-plugins/adopt": {
+      "post": {
+        "summary": "Adopt Desktop Plugin Half",
+        "description": "Electron's ``adoptDesktopHalf``: \"Use vX in the app\" makes the app's copy of a package the desktop half\nfrom that agent's installed package.",
+        "operationId": "adopt_desktop_plugin_half_api_desktop_plugins_adopt_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdoptDesktopHalf"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Adopt Desktop Plugin Half Api Desktop Plugins Adopt Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/desktop-plugins/list": {
       "get": {
         "summary": "List Desktop Plugins",
@@ -1391,6 +1557,81 @@
               "type": "boolean",
               "default": false,
               "title": "Refresh"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/git/github-pr": {
+      "get": {
+        "summary": "Github Pr Preview Route",
+        "description": "Live state + hover-card metadata for a GitHub pull-request link in chat.\n\nPublic and private repositories (the requesting profile's ``GH_TOKEN``/``GITHUB_TOKEN`` or the\n``gh`` login), resolved inside that profile's home + secret scope; cached and coalesced per\nprofile in ``hermes_cli.github_pr_preview``. 400 on a malformed reference, 404 when\nthe PR does not exist or the credentials cannot see it, 429 when GitHub rate-limits or the\npreview budget is spent (with no earlier preview to answer from), 502 when GitHub cannot answer.",
+        "operationId": "github_pr_preview_route_api_git_github_pr_get",
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Owner"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Repo"
+            }
+          },
+          {
+            "name": "number",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Number"
+            }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile"
             }
           }
         ],
@@ -2183,6 +2424,71 @@
           },
           "required": true
         },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/linear/issue": {
+      "get": {
+        "summary": "Linear Issue Preview Route",
+        "description": "Live state + hover-card metadata for a Linear issue link in chat.\n\nResolved inside the requesting profile's home + secret scope with its ``LINEAR_API_KEY`` or the\nhosted Linear connector; cached and coalesced per profile in ``hermes_cli.linear_issue_preview``.\n400 on a malformed reference, 404 when the issue does not exist, belongs to another workspace,\nor Linear is not connected, 429 when Linear rate-limits or the preview budget is spent (with no\nearlier preview to answer from), 502 when Linear cannot answer.",
+        "operationId": "linear_issue_preview_route_api_linear_issue_get",
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Workspace"
+            }
+          },
+          {
+            "name": "identifier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Identifier"
+            }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -3394,67 +3700,6 @@
         }
       }
     },
-    "/api/cloud/agents": {
-      "get": {
-        "summary": "List Cloud Agents",
-        "description": "The signed-in Nous account's Hermes Cloud agents, for a client with no portal session of its\nown (the Webapp's browser tab): ``hermes_cli.cloud_agents``.",
-        "operationId": "list_cloud_agents_api_cloud_agents_get",
-        "parameters": [
-          {
-            "name": "org",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Org"
-            }
-          },
-          {
-            "name": "profile",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Profile"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/ops/prompt-size": {
       "post": {
         "summary": "Run Prompt Size",
@@ -3590,7 +3835,7 @@
     "/api/ops/debug-share": {
       "post": {
         "summary": "Run Debug Share Endpoint",
-        "description": "Upload the allowlisted public debug summary (no log text; full logs only via\n``hermes debug share --nous``) and return the paste URL; refused (400) unless the body\ncarries ``consent: true`` from a user confirmation. Synchronous,\nunlike the other diagnostics actions: the point is the shareable URLs, returned as a\nstructured payload the dashboard renders as copyable links.",
+        "description": "``hermes debug share --nous`` for the System page: upload the redacted report + full logs\nof the scoped profile to Nous-internal storage (never the public paste) and return the\nstaff-only view URL / reference id. Refused (400) unless the body carries\n``nous_consent: true`` from the user confirming the Nous-private notice. Redaction is not\nclient-controllable here. Synchronous: the point is the reference the user hands support.",
         "operationId": "run_debug_share_endpoint_api_ops_debug_share_post",
         "parameters": [
           {
@@ -3617,6 +3862,303 @@
                 "anyOf": [
                   {
                     "$ref": "#/components/schemas/DebugShareRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cloud/machines": {
+      "get": {
+        "summary": "Cloud Machines",
+        "description": "The install account and its cached listing; a listing older than 60 s re-lists in the background.",
+        "operationId": "cloud_machines_api_cloud_machines_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cloud/machines/refresh": {
+      "post": {
+        "summary": "Refresh Cloud Machines",
+        "operationId": "refresh_cloud_machines_api_cloud_machines_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/CloudMachinesRefresh"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cloud/agents": {
+      "get": {
+        "summary": "List Cloud Agents",
+        "operationId": "list_cloud_agents_api_cloud_agents_get",
+        "parameters": [
+          {
+            "name": "org",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Org"
+            }
+          },
+          {
+            "name": "account",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cloud/agents/{agent_id}/start": {
+      "post": {
+        "summary": "Start Cloud Agent",
+        "operationId": "start_cloud_agent_api_cloud_agents__agent_id__start_post",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "account",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cloud/agents/{agent_id}/connect": {
+      "post": {
+        "summary": "Connect Cloud Agent",
+        "operationId": "connect_cloud_agent_api_cloud_agents__agent_id__connect_post",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "account",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Account"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cloud/agents/{agent_id}/token": {
+      "post": {
+        "summary": "Mint Cloud Agent Token",
+        "description": "A machine pass (agent-audience token) for the install account, from the relay's pass cache:\nrepeat calls reuse one portal mint until ~60 s before it expires, except the pass the body names\nas ``rejectedToken`` (the machine answered 401 to it), which is re-minted. Never HTTP-cached.",
+        "operationId": "mint_cloud_agent_token_api_cloud_agents__agent_id__token_post",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "account",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Account"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/CloudAgentTokenRequest"
                   },
                   {
                     "type": "null"
@@ -3981,8 +4523,25 @@
     "/api/hermes/update": {
       "post": {
         "summary": "Update Hermes",
-        "description": "Kick off ``hermes update`` in the background.",
+        "description": "Kick off ``hermes update`` or escalate an already-waiting update when ``escalate: true``.",
         "operationId": "update_hermes_api_hermes_update_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/hermes/update/cancel": {
+      "post": {
+        "summary": "Cancel Hermes Update",
+        "description": "Cancel an in-flight ``hermes update`` through the atomic pre-commit cancel gate.",
+        "operationId": "cancel_hermes_update_api_hermes_update_cancel_post",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -3998,7 +4557,7 @@
     "/api/hermes/update/check": {
       "get": {
         "summary": "Check Hermes Update",
-        "description": "Report whether a Hermes update is available, without applying it.\n\nReturns install_method ('apt'|'git'|'docker'|'nix'|'nixos'|'unknown'),\ncurrent_version, behind (commits behind, 0 = up to date, -1 = unknown count,\nnull = check could not run), update_available, can_apply (git only \u2014 the\ndashboard button can apply in place), update_command, message (guidance for\nnon-applyable methods) and, for git installs that are behind, commits\n[{sha, summary, author, at}] (additive; existing consumers ignore it).",
+        "description": "Report whether a Hermes update is available, without applying it.\n\nReturns install_method ('apt'|'git'|'docker'|'nix'|'nixos'|'unknown'),\ncurrent_version, behind (commits behind, 0 = up to date, -1 = unknown count,\nnull = check could not run), update_available, can_apply (git only \u2014 the\ndashboard button can apply in place), channel_selectable (git source installs\nthat can persist a channel via POST /api/hermes/update/channel), update_command,\nmessage (guidance for non-applyable methods), channel/branch/source_version/\nahead_of_release when resolved, and for git installs that are behind, commits\n[{sha, summary, author, at}] (additive; existing consumers ignore them).",
         "operationId": "check_hermes_update_api_hermes_update_check_get",
         "parameters": [
           {
@@ -4011,6 +4570,51 @@
               "title": "Force"
             }
           },
+          {
+            "name": "profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/hermes/update/channel": {
+      "post": {
+        "summary": "Set Hermes Update Channel",
+        "description": "Persist this source install's update channel (``stable`` | ``canary`` | ``main``)\nin root ``config.yaml`` and return a fresh forced update check.",
+        "operationId": "set_hermes_update_channel_api_hermes_update_channel_post",
+        "parameters": [
           {
             "name": "profile",
             "in": "query",
@@ -4152,7 +4756,7 @@
     "/api/audio/voice-live/status": {
       "get": {
         "summary": "Get Voice Live Status",
-        "description": "Which voice chat mode the profile selected (``chained`` | ``gpt-live``) and whether GPT-Live\ncan start. Non-secret: the desktop decides which conversation engine to mount from this.",
+        "description": "The profile's voice chat mode (``selected``; ``auto`` resolved into ``mode``) and every\nlive engine's readiness under that profile's keys. Non-secret: the desktop decides which\nconversation engine to mount, and which engine rows to enable, from this.",
         "operationId": "get_voice_live_status_api_audio_voice_live_status_get",
         "parameters": [
           {
@@ -4197,7 +4801,7 @@
     "/api/audio/voice-live/session": {
       "post": {
         "summary": "Create Voice Live Session",
-        "description": "Exchange the renderer's WebRTC SDP offer for a GPT-Live session answer.\n\nThe project API key stays on this host; the renderer only receives the session id and the\nSDP answer. Client delegation is fixed at creation: every ``session.delegation.created`` the\nrenderer receives becomes a Hermes turn on the session it belongs to.",
+        "description": "Open a session on one live voice engine with the profile's credentials.\n\nVendor keys stay on this host. GPT-Live exchanges the renderer's WebRTC SDP offer for the\nanswer (client delegation fixed at creation). Gemini Live mints a single-use token with the\npersona and hand-off tools locked into it server-side. Grok Voice mints a short-lived client\nsecret and returns the server-built ``session_update`` (persona + tools), which the renderer\nsends verbatim on connect; the secret itself does not lock it. ElevenLabs Realtime mints its\nsecret with the whole session (persona + tools) and returns the same ``session_update``. Every\nanswer carries ``greeting`` (``voice.greeting``).",
         "operationId": "create_voice_live_session_api_audio_voice_live_session_post",
         "parameters": [
           {
@@ -4227,6 +4831,61 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audio/voice-live/gemini/models": {
+      "get": {
+        "summary": "Get Gemini Live Models",
+        "description": "Return conversational Gemini Live (``bidiGenerateContent``) models for the active profile.\n\nOnly non-secret model metadata is returned; the Gemini API key stays server-side.",
+        "operationId": "get_gemini_live_models_api_audio_voice_live_gemini_models_get",
+        "parameters": [
+          {
+            "name": "include_all",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include All"
+            }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -4459,6 +5118,23 @@
         }
       }
     },
+    "/api/hermes/update/active-work": {
+      "get": {
+        "summary": "Get Update Active Work",
+        "description": "Active work units that would hold an in-place ``hermes update`` pause.",
+        "operationId": "get_update_active_work_api_hermes_update_active_work_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/actions/{name}/status": {
       "get": {
         "summary": "Get Action Status",
@@ -4482,6 +5158,22 @@
               "type": "integer",
               "default": 200,
               "title": "Lines"
+            }
+          },
+          {
+            "name": "action_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Action Id"
             }
           }
         ],
@@ -4699,7 +5391,7 @@
     "/api/profiles/sessions": {
       "get": {
         "summary": "Get Profiles Sessions",
-        "description": "Unified, read-only session list aggregated across ALL profiles: opens each profile's\n``state.db`` directly (no dashboard backend per profile) and tags rows with their owning\n``profile``. Rows omit ``system_prompt`` / ``model_config`` unless ``full=1`` \u2014 same\nprojection as ``/api/sessions``.",
+        "description": "Unified, read-only session list aggregated across ALL profiles: opens each profile's\n``state.db`` directly (no dashboard backend per profile) and tags rows with their owning\n``profile``. Rows omit ``system_prompt`` / ``model_config`` unless ``full=1`` \u2014 same\nprojection as ``/api/sessions``. ``search`` / ``active_before`` / ``max_messages`` /\n``exclude_pinned`` filter rows server-side (:class:`_ListRowFilter`); the answer echoes the applied ``search``.\n\nClients revalidate this aggregate with If-None-Match, so it gets the same conditional\ntreatment as ``/api/sessions`` (#165247): content ETag + no-cache, and a matching\nvalidator answered 304 with zero bytes.",
         "operationId": "get_profiles_sessions_api_profiles_sessions_get",
         "parameters": [
           {
@@ -4822,6 +5514,65 @@
               "default": false,
               "title": "Full"
             }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "active_before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Active Before"
+            }
+          },
+          {
+            "name": "max_messages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Messages"
+            }
+          },
+          {
+            "name": "exclude_pinned",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Exclude Pinned"
+            }
           }
         ],
         "responses": {
@@ -4849,7 +5600,7 @@
     "/api/profiles/sessions/sidebar": {
       "get": {
         "summary": "Get Profiles Sessions Sidebar",
-        "description": "Batched sidebar session slices (recents / cron / messaging) \u2014 one profile-DB open per\nrefresh instead of three ``/api/profiles/sessions`` calls. Same row projection and 300s\nactive heuristic as the per-slice endpoint; all slices use ``min_messages=1`` /\n``archived=exclude`` / recency order.\n\n``recents_profile`` scopes the WHOLE payload, not just recents \u2014 the sidebar has one\nscope, so a concrete profile must never show another profile's Telegram threads or\ncronjobs; ``all`` asks for everything.\n\nSee #42651, #65710, #70629.",
+        "description": "The batched sidebar read with the conditional treatment ``/api/sessions`` gets (#165247).\n\nThe payload comes from the singleflight cache, keyed on the query parameters ONLY; the\nETag / If-None-Match handling is stamped per request on top of it, so a revalidation that\nchanged nothing answers 304 off the cached payload: zero bytes, no profile re-scan.\nAn in-process call without a request keeps the plain dict contract.",
         "operationId": "get_profiles_sessions_sidebar_api_profiles_sessions_sidebar_get",
         "parameters": [
           {
@@ -5505,6 +6256,51 @@
         }
       }
     },
+    "/api/config/issues": {
+      "get": {
+        "summary": "Get Config Issues",
+        "description": "The startup config.yaml warnings (``print_config_warnings``) for clients that never see stderr.\n\nThe gateway and classic CLI print these at launch; Desktop and the dashboard read them here so a\nsection Hermes ignores (a custom provider missing its URL, a bad timezone) is not silent there.",
+        "operationId": "get_config_issues_api_config_issues_get",
+        "parameters": [
+          {
+            "name": "profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/config/defaults": {
       "get": {
         "summary": "Get Defaults",
@@ -5613,7 +6409,7 @@
     "/api/model/info": {
       "get": {
         "summary": "Get Model Info",
-        "description": "Resolved metadata for the configured model: auto-detected vs configured\ncontext length (so the UI can show \"Auto-detected: 200K\" beside the\noverride) plus models.dev capabilities when available.",
+        "description": "Resolved metadata for the model a new session runs on: auto-detected vs configured\ncontext length (so the UI can show \"Auto-detected: 200K\" beside the\noverride) plus models.dev capabilities when available.",
         "operationId": "get_model_info_api_model_info_get",
         "parameters": [
           {
@@ -5705,6 +6501,16 @@
               "type": "boolean",
               "default": false,
               "title": "Explicit Only"
+            }
+          },
+          {
+            "name": "picker_usage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Picker Usage"
             }
           }
         ],
@@ -7308,6 +8114,38 @@
               ],
               "title": "Profile"
             }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mode"
+            }
+          },
+          {
+            "name": "sub",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sub"
+            }
           }
         ],
         "responses": {
@@ -7389,7 +8227,7 @@
     "/api/providers/oauth/{provider_id}/submit": {
       "post": {
         "summary": "Submit Oauth Code",
-        "description": "Submit the auth code for PKCE flows. Token-protected.",
+        "description": "Submit the auth code or pasted callback URL for PKCE flows. Token-protected. The provider\nlookup runs in the requested profile, the one ``/start`` found it in.",
         "operationId": "submit_oauth_code_api_providers_oauth__provider_id__submit_post",
         "parameters": [
           {
@@ -7891,6 +8729,7 @@
       },
       "delete": {
         "summary": "Delete Session Endpoint",
+        "description": "``keep_pinned``: a bulk clean-up's delete, refused (409 ``session_pinned``) when any row it would remove is pinned.",
         "operationId": "delete_session_endpoint_api_sessions__session_id__delete",
         "parameters": [
           {
@@ -7964,6 +8803,16 @@
                 }
               ],
               "title": "Expected Generation"
+            }
+          },
+          {
+            "name": "keep_pinned",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Keep Pinned"
             }
           }
         ],
@@ -8234,6 +9083,40 @@
               "default": true,
               "title": "Inline Images"
             }
+          },
+          {
+            "name": "tool_preview_chars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 65536,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tool Preview Chars"
+            }
+          },
+          {
+            "name": "before_cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before Cursor"
+            }
           }
         ],
         "responses": {
@@ -8386,6 +9269,97 @@
               "minimum": 1,
               "default": 120,
               "title": "Limit"
+            }
+          },
+          {
+            "name": "tool_preview_chars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 65536,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tool Preview Chars"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session_id}/messages/{message_id}": {
+      "get": {
+        "summary": "Get Session Message",
+        "description": "Fetch one display-visible message row with its full, untruncated content (Show all).",
+        "operationId": "get_session_message_api_sessions__session_id__messages__message_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "message_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Message Id"
+            }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile"
+            }
+          },
+          {
+            "name": "inline_images",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Inline Images"
             }
           }
         ],
@@ -9229,7 +10203,7 @@
     "/api/cron/fire": {
       "post": {
         "summary": "Cron Fire Webhook",
-        "description": "Chronos managed-cron fire webhook (NAS -> agent) \u2014 gateway forwarder.\n\nGated by the NAS-minted JWT (path is in ``PUBLIC_API_PATHS``), not the\ndashboard cookie. Execution belongs to the GATEWAY process (it owns the live\nplatform adapters relay-fronted and E2EE targets need), so the fire is\nforwarded to the gateway api_server's own ``/api/cron/fire`` on loopback\nand its response passed through (the gateway re-verifies the JWT). Gateway\nunreachable -> 503 so NAS retries; deliberately NO local-execution fallback.",
+        "description": "Chronos managed-cron fire webhook (NAS -> agent) \u2014 gateway forwarder.\n\nGated by the NAS-minted JWT (path is in ``PUBLIC_API_PATHS``), not the\ndashboard cookie. Execution belongs to the GATEWAY process (it owns the live\nplatform adapters relay-fronted and E2EE targets need), so the fire is\nhanded to the gateway's ``cron-fire`` control-socket verb (never the API\nserver channel) and its answer passed through (the gateway re-verifies the\nJWT). Gateway unreachable -> 503 so NAS retries; deliberately NO\nlocal-execution fallback.",
         "operationId": "cron_fire_webhook_api_cron_fire_post",
         "responses": {
           "200": {
@@ -9542,7 +10516,7 @@
     "/api/mcp/servers/{name}/test": {
       "post": {
         "summary": "Test Mcp Server",
-        "description": "Connect to the server, list its tools, disconnect.",
+        "description": "Return cached tools from a live server when available, else connect, list tools, disconnect.",
         "operationId": "test_mcp_server_api_mcp_servers__name__test_post",
         "parameters": [
           {
@@ -9568,6 +10542,16 @@
                 }
               ],
               "title": "Profile"
+            }
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Refresh"
             }
           }
         ],
@@ -9660,6 +10644,22 @@
               "type": "string",
               "title": "Flow Id"
             }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile"
+            }
           }
         ],
         "responses": {
@@ -9695,6 +10695,22 @@
             "schema": {
               "type": "string",
               "title": "Flow Id"
+            }
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile"
             }
           }
         ],
@@ -9824,7 +10840,7 @@
     "/api/mcp/servers/{name}/enabled": {
       "put": {
         "summary": "Set Mcp Server Enabled",
-        "description": "Toggle ``enabled`` (takes effect on next session/gateway); disabled\nservers stay in config so they can be re-enabled without re-entry.",
+        "description": "Toggle ``enabled`` for config or plugin MCP servers.",
         "operationId": "set_mcp_server_enabled_api_mcp_servers__name__enabled_put",
         "parameters": [
           {
@@ -9885,57 +10901,21 @@
         }
       }
     },
-    "/api/mcp/catalog": {
-      "get": {
-        "summary": "List Mcp Catalog",
-        "description": "Browse the Nous-approved MCP catalog (optional-mcps/ manifests), each\nentry annotated with installed/enabled state for ``profile``.",
-        "operationId": "list_mcp_catalog_api_mcp_catalog_get",
+    "/api/mcp/servers/{name}/tools": {
+      "put": {
+        "summary": "Set Mcp Server Tools",
+        "description": "Persist per-server include/exclude tool filters for both config and plugin MCP servers.",
+        "operationId": "set_mcp_server_tools_api_mcp_servers__name__tools_put",
         "parameters": [
           {
-            "name": "profile",
-            "in": "query",
-            "required": false,
+            "name": "name",
+            "in": "path",
+            "required": true,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Profile"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
+              "type": "string",
+              "title": "Name"
             }
           },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/mcp/catalog/install": {
-      "post": {
-        "summary": "Install Mcp Catalog Entry",
-        "description": "Install a catalog MCP into config.yaml (declared env vars go to .env\nfirst; git-bootstrap entries run via the background CLI action path).",
-        "operationId": "install_mcp_catalog_entry_api_mcp_catalog_install_post",
-        "parameters": [
           {
             "name": "profile",
             "in": "query",
@@ -9958,7 +10938,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MCPCatalogInstall"
+                "$ref": "#/components/schemas/MCPServerToolsUpdate"
               }
             }
           }
@@ -9979,6 +10959,39 @@
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mcp/catalog": {
+      "get": {
+        "summary": "List Removed Catalog",
+        "description": "The in-tree MCP catalog is gone; released desktops and dashboards still poll this route.",
+        "operationId": "list_removed_catalog_api_mcp_catalog_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mcp/catalog/install": {
+      "post": {
+        "summary": "Install Removed Catalog Entry",
+        "operationId": "install_removed_catalog_entry_api_mcp_catalog_install_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           }
@@ -11082,16 +12095,6 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "$ref": "#/components/schemas/Body_run_import_upload_api_ops_import_upload_post"
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -11476,7 +12479,7 @@
     "/api/ops/transfer/restore": {
       "post": {
         "summary": "Restore Transfer",
-        "description": "Restore a finished transfer upload with ``hermes import --keep-host --messaging-off``: the\nagent's bots arrive switched off, so the computer it came from keeps answering.",
+        "description": "Restore a finished transfer upload with ``hermes import --keep-host --messaging-off\n--routines-paused``: the agent's bots arrive switched off and its scheduled jobs paused, so the\ncomputer it came from keeps answering and stays the only one running each routine.",
         "operationId": "restore_transfer_api_ops_transfer_restore_post",
         "parameters": [
           {
@@ -11690,7 +12693,6 @@
     "/api/skills/hub/updates": {
       "get": {
         "summary": "List Skill Hub Updates",
-        "description": "Hub-installed skills with an upstream update, scoped to ``profile`` (the\n``hermes skills check`` pass; fetches from each skill's recorded source).",
         "operationId": "list_skill_hub_updates_api_skills_hub_updates_get",
         "parameters": [
           {
@@ -12509,6 +13511,52 @@
         ],
         "requestBody": {
           "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileExport"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profiles/{name}/export/download": {
+      "post": {
+        "summary": "Download Profile Export Endpoint",
+        "operationId": "download_profile_export_endpoint_api_profiles__name__export_download_post",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "requestBody": {
           "content": {
             "application/json": {
               "schema": {
@@ -14745,7 +15793,7 @@
     "/api/webapp/socket-ticket": {
       "post": {
         "summary": "Issue Socket Ticket",
-        "description": "The browser's one-use ticket for one dial of *socket* on this same origin: ``gateway`` for\n``/api/ws`` (also offered as the ``hermes-gateway-ticket.`` subprotocol), ``host-terminal`` for\n``/api/host-terminal``, ``speak-stream`` and ``transcribe-stream`` for ``/api/audio/<name>``. The\nupgrade gate (``web_server_chat._consume_ws_ticket``) redeems it as this caller's login; it opens\nthat socket and nothing else, so the browser mints one per dial. Minted locally: the server that\nserves this page runs the socket's sessions. A ``gateway`` ticket minted with *profile* names\nit: that socket answers a request that names no profile for *profile*, as a native ticket does\n(``chat_ws.gateway_ws``), never for the gateway's launch profile.",
+        "description": "The browser's one-use ticket for one dial of *socket* on this same origin: ``gateway`` for\n``/api/ws`` (also offered as the ``hermes-gateway-ticket.`` subprotocol), ``host-terminal`` for\n``/api/host-terminal``, ``speak-stream`` and ``transcribe-stream`` for ``/api/audio/<name>``,\n``relay`` for ``/api/relay/<id>/...``, and ``plugin`` for ``/api/plugins/<plugin>/...`` (offered\nonly as the ``hermes-plugin-ticket.`` subprotocol). The upgrade gate redeems it as this caller's\nlogin; it opens that socket and nothing else, so the browser mints one per dial. A ``gateway``\nor ``plugin`` ticket minted with *profile* binds it so the socket answers for *profile*, never\nfor the gateway's launch profile.\n\nA reconnect burst can mint all of its tickets in ONE request: post ``{\"sockets\": [name, ...]}``\nor ``{\"socket\": name, \"count\": n}`` and read ``{\"tickets\": [{socket, ticket, ttl_seconds}, ...]}``\nback in the order asked. Every ticket keeps every property of the single form \u2014 single use, 30 s\nTTL, this caller's identity, this surface's policy, its own audit line at redemption \u2014 because\nthe batch changes the round trip, not the grant. A batch carries no *plugin* or *connection_id*\nscope (400): those bind one plugin and one saved connection per ticket. A body-less request keeps\nthe original single-ticket answer.",
         "operationId": "issue_socket_ticket_api_webapp_socket_ticket_post",
         "parameters": [
           {
@@ -14772,6 +15820,38 @@
                 }
               ],
               "title": "Profile"
+            }
+          },
+          {
+            "name": "plugin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Plugin"
+            }
+          },
+          {
+            "name": "connection_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Connection Id"
             }
           }
         ],
@@ -14847,141 +15927,9 @@
       }
     },
     "/api/relay/{connection_id}/{path}": {
-      "head": {
+      "put": {
         "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
-        "parameters": [
-          {
-            "name": "connection_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Connection Id"
-            }
-          },
-          {
-            "name": "path",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Path"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
-        "parameters": [
-          {
-            "name": "connection_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Connection Id"
-            }
-          },
-          {
-            "name": "path",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Path"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "get": {
-        "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
-        "parameters": [
-          {
-            "name": "connection_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Connection Id"
-            }
-          },
-          {
-            "name": "path",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Path"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      },
-      "options": {
-        "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
+        "operationId": "relay_http_api_relay__connection_id___path__put",
         "parameters": [
           {
             "name": "connection_id",
@@ -15025,7 +15973,139 @@
       },
       "delete": {
         "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
+        "operationId": "relay_http_api_relay__connection_id___path__put",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Connection Id"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "summary": "Relay Http",
+        "operationId": "relay_http_api_relay__connection_id___path__put",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Connection Id"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Relay Http",
+        "operationId": "relay_http_api_relay__connection_id___path__put",
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Connection Id"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Relay Http",
+        "operationId": "relay_http_api_relay__connection_id___path__put",
         "parameters": [
           {
             "name": "connection_id",
@@ -15069,7 +16149,7 @@
       },
       "patch": {
         "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
+        "operationId": "relay_http_api_relay__connection_id___path__put",
         "parameters": [
           {
             "name": "connection_id",
@@ -15111,9 +16191,9 @@
           }
         }
       },
-      "put": {
+      "options": {
         "summary": "Relay Http",
-        "operationId": "relay_http_api_relay__connection_id___path__head",
+        "operationId": "relay_http_api_relay__connection_id___path__put",
         "parameters": [
           {
             "name": "connection_id",
@@ -15134,6 +16214,42 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pool/claim": {
+      "post": {
+        "summary": "Claim Pool Instance",
+        "operationId": "claim_pool_instance_api_pool_claim_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PoolClaimBody"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -18998,9 +20114,19 @@
     "/api/plugins/kanban/projects": {
       "get": {
         "summary": "List Kanban Projects",
-        "description": "Live (non-archived) projects available for board scoping.",
+        "description": "Live (non-archived) projects available for board scoping. ``all_agents``: every agent's,\neach tagged with its owner (a board is shared by all agents while each keeps its own\nprojects; only id, slug, name and primary path are read from another agent's store).",
         "operationId": "list_kanban_projects_api_plugins_kanban_projects_get",
         "parameters": [
+          {
+            "name": "all_agents",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "All Agents"
+            }
+          },
           {
             "name": "profile",
             "in": "query",
@@ -20359,6 +21485,24 @@
   },
   "components": {
     "schemas": {
+      "AdoptDesktopHalf": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "profile": {
+            "type": "string",
+            "title": "Profile"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "profile"
+        ],
+        "title": "AdoptDesktopHalf"
+      },
       "ApplyBody": {
         "properties": {
           "address": {
@@ -20454,29 +21598,15 @@
               }
             ],
             "title": "Output"
-          }
-        },
-        "type": "object",
-        "title": "BackupRequest"
-      },
-      "Body_run_import_upload_api_ops_import_upload_post": {
-        "properties": {
-          "file": {
-            "type": "string",
-            "contentMediaType": "application/octet-stream",
-            "title": "File"
           },
-          "force": {
+          "routines_paused": {
             "type": "boolean",
-            "title": "Force",
+            "title": "Routines Paused",
             "default": false
           }
         },
         "type": "object",
-        "required": [
-          "file"
-        ],
-        "title": "Body_run_import_upload_api_ops_import_upload_post"
+        "title": "BackupRequest"
       },
       "Body_upload_chat_file_api_chat_file_upload_post": {
         "properties": {
@@ -20749,6 +21879,47 @@
         ],
         "title": "ChatImageUpload"
       },
+      "CloudAgentTokenRequest": {
+        "properties": {
+          "rejectedToken": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 16384
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejectedtoken"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CloudAgentTokenRequest",
+        "description": "``POST /api/cloud/agents/{id}/token``: ``rejectedToken`` names the pass the machine just\nanswered 401 to, so the answer is never that pass again."
+      },
+      "CloudMachinesRefresh": {
+        "properties": {
+          "accountId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accountid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CloudMachinesRefresh",
+        "description": "``POST /api/cloud/machines/refresh``: one account, or every account when omitted."
+      },
       "CommentBody": {
         "properties": {
           "body": {
@@ -20764,8 +21935,7 @@
                 "type": "null"
               }
             ],
-            "title": "Author",
-            "default": "dashboard"
+            "title": "Author"
           }
         },
         "type": "object",
@@ -20791,6 +21961,16 @@
               }
             ],
             "title": "Profile"
+          },
+          "unset": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Unset"
           }
         },
         "type": "object",
@@ -20888,6 +22068,17 @@
               }
             ],
             "title": "Project Id"
+          },
+          "project_profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Profile"
           },
           "switch": {
             "type": "boolean",
@@ -21483,15 +22674,10 @@
       },
       "DebugShareRequest": {
         "properties": {
-          "consent": {
+          "nous_consent": {
             "type": "boolean",
-            "title": "Consent",
+            "title": "Nous Consent",
             "default": false
-          },
-          "redact": {
-            "type": "boolean",
-            "title": "Redact",
-            "default": true
           },
           "lines": {
             "type": "integer",
@@ -21836,6 +23022,24 @@
           "font"
         ],
         "title": "FontSetBody"
+      },
+      "FsRename": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "name"
+        ],
+        "title": "FsRename"
       },
       "FsWriteText": {
         "properties": {
@@ -22265,43 +23469,6 @@
         ],
         "title": "LinkBody"
       },
-      "MCPCatalogInstall": {
-        "properties": {
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "env": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "type": "object",
-            "title": "Env",
-            "default": {}
-          },
-          "enable": {
-            "type": "boolean",
-            "title": "Enable",
-            "default": true
-          },
-          "profile": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Profile"
-          }
-        },
-        "type": "object",
-        "required": [
-          "name"
-        ],
-        "title": "MCPCatalogInstall"
-      },
       "MCPEnabledToggle": {
         "properties": {
           "enabled": {
@@ -22411,6 +23578,51 @@
           "name"
         ],
         "title": "MCPServerCreate"
+      },
+      "MCPServerToolsUpdate": {
+        "properties": {
+          "include": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Include"
+          },
+          "exclude": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exclude"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile"
+          }
+        },
+        "type": "object",
+        "title": "MCPServerToolsUpdate"
       },
       "MCPServersReplace": {
         "properties": {
@@ -23058,6 +24270,50 @@
         ],
         "title": "PairingRevoke"
       },
+      "PoolClaimBody": {
+        "properties": {
+          "auth_json": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Auth Json"
+          },
+          "env": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Env",
+            "default": {}
+          },
+          "config": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Config",
+            "default": {}
+          },
+          "soul": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Soul"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PoolClaimBody"
+      },
       "PreferencesPatch": {
         "properties": {
           "values": {
@@ -23073,6 +24329,20 @@
             },
             "type": "object",
             "title": "Values"
+          },
+          "bases": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Bases"
           },
           "seed": {
             "type": "boolean",
@@ -23327,6 +24597,37 @@
         ],
         "title": "ProfileSoulUpdate"
       },
+      "ProjectMembershipEdit": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "assigned",
+              "detached",
+              "auto"
+            ],
+            "title": "State"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "title": "ProjectMembershipEdit",
+        "description": "Explicit tri-state project membership update on ``PATCH /api/sessions/{id}``."
+      },
       "QuickstartBody": {
         "properties": {
           "model_id": {
@@ -23485,6 +24786,17 @@
               }
             ],
             "title": "Project Id"
+          },
+          "project_profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Profile"
           }
         },
         "type": "object",
@@ -23921,6 +25233,16 @@
               }
             ],
             "title": "Unread"
+          },
+          "project_membership": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProjectMembershipEdit"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "profile": {
             "anyOf": [
@@ -24650,17 +25972,20 @@
       },
       "VoiceLiveSessionRequest": {
         "properties": {
+          "engine": {
+            "type": "string",
+            "title": "Engine",
+            "default": "gpt-live"
+          },
           "sdp": {
             "type": "string",
-            "title": "Sdp"
+            "title": "Sdp",
+            "default": ""
           },
           "history": {
             "anyOf": [
               {
-                "items": {
-                  "additionalProperties": true,
-                  "type": "object"
-                },
+                "items": {},
                 "type": "array"
               },
               {
@@ -24668,14 +25993,43 @@
               }
             ],
             "title": "History"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "voice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voice"
+          },
+          "resume_handle": {
+            "type": "string",
+            "title": "Resume Handle",
+            "default": ""
+          },
+          "no_search": {
+            "type": "boolean",
+            "title": "No Search",
+            "default": false
           }
         },
         "type": "object",
-        "required": [
-          "sdp"
-        ],
         "title": "VoiceLiveSessionRequest",
-        "description": "POST /api/audio/voice-live/session: the renderer's WebRTC SDP offer plus optional prior\ntext turns (``{\"type\":\"message\",\"role\":..,\"content\":[..]}``) to seed the live voice model."
+        "description": "POST /api/audio/voice-live/session: open a session on one live voice engine.\n\n``engine`` names the row in ``speech.voice.live_engines.LIVE_ENGINES`` (``gpt-live`` when\nabsent: the original GPT-Live-only body). GPT-Live needs the renderer's WebRTC ``sdp`` offer;\nthe WebSocket engines mint a token instead. ``history`` seeds the voice model with prior text\nturns; ``model``/``voice``/``resume_handle``/``no_search`` are Gemini Live's reconnect knobs."
       },
       "WebhookCreate": {
         "properties": {
@@ -24923,6 +26277,27 @@
               }
             ],
             "title": "Ref"
+          },
+          "inspected_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inspected Sha"
+          },
+          "capability_consent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/_PluginCapabilityConsentBody"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -25008,6 +26383,24 @@
           "enabled"
         ],
         "title": "_PluginAutoUpdateBody"
+      },
+      "_PluginCapabilityConsentBody": {
+        "properties": {
+          "sha": {
+            "type": "string",
+            "title": "Sha"
+          },
+          "hash": {
+            "type": "string",
+            "title": "Hash"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sha",
+          "hash"
+        ],
+        "title": "_PluginCapabilityConsentBody"
       },
       "_PluginProvidersPutBody": {
         "properties": {

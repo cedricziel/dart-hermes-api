@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:hermes_api/src/model/plugin_capability_consent_body.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -27,6 +28,10 @@ class AgentPluginInstallBody {
     this.catalogName,
 
     this.ref,
+
+    this.inspectedSha,
+
+    this.capabilityConsent,
   });
 
   @JsonKey(name: r'identifier', required: true, includeIfNull: false)
@@ -54,6 +59,12 @@ class AgentPluginInstallBody {
   @JsonKey(name: r'ref', required: false, includeIfNull: false)
   final String? ref;
 
+  @JsonKey(name: r'inspected_sha', required: false, includeIfNull: false)
+  final String? inspectedSha;
+
+  @JsonKey(name: r'capability_consent', required: false, includeIfNull: false)
+  final PluginCapabilityConsentBody? capabilityConsent;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -62,7 +73,9 @@ class AgentPluginInstallBody {
           other.force == force &&
           other.enable == enable &&
           other.catalogName == catalogName &&
-          other.ref == ref;
+          other.ref == ref &&
+          other.inspectedSha == inspectedSha &&
+          other.capabilityConsent == capabilityConsent;
 
   @override
   int get hashCode =>
@@ -70,7 +83,9 @@ class AgentPluginInstallBody {
       force.hashCode +
       enable.hashCode +
       (catalogName == null ? 0 : catalogName.hashCode) +
-      (ref == null ? 0 : ref.hashCode);
+      (ref == null ? 0 : ref.hashCode) +
+      (inspectedSha == null ? 0 : inspectedSha.hashCode) +
+      (capabilityConsent == null ? 0 : capabilityConsent.hashCode);
 
   factory AgentPluginInstallBody.fromJson(Map<String, dynamic> json) =>
       _$AgentPluginInstallBodyFromJson(json);

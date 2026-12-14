@@ -1,4 +1,4 @@
-# hermes_api.model.MCPCatalogInstall
+# hermes_api.model.AdoptDesktopHalf
 
 ## Load the model package
 ```dart
@@ -9,9 +9,7 @@ import 'package:hermes_api/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **String** |  | 
-**env** | **Map&lt;String, String&gt;** |  | [optional] [default to {}]
-**enable** | **bool** |  | [optional] [default to true]
-**profile** | **String** |  | [optional] 
+**profile** | **String** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

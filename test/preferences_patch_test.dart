@@ -12,6 +12,11 @@ void main() {
       // TODO
     });
 
+    // Map<String, String?> bases
+    test('to test the property `bases`', () async {
+      // TODO
+    });
+
     // bool seed (default value: false)
     test('to test the property `seed`', () async {
       // TODO

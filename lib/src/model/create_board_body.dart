@@ -32,6 +32,8 @@ class CreateBoardBody {
 
     this.projectId,
 
+    this.projectProfile,
+
     this.switch_ = false,
   });
 
@@ -56,6 +58,9 @@ class CreateBoardBody {
   @JsonKey(name: r'project_id', required: false, includeIfNull: false)
   final String? projectId;
 
+  @JsonKey(name: r'project_profile', required: false, includeIfNull: false)
+  final String? projectProfile;
+
   @JsonKey(
     defaultValue: false,
     name: r'switch',
@@ -75,6 +80,7 @@ class CreateBoardBody {
           other.color == color &&
           other.defaultWorkdir == defaultWorkdir &&
           other.projectId == projectId &&
+          other.projectProfile == projectProfile &&
           other.switch_ == switch_;
 
   @override
@@ -86,6 +92,7 @@ class CreateBoardBody {
       (color == null ? 0 : color.hashCode) +
       (defaultWorkdir == null ? 0 : defaultWorkdir.hashCode) +
       (projectId == null ? 0 : projectId.hashCode) +
+      (projectProfile == null ? 0 : projectProfile.hashCode) +
       switch_.hashCode;
 
   factory CreateBoardBody.fromJson(Map<String, dynamic> json) =>

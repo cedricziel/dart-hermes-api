@@ -7,7 +7,7 @@ part of 'mcp_servers_replace.dart';
 // **************************************************************************
 
 abstract class _$MCPServersReplaceCWProxy {
-  MCPServersReplace servers(Map<String, Map<String, Object>>? servers);
+  MCPServersReplace servers(Map<String, Map<String, Object>?>? servers);
 
   MCPServersReplace profile(String? profile);
 
@@ -20,7 +20,7 @@ abstract class _$MCPServersReplaceCWProxy {
   /// MCPServersReplace(...).copyWith(id: 12, name: "My name")
   /// ```
   MCPServersReplace call({
-    Map<String, Map<String, Object>>? servers,
+    Map<String, Map<String, Object>?>? servers,
     String? profile,
   });
 }
@@ -33,7 +33,7 @@ class _$MCPServersReplaceCWProxyImpl implements _$MCPServersReplaceCWProxy {
   final MCPServersReplace _value;
 
   @override
-  MCPServersReplace servers(Map<String, Map<String, Object>>? servers) =>
+  MCPServersReplace servers(Map<String, Map<String, Object>?>? servers) =>
       call(servers: servers);
 
   @override
@@ -56,7 +56,7 @@ class _$MCPServersReplaceCWProxyImpl implements _$MCPServersReplaceCWProxy {
       servers: servers == const $CopyWithPlaceholder()
           ? _value.servers
           // ignore: cast_nullable_to_non_nullable
-          : servers as Map<String, Map<String, Object>>?,
+          : servers as Map<String, Map<String, Object>?>?,
       profile: profile == const $CopyWithPlaceholder()
           ? _value.profile
           // ignore: cast_nullable_to_non_nullable
@@ -86,7 +86,7 @@ MCPServersReplace _$MCPServersReplaceFromJson(Map<String, dynamic> json) =>
               (v as Map<String, dynamic>?)?.map(
                 (k, e) => MapEntry(
                   k,
-                  (e as Map<String, dynamic>).map(
+                  (e as Map<String, dynamic>?)?.map(
                     (k, e) => MapEntry(k, e as Object),
                   ),
                 ),

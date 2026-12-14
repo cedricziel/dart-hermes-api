@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:hermes_api/src/model/project_membership_edit.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -34,6 +35,8 @@ class SessionRename {
 
     this.unread,
 
+    this.projectMembership,
+
     this.profile,
   });
 
@@ -63,6 +66,9 @@ class SessionRename {
   @JsonKey(name: r'unread', required: false, includeIfNull: false)
   final bool? unread;
 
+  @JsonKey(name: r'project_membership', required: false, includeIfNull: false)
+  final ProjectMembershipEdit? projectMembership;
+
   @JsonKey(name: r'profile', required: false, includeIfNull: false)
   final String? profile;
 
@@ -78,6 +84,7 @@ class SessionRename {
           other.hidden == hidden &&
           other.pinned == pinned &&
           other.unread == unread &&
+          other.projectMembership == projectMembership &&
           other.profile == profile;
 
   @override
@@ -90,6 +97,7 @@ class SessionRename {
       (hidden == null ? 0 : hidden.hashCode) +
       (pinned == null ? 0 : pinned.hashCode) +
       (unread == null ? 0 : unread.hashCode) +
+      (projectMembership == null ? 0 : projectMembership.hashCode) +
       (profile == null ? 0 : profile.hashCode);
 
   factory SessionRename.fromJson(Map<String, dynamic> json) =>

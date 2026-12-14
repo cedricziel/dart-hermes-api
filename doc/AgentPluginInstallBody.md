@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **enable** | **bool** |  | [optional] [default to true]
 **catalogName** | **String** |  | [optional] 
 **ref** | **String** |  | [optional] 
+**inspectedSha** | **String** |  | [optional] 
+**capabilityConsent** | [**PluginCapabilityConsentBody**](PluginCapabilityConsentBody.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

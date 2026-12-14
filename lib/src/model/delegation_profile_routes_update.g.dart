@@ -7,7 +7,7 @@ part of 'delegation_profile_routes_update.dart';
 // **************************************************************************
 
 abstract class _$DelegationProfileRoutesUpdateCWProxy {
-  DelegationProfileRoutesUpdate profiles(List<Map<String, Object>> profiles);
+  DelegationProfileRoutesUpdate profiles(List<Map<String, Object>?> profiles);
 
   DelegationProfileRoutesUpdate default_(String? default_);
 
@@ -22,7 +22,7 @@ abstract class _$DelegationProfileRoutesUpdateCWProxy {
   /// DelegationProfileRoutesUpdate(...).copyWith(id: 12, name: "My name")
   /// ```
   DelegationProfileRoutesUpdate call({
-    List<Map<String, Object>> profiles,
+    List<Map<String, Object>?> profiles,
     String? default_,
     String? profile,
   });
@@ -37,7 +37,7 @@ class _$DelegationProfileRoutesUpdateCWProxyImpl
   final DelegationProfileRoutesUpdate _value;
 
   @override
-  DelegationProfileRoutesUpdate profiles(List<Map<String, Object>> profiles) =>
+  DelegationProfileRoutesUpdate profiles(List<Map<String, Object>?> profiles) =>
       call(profiles: profiles);
 
   @override
@@ -66,7 +66,7 @@ class _$DelegationProfileRoutesUpdateCWProxyImpl
       profiles: profiles == const $CopyWithPlaceholder() || profiles == null
           ? _value.profiles
           // ignore: cast_nullable_to_non_nullable
-          : profiles as List<Map<String, Object>>,
+          : profiles as List<Map<String, Object>?>,
       default_: default_ == const $CopyWithPlaceholder()
           ? _value.default_
           // ignore: cast_nullable_to_non_nullable
@@ -101,7 +101,7 @@ DelegationProfileRoutesUpdate _$DelegationProfileRoutesUpdateFromJson(
       'profiles',
       (v) => (v as List<dynamic>)
           .map(
-            (e) => (e as Map<String, dynamic>).map(
+            (e) => (e as Map<String, dynamic>?)?.map(
               (k, e) => MapEntry(k, e as Object),
             ),
           )

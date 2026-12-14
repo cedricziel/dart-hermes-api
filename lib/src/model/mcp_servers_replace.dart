@@ -25,7 +25,7 @@ class MCPServersReplace {
     required: false,
     includeIfNull: false,
   )
-  final Map<String, Map<String, Object>>? servers;
+  final Map<String, Map<String, Object>?>? servers;
 
   @JsonKey(name: r'profile', required: false, includeIfNull: false)
   final String? profile;

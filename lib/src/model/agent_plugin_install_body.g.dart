@@ -17,6 +17,12 @@ abstract class _$AgentPluginInstallBodyCWProxy {
 
   AgentPluginInstallBody ref(String? ref);
 
+  AgentPluginInstallBody inspectedSha(String? inspectedSha);
+
+  AgentPluginInstallBody capabilityConsent(
+    PluginCapabilityConsentBody? capabilityConsent,
+  );
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AgentPluginInstallBody(...).copyWith.fieldName(value)`.
@@ -31,6 +37,8 @@ abstract class _$AgentPluginInstallBodyCWProxy {
     bool? enable,
     String? catalogName,
     String? ref,
+    String? inspectedSha,
+    PluginCapabilityConsentBody? capabilityConsent,
   });
 }
 
@@ -59,6 +67,15 @@ class _$AgentPluginInstallBodyCWProxyImpl
   @override
   AgentPluginInstallBody ref(String? ref) => call(ref: ref);
 
+  @override
+  AgentPluginInstallBody inspectedSha(String? inspectedSha) =>
+      call(inspectedSha: inspectedSha);
+
+  @override
+  AgentPluginInstallBody capabilityConsent(
+    PluginCapabilityConsentBody? capabilityConsent,
+  ) => call(capabilityConsent: capabilityConsent);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AgentPluginInstallBody(...).copyWith.fieldName(value)`.
@@ -74,6 +91,8 @@ class _$AgentPluginInstallBodyCWProxyImpl
     Object? enable = const $CopyWithPlaceholder(),
     Object? catalogName = const $CopyWithPlaceholder(),
     Object? ref = const $CopyWithPlaceholder(),
+    Object? inspectedSha = const $CopyWithPlaceholder(),
+    Object? capabilityConsent = const $CopyWithPlaceholder(),
   }) {
     return AgentPluginInstallBody(
       identifier:
@@ -97,6 +116,14 @@ class _$AgentPluginInstallBodyCWProxyImpl
           ? _value.ref
           // ignore: cast_nullable_to_non_nullable
           : ref as String?,
+      inspectedSha: inspectedSha == const $CopyWithPlaceholder()
+          ? _value.inspectedSha
+          // ignore: cast_nullable_to_non_nullable
+          : inspectedSha as String?,
+      capabilityConsent: capabilityConsent == const $CopyWithPlaceholder()
+          ? _value.capabilityConsent
+          // ignore: cast_nullable_to_non_nullable
+          : capabilityConsent as PluginCapabilityConsentBody?,
     );
   }
 }
@@ -115,17 +142,33 @@ extension $AgentPluginInstallBodyCopyWith on AgentPluginInstallBody {
 
 AgentPluginInstallBody _$AgentPluginInstallBodyFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate('AgentPluginInstallBody', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['identifier']);
-  final val = AgentPluginInstallBody(
-    identifier: $checkedConvert('identifier', (v) => v as String),
-    force: $checkedConvert('force', (v) => v as bool? ?? false),
-    enable: $checkedConvert('enable', (v) => v as bool? ?? true),
-    catalogName: $checkedConvert('catalog_name', (v) => v as String?),
-    ref: $checkedConvert('ref', (v) => v as String?),
-  );
-  return val;
-}, fieldKeyMap: const {'catalogName': 'catalog_name'});
+) => $checkedCreate(
+  'AgentPluginInstallBody',
+  json,
+  ($checkedConvert) {
+    $checkKeys(json, requiredKeys: const ['identifier']);
+    final val = AgentPluginInstallBody(
+      identifier: $checkedConvert('identifier', (v) => v as String),
+      force: $checkedConvert('force', (v) => v as bool? ?? false),
+      enable: $checkedConvert('enable', (v) => v as bool? ?? true),
+      catalogName: $checkedConvert('catalog_name', (v) => v as String?),
+      ref: $checkedConvert('ref', (v) => v as String?),
+      inspectedSha: $checkedConvert('inspected_sha', (v) => v as String?),
+      capabilityConsent: $checkedConvert(
+        'capability_consent',
+        (v) => v == null
+            ? null
+            : PluginCapabilityConsentBody.fromJson(v as Map<String, dynamic>),
+      ),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'catalogName': 'catalog_name',
+    'inspectedSha': 'inspected_sha',
+    'capabilityConsent': 'capability_consent',
+  },
+);
 
 Map<String, dynamic> _$AgentPluginInstallBodyToJson(
   AgentPluginInstallBody instance,
@@ -135,4 +178,6 @@ Map<String, dynamic> _$AgentPluginInstallBodyToJson(
   'enable': ?instance.enable,
   'catalog_name': ?instance.catalogName,
   'ref': ?instance.ref,
+  'inspected_sha': ?instance.inspectedSha,
+  'capability_consent': ?instance.capabilityConsent?.toJson(),
 };
